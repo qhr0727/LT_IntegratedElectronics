@@ -27,6 +27,17 @@ $env:PATH = "$tools\HostTools\CoreUtils\bin;$tools\Toolchain\ARM\MINGW64_NT\10.3
 
 ST 的 SDK 来源由单板仓的 `driver_code/platform.mk` 决定。提交 `851ed50` 默认使用本机安装的 StellarESDK 1.5.0。若要在没有该安装目录的机器上构建，需使用含仓内 SDK 和对应平台配置的单板版本。
 
+## 强制更新单板代码
+
+普通 `make download` 保留本地改动。**强制更新会丢弃选中子仓里所有已暂存和未暂存的跟踪改动，包括刚用 `git add` 新增的文件。** 即使本地和远端提交相同也会清理。未指定 `BOARD` 时处理清单中的全部单板，保留主仓、未跟踪文件、被忽略的构建产物和 `git stash`。如果更新会覆盖未跟踪文件或构建产物，Git 会停止切换。
+
+```powershell
+make download FORCE=1 BOARD=SR5E1E3
+make download FORCE=1
+```
+
+强制更新先获取远端分支，再切换到清单中 `branch` 的最新提交。这一次会忽略 `commit`，清单文件保持原样。下一次普通下载仍遵循 `commit`。本地分支上将失去引用的提交会保留在 `backup/download-<短哈希>` 分支中。该备份不包含未提交的改动。
+
 ## 单板清单
 
 [子仓管理脚本](tools/boards.ps1) 读取 JSON 数组。新增单板时添加一项，并把对应的下载目录加入主仓的 `.gitignore`。

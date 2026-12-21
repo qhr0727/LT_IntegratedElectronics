@@ -1,6 +1,7 @@
 param(
     [Parameter(Mandatory)][ValidateSet('Download', 'Build')][string]$Action,
-    [string]$MakeCommand = 'make'
+    [string]$MakeCommand = 'make',
+    [switch]$Force
 )
 
 $ErrorActionPreference = 'Stop'
@@ -50,12 +51,54 @@ function Read-Boards {
     }
 }
 
+function Set-BoardToRemote($board, $head, $current, $target) {
+    $path = $board.path
+    $branch = $board.branch
+    $name = $board.name
+    Write-Warning "[$name] Discarding local changes and syncing to origin/$branch ($target)."
+
+    # Protect commits that resetting this branch or leaving detached HEAD would orphan.
+    $tip = & git -C $path rev-parse --verify --quiet "refs/heads/$branch"
+    $oldTips = @($tip)
+    if (!$current -and $head) { $oldTips += $head }
+    foreach ($old in ($oldTips | Select-Object -Unique)) {
+        if ($old -and $old -ne $target -and (Invoke-Git -C $path rev-list -1 $old --not $target)) {
+            $backup = "backup/download-$($old.Substring(0,12))"
+            $saved = & git -C $path rev-parse --verify --quiet "refs/heads/$backup"
+            if ($saved -ne $old) { Invoke-Git -C $path branch $backup $old }
+            Write-Host "[$name] Previous commits kept on $backup."
+        }
+    }
+
+    # Also discard staged additions and tracked edits when HEAD is already up to date.
+    if ($head -and (Invoke-Git -C $path status --porcelain --untracked-files=no)) {
+        # A staged deletion can leave an untracked copy on disk (git rm --cached).
+        # restore would overwrite it before switch gets to check for conflicts.
+        if (Invoke-Git -C $path ls-files --killed) {
+            throw "[$name] An untracked file or directory blocks restoring tracked files."
+        }
+        $deleted = Invoke-Git -C $path -c core.quotePath=false diff --cached --name-only --no-renames --diff-filter=D HEAD --
+        if ($deleted) {
+            # Include ignored build output in the check.
+            $others = @(Invoke-Git -C $path -c core.quotePath=false ls-files --others)
+            foreach ($file in $deleted) {
+                if (($others -contains $file) -or ($others -like "$([System.Management.Automation.WildcardPattern]::Escape($file))/*")) {
+                    throw "[$name] Move the untracked copy of '$file' before forcing a download."
+                }
+            }
+        }
+        Invoke-Git -C $path restore --source=HEAD --staged --worktree -- .
+    }
+    Invoke-Git -C $path switch --no-overwrite-ignore -C $branch $target
+    Write-Host "[$name] HEAD $target"
+}
+
 function Sync-Board($board) {
     $name = $board.name
     $path = $board.path
     $branch = $board.branch
     $url = $board.url
-    $pin = $board.commit
+    $pin = if (!$Force) { $board.commit }
     Write-Host "[$name] $path ($branch)"
     Invoke-Git check-ref-format "refs/heads/$branch"
     $new = !(Test-Path -LiteralPath "$path/.git")
@@ -65,7 +108,16 @@ function Sync-Board($board) {
     } else {
         $origin = Invoke-Git -C $path config --local --get remote.origin.url
         if ($origin -cne $url) { throw "[$name] origin differs from submodule.json. Check '$path'." }
-        Invoke-Git -C $path fetch origin 'refs/heads/*:refs/remotes/origin/*'
+        if ($Force) {
+            $top = Invoke-Git -C $path rev-parse --show-toplevel
+            if ([IO.Path]::GetFullPath($top) -ne (Resolve-Path -LiteralPath $path).Path) {
+                throw "[$name] Refusing to overwrite a different working tree."
+            }
+            # Do not use stale remote refs if the branch was deleted.
+            Invoke-Git -C $path fetch --prune origin '+refs/heads/*:refs/remotes/origin/*'
+        } else {
+            Invoke-Git -C $path fetch origin 'refs/heads/*:refs/remotes/origin/*'
+        }
     }
 
     $remoteRefs = Invoke-Git -C $path for-each-ref '--format=%(refname)' refs/remotes/origin
@@ -82,6 +134,10 @@ function Sync-Board($board) {
         Invoke-Git -C $path rev-parse --verify "$pin^{commit}"
     } else {
         Invoke-Git -C $path rev-parse --verify "refs/remotes/origin/$branch"
+    }
+    if ($Force) {
+        Set-BoardToRemote $board $head $current $target
+        return
     }
     if ($head -eq $target -and (($pin -and !$current) -or (!$pin -and $current -ceq $branch))) {
         Write-Host "[$name] Already at $head. Local files left intact."
@@ -109,6 +165,9 @@ function Sync-Board($board) {
 }
 
 try {
+    if ($Force -and ($env:GIT_DIR -or $env:GIT_WORK_TREE -or $env:GIT_INDEX_FILE)) {
+        throw 'Clear Git working tree and index overrides before forcing a download.'
+    }
     $boards = @(Read-Boards)
     if ($env:BOARD) { $boards = @($boards | Where-Object { $_.name -eq $env:BOARD }) }
     if (!$boards.Count) { throw "No board matches '$env:BOARD'. Check submodule.json." }

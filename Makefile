@@ -9,9 +9,15 @@ endif
 export BOARD
 BOARDS = "$(POWERSHELL)" -NoLogo -NoProfile -NonInteractive -ExecutionPolicy RemoteSigned -File tools/boards.ps1
 
+# Only an explicit command-line FORCE=1 may discard local changes.
+override DOWNLOAD_OPTIONS :=
+ifeq ($(origin FORCE):$(FORCE),command line:1)
+override DOWNLOAD_OPTIONS := -Force
+endif
+
 .PHONY: download all
 download:
-	@$(BOARDS) -Action Download
+	@$(BOARDS) -Action Download $(DOWNLOAD_OPTIONS)
 
 all:
 	@$(BOARDS) -Action Build -MakeCommand "$(MAKE)"

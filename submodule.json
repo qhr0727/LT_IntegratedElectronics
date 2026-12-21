@@ -1,14 +1,14 @@
 [
     {
         "name": "SR5E1E3",
-        "path": "SR5E1E3_code",
+        "path": "SOC/SR5E1E3_code",
         "url": "https://github.com/qhr0727/SR5E1E3_code.git",
         "branch": "main",
         "commit": ""
     },
     {
         "name": "S32K396",
-        "path": "S32K396_code",
+        "path": "SOC/S32K396_code",
         "url": "https://github.com/qhr0727/S32K369_code.git",
         "branch": "main",
         "commit": ""

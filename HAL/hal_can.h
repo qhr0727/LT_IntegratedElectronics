@@ -11,6 +11,7 @@
 #ifndef HAL_CAN_H_
 #define HAL_CAN_H_
 
+#include <FreeRTOS.h>
 #include <stdbool.h>
 #include <stddef.h>
 #include <stdint.h>
@@ -21,7 +22,6 @@ extern "C" {
 
 #define HAL_CAN_CLASSIC_MAX_DATA_LEN 8U
 #define HAL_CAN_MAX_DATA_LEN         64U
-#define HAL_CAN_TIMEOUT_FOREVER      UINT32_MAX
 #define HAL_CAN_FILTER_ID_INVALID    UINT16_MAX
 
 typedef struct hal_can hal_can_t;
@@ -350,14 +350,15 @@ hal_can_result_t hal_can_deinit(hal_can_t *can);
 
 /**
  * @brief 阻塞发送一帧 CAN 消息
- * @details 等待发送完成或超时。timeout_ms 为 HAL_CAN_TIMEOUT_FOREVER 时无限等待。
- *          timeout_ms 为 0 时立即返回，不等待硬件邮箱。
+ * @details 等待发送完成或超时。timeout_ticks 使用 FreeRTOS tick，
+ *          可使用 pdMS_TO_TICKS() 从毫秒转换。portMAX_DELAY 表示永久等待。
+ *          timeout_ticks 为 0 时立即返回，不等待硬件邮箱。
  * @param[in] can        已启动的 CAN 控制器句柄
  * @param[in] frame      待发送帧，不可为 NULL
- * @param[in] timeout_ms 最长等待时间（毫秒）
+ * @param[in] timeout_ticks 最长等待时间，单位为 FreeRTOS tick
  * @retval HAL_CAN_OK 帧发送完成
  * @retval HAL_CAN_ERROR_INVALID 句柄或帧为空，或帧参数不合法
- * @retval HAL_CAN_ERROR_BUSY 发送邮箱忙且 timeout_ms 为 0
+ * @retval HAL_CAN_ERROR_BUSY 发送邮箱忙且 timeout_ticks 为 0
  * @retval HAL_CAN_ERROR_TIMEOUT 在超时时间内未完成发送
  * @retval HAL_CAN_ERROR_BUS_OFF 控制器处于 Bus-Off 状态
  * @return 其余错误码表示硬件发送失败
@@ -365,7 +366,7 @@ hal_can_result_t hal_can_deinit(hal_can_t *can);
  */
 hal_can_result_t hal_can_send(hal_can_t *can,
                               const hal_can_frame_t *frame,
-                              uint32_t timeout_ms);
+                              TickType_t timeout_ticks);
 
 /**
  * @brief 非阻塞提交一帧 CAN 消息
@@ -384,11 +385,12 @@ hal_can_result_t hal_can_try_send(hal_can_t *can, const hal_can_frame_t *frame);
 
 /**
  * @brief 阻塞接收一帧 CAN 消息
- * @details 从 HAL 接收队列取帧。timeout_ms 为 HAL_CAN_TIMEOUT_FOREVER 时无限等待。
- *          timeout_ms 为 0 时立即返回。
+ * @details 从 HAL 接收队列取帧。timeout_ticks 使用 FreeRTOS tick，
+ *          可使用 pdMS_TO_TICKS() 从毫秒转换。portMAX_DELAY 表示永久等待。
+ *          timeout_ticks 为 0 时立即返回。
  * @param[in]  can        已启动的 CAN 控制器句柄
  * @param[out] frame      接收帧的缓冲区，不可为 NULL
- * @param[in]  timeout_ms 最长等待时间（毫秒）
+ * @param[in]  timeout_ticks 最长等待时间，单位为 FreeRTOS tick
  * @retval HAL_CAN_OK 成功取到一帧
  * @retval HAL_CAN_ERROR_INVALID 句柄或帧缓冲区为空
  * @retval HAL_CAN_ERROR_TIMEOUT 在超时时间内没有收到帧
@@ -398,7 +400,7 @@ hal_can_result_t hal_can_try_send(hal_can_t *can, const hal_can_frame_t *frame);
  */
 hal_can_result_t hal_can_receive(hal_can_t *can,
                                  hal_can_frame_t *frame,
-                                 uint32_t timeout_ms);
+                                 TickType_t timeout_ticks);
 
 /**
  * @brief 非阻塞接收一帧 CAN 消息

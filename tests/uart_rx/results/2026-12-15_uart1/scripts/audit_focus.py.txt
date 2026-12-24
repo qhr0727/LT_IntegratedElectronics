@@ -1,0 +1,42 @@
+"""Verify the post-reset focused test against the original interrupted cases, without opening a serial port."""
+import csv, hashlib, json, runpy, sys, zlib
+from pathlib import Path
+sys.dont_write_bytecode = True
+p=Path(sys.argv[1])
+q=json.loads(p.read_text(encoding='utf-8'))
+runner=p.parent.parent/'scripts/focus.py.txt'
+s=runpy.run_path(str(runner),run_name='audit_input')['s']
+assert hashlib.sha256(runner.read_bytes()).hexdigest()==q['script_sha256']
+assert hashlib.sha256(Path(s.__file__).read_bytes()).hexdigest()==q['suite_sha256']
+assert q['completed'] and [r['id'] for r in q['cases']]==[32]*5+[64]
+assert all(h['reply']=='HELLO version=1' for h in q['handshakes']) and len(q['handshakes'])==7
+orig={}
+for name in ('batch_150607_385092','retest_152103_804480'):
+    prev=json.loads(p.with_name(name+'.json').read_text(encoding='utf-8'))
+    for k in ('host_elf_sha256','suite_sha256','baud','port'):
+        assert prev[k]==q[k]
+    orig[prev['active_case']['id']]=prev['active_case']['case']
+rx=iter(json.loads(row) for row in p.with_name(p.stem+'_rx.jsonl').read_text().splitlines())
+with p.with_name(p.stem+'_writes.csv').open(encoding='ascii') as f:
+    tx=iter(list(csv.DictReader(f)))
+assert next(rx)['line'].strip()=='HELLO version=1' and int(next(tx)['bytes'])==6
+answers=[]
+for row in q['cases']:
+    i=row['id']
+    c=orig[i]
+    assert row['passed'] and row['case']==c and row['blocks']==1
+    data=s.payload(c['pattern'],c['size'],c['seed'])
+    b=row['board']
+    assert int(b['expected'])==int(b['received'])==len(data)==row['submitted']
+    assert b['status']=='PASS' and int(b['mismatch'])==int(b['first_valid'])==0 and int(b['id'])==i
+    assert b['crc']==row['host_crc']=='%08X'%zlib.crc32(data)
+    cmd,payload,probe=next(tx),next(tx),next(tx)
+    ready,result,hello=next(rx),next(rx),next(rx)
+    assert int(cmd['bytes'])==len("TEST %d %d %d %d %d\n"%(i,c['size'],c['pattern'],c['seed'],c['quiet_ms']))
+    assert int(payload['bytes'])==len(data) and int(probe['bytes'])==6
+    assert s.parse_line(ready['line'].strip(),'READY')==dict(id=str(i),**{k:str(c[k]) for k in ('size','pattern','seed','quiet_ms')})
+    assert s.parse_line(result['line'].strip(),'RESULT')==b and hello['line'].strip()=='HELLO version=1'
+    assert ready['end_ns']<int(payload['write_start_ns'])<result['first_ns']<int(probe['write_start_ns'])
+    answers.append(dict(id=i,received=len(data),crc=b['crc'],elapsed_ms=int(b['elapsed_ms']),result_after_write_ms=(result['first_ns']-int(payload['write_start_ns']))/1e6))
+assert next(tx,None) is None and next(rx,None) is None
+print(json.dumps(dict(focus='PASS',matches_failed_parameters=True,handshakes=7,results=answers,received=sum(a['received'] for a in answers)),indent=2))

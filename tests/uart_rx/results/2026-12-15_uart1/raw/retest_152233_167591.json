@@ -1,0 +1,1116 @@
+{
+  "started_utc": "2026-12-15T07:22:33.163590+00:00",
+  "port": "COM3",
+  "hwid": "USB VID:PID=1A86:7523 SER= LOCATION=1-2.2",
+  "baud": 115200,
+  "host_elf_sha256": "c0e026cc4f34b7fd7b85e30ed676848e3c6e1382cb7be9bb628e586af54b3c69",
+  "script_sha256": "51b2596d5a2afa804a5edbd222b3b3df22ebe6b0d3934be8ab8965b4b502ffd1",
+  "suite_sha256": "45d7466edddab779249ef8174c0eaf34aaf474267be309fc4414f09570bbde9c",
+  "timing": {
+    "intra_max_us": 300,
+    "inter_min_ms": 2,
+    "host_min_gap_ms": 5,
+    "wire_timing_measured": false
+  },
+  "cases": [
+    {
+      "id": 1,
+      "case": {
+        "name": "boundary-1",
+        "size": 1,
+        "pattern": 0,
+        "seed": 3235835917,
+        "chunks": [],
+        "gaps_ms": [
+          5
+        ],
+        "random_chunks": false,
+        "quiet_ms": 300,
+        "mutation": ""
+      },
+      "submitted": 1,
+      "blocks": 1,
+      "send_seconds": 0.0,
+      "host_crc": "390CD9B2",
+      "board": {
+        "id": "1",
+        "status": "PASS",
+        "expected": "1",
+        "received": "1",
+        "mismatch": "0",
+        "crc": "390CD9B2",
+        "first_valid": "0",
+        "first": "0",
+        "want": "0",
+        "got": "0",
+        "elapsed_ms": "314"
+      },
+      "passed": true,
+      "phase": "standard",
+      "started_utc": "2026-12-15T07:22:33.189613+00:00",
+      "finished_utc": "2026-12-15T07:22:33.525907+00:00"
+    },
+    {
+      "id": 2,
+      "case": {
+        "name": "boundary-2",
+        "size": 2,
+        "pattern": 1,
+        "seed": 3235835917,
+        "chunks": [],
+        "gaps_ms": [
+          5
+        ],
+        "random_chunks": false,
+        "quiet_ms": 300,
+        "mutation": ""
+      },
+      "submitted": 2,
+      "blocks": 1,
+      "send_seconds": 0.0,
+      "host_crc": "41D912FF",
+      "board": {
+        "id": "2",
+        "status": "PASS",
+        "expected": "2",
+        "received": "2",
+        "mismatch": "0",
+        "crc": "41D912FF",
+        "first_valid": "0",
+        "first": "0",
+        "want": "0",
+        "got": "0",
+        "elapsed_ms": "324"
+      },
+      "passed": true,
+      "phase": "standard",
+      "started_utc": "2026-12-15T07:22:33.526905+00:00",
+      "finished_utc": "2026-12-15T07:22:33.874556+00:00"
+    },
+    {
+      "id": 3,
+      "case": {
+        "name": "boundary-3",
+        "size": 3,
+        "pattern": 2,
+        "seed": 3235835917,
+        "chunks": [],
+        "gaps_ms": [
+          5
+        ],
+        "random_chunks": false,
+        "quiet_ms": 300,
+        "mutation": ""
+      },
+      "submitted": 3,
+      "blocks": 1,
+      "send_seconds": 0.0,
+      "host_crc": "FFFFFF00",
+      "board": {
+        "id": "3",
+        "status": "PASS",
+        "expected": "3",
+        "received": "3",
+        "mismatch": "0",
+        "crc": "FFFFFF00",
+        "first_valid": "0",
+        "first": "0",
+        "want": "0",
+        "got": "0",
+        "elapsed_ms": "314"
+      },
+      "passed": true,
+      "phase": "standard",
+      "started_utc": "2026-12-15T07:22:33.875555+00:00",
+      "finished_utc": "2026-12-15T07:22:34.211997+00:00"
+    },
+    {
+      "id": 4,
+      "case": {
+        "name": "boundary-7",
+        "size": 7,
+        "pattern": 3,
+        "seed": 3235835917,
+        "chunks": [],
+        "gaps_ms": [
+          5
+        ],
+        "random_chunks": false,
+        "quiet_ms": 300,
+        "mutation": ""
+      },
+      "submitted": 7,
+      "blocks": 1,
+      "send_seconds": 0.0,
+      "host_crc": "A3BD8F7F",
+      "board": {
+        "id": "4",
+        "status": "PASS",
+        "expected": "7",
+        "received": "7",
+        "mismatch": "0",
+        "crc": "A3BD8F7F",
+        "first_valid": "0",
+        "first": "0",
+        "want": "0",
+        "got": "0",
+        "elapsed_ms": "324"
+      },
+      "passed": true,
+      "phase": "standard",
+      "started_utc": "2026-12-15T07:22:34.213686+00:00",
+      "finished_utc": "2026-12-15T07:22:34.560423+00:00"
+    },
+    {
+      "id": 5,
+      "case": {
+        "name": "boundary-15",
+        "size": 15,
+        "pattern": 4,
+        "seed": 3235835917,
+        "chunks": [],
+        "gaps_ms": [
+          5
+        ],
+        "random_chunks": false,
+        "quiet_ms": 300,
+        "mutation": ""
+      },
+      "submitted": 15,
+      "blocks": 1,
+      "send_seconds": 0.0,
+      "host_crc": "A06C675E",
+      "board": {
+        "id": "5",
+        "status": "PASS",
+        "expected": "15",
+        "received": "15",
+        "mismatch": "0",
+        "crc": "A06C675E",
+        "first_valid": "0",
+        "first": "0",
+        "want": "0",
+        "got": "0",
+        "elapsed_ms": "315"
+      },
+      "passed": true,
+      "phase": "standard",
+      "started_utc": "2026-12-15T07:22:34.561422+00:00",
+      "finished_utc": "2026-12-15T07:22:34.899152+00:00"
+    },
+    {
+      "id": 6,
+      "case": {
+        "name": "boundary-16",
+        "size": 16,
+        "pattern": 5,
+        "seed": 3235835917,
+        "chunks": [],
+        "gaps_ms": [
+          5
+        ],
+        "random_chunks": false,
+        "quiet_ms": 300,
+        "mutation": ""
+      },
+      "submitted": 16,
+      "blocks": 1,
+      "send_seconds": 0.0,
+      "host_crc": "5ED097DD",
+      "board": {
+        "id": "6",
+        "status": "PASS",
+        "expected": "16",
+        "received": "16",
+        "mismatch": "0",
+        "crc": "5ED097DD",
+        "first_valid": "0",
+        "first": "0",
+        "want": "0",
+        "got": "0",
+        "elapsed_ms": "325"
+      },
+      "passed": true,
+      "phase": "standard",
+      "started_utc": "2026-12-15T07:22:34.901153+00:00",
+      "finished_utc": "2026-12-15T07:22:35.249938+00:00"
+    },
+    {
+      "id": 7,
+      "case": {
+        "name": "boundary-17",
+        "size": 17,
+        "pattern": 6,
+        "seed": 3235835917,
+        "chunks": [],
+        "gaps_ms": [
+          5
+        ],
+        "random_chunks": false,
+        "quiet_ms": 300,
+        "mutation": ""
+      },
+      "submitted": 17,
+      "blocks": 1,
+      "send_seconds": 0.0,
+      "host_crc": "968B1AE4",
+      "board": {
+        "id": "7",
+        "status": "PASS",
+        "expected": "17",
+        "received": "17",
+        "mismatch": "0",
+        "crc": "968B1AE4",
+        "first_valid": "0",
+        "first": "0",
+        "want": "0",
+        "got": "0",
+        "elapsed_ms": "315"
+      },
+      "passed": true,
+      "phase": "standard",
+      "started_utc": "2026-12-15T07:22:35.250938+00:00",
+      "finished_utc": "2026-12-15T07:22:35.589323+00:00"
+    },
+    {
+      "id": 8,
+      "case": {
+        "name": "boundary-31",
+        "size": 31,
+        "pattern": 7,
+        "seed": 3235835917,
+        "chunks": [],
+        "gaps_ms": [
+          5
+        ],
+        "random_chunks": false,
+        "quiet_ms": 300,
+        "mutation": ""
+      },
+      "submitted": 31,
+      "blocks": 1,
+      "send_seconds": 0.0,
+      "host_crc": "2E0DF91F",
+      "board": {
+        "id": "8",
+        "status": "PASS",
+        "expected": "31",
+        "received": "31",
+        "mismatch": "0",
+        "crc": "2E0DF91F",
+        "first_valid": "0",
+        "first": "0",
+        "want": "0",
+        "got": "0",
+        "elapsed_ms": "317"
+      },
+      "passed": true,
+      "phase": "standard",
+      "started_utc": "2026-12-15T07:22:35.590330+00:00",
+      "finished_utc": "2026-12-15T07:22:35.930225+00:00"
+    },
+    {
+      "id": 9,
+      "case": {
+        "name": "boundary-63",
+        "size": 63,
+        "pattern": 8,
+        "seed": 3235835917,
+        "chunks": [],
+        "gaps_ms": [
+          5
+        ],
+        "random_chunks": false,
+        "quiet_ms": 300,
+        "mutation": ""
+      },
+      "submitted": 63,
+      "blocks": 1,
+      "send_seconds": 0.0,
+      "host_crc": "3105E37A",
+      "board": {
+        "id": "9",
+        "status": "PASS",
+        "expected": "63",
+        "received": "63",
+        "mismatch": "0",
+        "crc": "3105E37A",
+        "first_valid": "0",
+        "first": "0",
+        "want": "0",
+        "got": "0",
+        "elapsed_ms": "329"
+      },
+      "passed": true,
+      "phase": "standard",
+      "started_utc": "2026-12-15T07:22:35.931229+00:00",
+      "finished_utc": "2026-12-15T07:22:36.283687+00:00"
+    },
+    {
+      "id": 10,
+      "case": {
+        "name": "boundary-64",
+        "size": 64,
+        "pattern": 0,
+        "seed": 3235835917,
+        "chunks": [],
+        "gaps_ms": [
+          5
+        ],
+        "random_chunks": false,
+        "quiet_ms": 300,
+        "mutation": ""
+      },
+      "submitted": 64,
+      "blocks": 1,
+      "send_seconds": 0.01599999999962165,
+      "host_crc": "413A15F3",
+      "board": {
+        "id": "10",
+        "status": "PASS",
+        "expected": "64",
+        "received": "64",
+        "mismatch": "0",
+        "crc": "413A15F3",
+        "first_valid": "0",
+        "first": "0",
+        "want": "0",
+        "got": "0",
+        "elapsed_ms": "320"
+      },
+      "passed": true,
+      "phase": "standard",
+      "started_utc": "2026-12-15T07:22:36.284710+00:00",
+      "finished_utc": "2026-12-15T07:22:36.628426+00:00"
+    },
+    {
+      "id": 11,
+      "case": {
+        "name": "boundary-65",
+        "size": 65,
+        "pattern": 1,
+        "seed": 3235835917,
+        "chunks": [],
+        "gaps_ms": [
+          5
+        ],
+        "random_chunks": false,
+        "quiet_ms": 300,
+        "mutation": ""
+      },
+      "submitted": 65,
+      "blocks": 1,
+      "send_seconds": 0.01599999999962165,
+      "host_crc": "1DCDF777",
+      "board": {
+        "id": "11",
+        "status": "PASS",
+        "expected": "65",
+        "received": "65",
+        "mismatch": "0",
+        "crc": "1DCDF777",
+        "first_valid": "0",
+        "first": "0",
+        "want": "0",
+        "got": "0",
+        "elapsed_ms": "319"
+      },
+      "passed": true,
+      "phase": "standard",
+      "started_utc": "2026-12-15T07:22:36.629427+00:00",
+      "finished_utc": "2026-12-15T07:22:36.972224+00:00"
+    },
+    {
+      "id": 12,
+      "case": {
+        "name": "boundary-127",
+        "size": 127,
+        "pattern": 2,
+        "seed": 3235835917,
+        "chunks": [],
+        "gaps_ms": [
+          5
+        ],
+        "random_chunks": false,
+        "quiet_ms": 300,
+        "mutation": ""
+      },
+      "submitted": 127,
+      "blocks": 1,
+      "send_seconds": 0.014999999999417923,
+      "host_crc": "92E7FA81",
+      "board": {
+        "id": "12",
+        "status": "PASS",
+        "expected": "127",
+        "received": "127",
+        "mismatch": "0",
+        "crc": "92E7FA81",
+        "first_valid": "0",
+        "first": "0",
+        "want": "0",
+        "got": "0",
+        "elapsed_ms": "325"
+      },
+      "passed": true,
+      "phase": "standard",
+      "started_utc": "2026-12-15T07:22:36.973231+00:00",
+      "finished_utc": "2026-12-15T07:22:37.323122+00:00"
+    },
+    {
+      "id": 13,
+      "case": {
+        "name": "boundary-128",
+        "size": 128,
+        "pattern": 3,
+        "seed": 3235835917,
+        "chunks": [],
+        "gaps_ms": [
+          5
+        ],
+        "random_chunks": false,
+        "quiet_ms": 300,
+        "mutation": ""
+      },
+      "submitted": 128,
+      "blocks": 1,
+      "send_seconds": 0.01599999999962165,
+      "host_crc": "E3E3365E",
+      "board": {
+        "id": "13",
+        "status": "PASS",
+        "expected": "128",
+        "received": "128",
+        "mismatch": "0",
+        "crc": "E3E3365E",
+        "first_valid": "0",
+        "first": "0",
+        "want": "0",
+        "got": "0",
+        "elapsed_ms": "324"
+      },
+      "passed": true,
+      "phase": "standard",
+      "started_utc": "2026-12-15T07:22:37.324321+00:00",
+      "finished_utc": "2026-12-15T07:22:37.671641+00:00"
+    },
+    {
+      "id": 14,
+      "case": {
+        "name": "boundary-129",
+        "size": 129,
+        "pattern": 4,
+        "seed": 3235835917,
+        "chunks": [],
+        "gaps_ms": [
+          5
+        ],
+        "random_chunks": false,
+        "quiet_ms": 300,
+        "mutation": ""
+      },
+      "submitted": 129,
+      "blocks": 1,
+      "send_seconds": 0.014999999999417923,
+      "host_crc": "CA91CDF7",
+      "board": {
+        "id": "14",
+        "status": "PASS",
+        "expected": "129",
+        "received": "129",
+        "mismatch": "0",
+        "crc": "CA91CDF7",
+        "first_valid": "0",
+        "first": "0",
+        "want": "0",
+        "got": "0",
+        "elapsed_ms": "326"
+      },
+      "passed": true,
+      "phase": "standard",
+      "started_utc": "2026-12-15T07:22:37.672647+00:00",
+      "finished_utc": "2026-12-15T07:22:38.022840+00:00"
+    },
+    {
+      "id": 15,
+      "case": {
+        "name": "boundary-255",
+        "size": 255,
+        "pattern": 5,
+        "seed": 3235835917,
+        "chunks": [],
+        "gaps_ms": [
+          5
+        ],
+        "random_chunks": false,
+        "quiet_ms": 300,
+        "mutation": ""
+      },
+      "submitted": 255,
+      "blocks": 1,
+      "send_seconds": 0.01599999999962165,
+      "host_crc": "B9D92EE5",
+      "board": {
+        "id": "15",
+        "status": "PASS",
+        "expected": "255",
+        "received": "255",
+        "mismatch": "0",
+        "crc": "B9D92EE5",
+        "first_valid": "0",
+        "first": "0",
+        "want": "0",
+        "got": "0",
+        "elapsed_ms": "336"
+      },
+      "passed": true,
+      "phase": "standard",
+      "started_utc": "2026-12-15T07:22:38.023849+00:00",
+      "finished_utc": "2026-12-15T07:22:38.384816+00:00"
+    },
+    {
+      "id": 16,
+      "case": {
+        "name": "boundary-256",
+        "size": 256,
+        "pattern": 6,
+        "seed": 3235835917,
+        "chunks": [],
+        "gaps_ms": [
+          5
+        ],
+        "random_chunks": false,
+        "quiet_ms": 300,
+        "mutation": ""
+      },
+      "submitted": 256,
+      "blocks": 1,
+      "send_seconds": 0.014999999999417923,
+      "host_crc": "1C5D8E0D",
+      "board": {
+        "id": "16",
+        "status": "PASS",
+        "expected": "256",
+        "received": "256",
+        "mismatch": "0",
+        "crc": "1C5D8E0D",
+        "first_valid": "0",
+        "first": "0",
+        "want": "0",
+        "got": "0",
+        "elapsed_ms": "335"
+      },
+      "passed": true,
+      "phase": "standard",
+      "started_utc": "2026-12-15T07:22:38.385897+00:00",
+      "finished_utc": "2026-12-15T07:22:38.745224+00:00"
+    },
+    {
+      "id": 17,
+      "case": {
+        "name": "boundary-257",
+        "size": 257,
+        "pattern": 7,
+        "seed": 3235835917,
+        "chunks": [],
+        "gaps_ms": [
+          5
+        ],
+        "random_chunks": false,
+        "quiet_ms": 300,
+        "mutation": ""
+      },
+      "submitted": 257,
+      "blocks": 1,
+      "send_seconds": 0.030999999999039574,
+      "host_crc": "6C55549C",
+      "board": {
+        "id": "17",
+        "status": "PASS",
+        "expected": "257",
+        "received": "257",
+        "mismatch": "0",
+        "crc": "6C55549C",
+        "first_valid": "0",
+        "first": "0",
+        "want": "0",
+        "got": "0",
+        "elapsed_ms": "346"
+      },
+      "passed": true,
+      "phase": "standard",
+      "started_utc": "2026-12-15T07:22:38.747224+00:00",
+      "finished_utc": "2026-12-15T07:22:39.117743+00:00"
+    },
+    {
+      "id": 18,
+      "case": {
+        "name": "boundary-511",
+        "size": 511,
+        "pattern": 8,
+        "seed": 3235835917,
+        "chunks": [],
+        "gaps_ms": [
+          5
+        ],
+        "random_chunks": false,
+        "quiet_ms": 300,
+        "mutation": ""
+      },
+      "submitted": 511,
+      "blocks": 1,
+      "send_seconds": 0.046999999998661224,
+      "host_crc": "B2BA2BD6",
+      "board": {
+        "id": "18",
+        "status": "PASS",
+        "expected": "511",
+        "received": "511",
+        "mismatch": "0",
+        "crc": "B2BA2BD6",
+        "first_valid": "0",
+        "first": "0",
+        "want": "0",
+        "got": "0",
+        "elapsed_ms": "358"
+      },
+      "passed": true,
+      "phase": "standard",
+      "started_utc": "2026-12-15T07:22:39.118743+00:00",
+      "finished_utc": "2026-12-15T07:22:39.499899+00:00"
+    },
+    {
+      "id": 19,
+      "case": {
+        "name": "boundary-512",
+        "size": 512,
+        "pattern": 0,
+        "seed": 3235835917,
+        "chunks": [],
+        "gaps_ms": [
+          5
+        ],
+        "random_chunks": false,
+        "quiet_ms": 300,
+        "mutation": ""
+      },
+      "submitted": 512,
+      "blocks": 1,
+      "send_seconds": 0.046999999998661224,
+      "host_crc": "6302ADB7",
+      "board": {
+        "id": "19",
+        "status": "PASS",
+        "expected": "512",
+        "received": "512",
+        "mismatch": "0",
+        "crc": "6302ADB7",
+        "first_valid": "0",
+        "first": "0",
+        "want": "0",
+        "got": "0",
+        "elapsed_ms": "357"
+      },
+      "passed": true,
+      "phase": "standard",
+      "started_utc": "2026-12-15T07:22:39.501908+00:00",
+      "finished_utc": "2026-12-15T07:22:39.882927+00:00"
+    },
+    {
+      "id": 20,
+      "case": {
+        "name": "boundary-513",
+        "size": 513,
+        "pattern": 1,
+        "seed": 3235835917,
+        "chunks": [],
+        "gaps_ms": [
+          5
+        ],
+        "random_chunks": false,
+        "quiet_ms": 300,
+        "mutation": ""
+      },
+      "submitted": 513,
+      "blocks": 1,
+      "send_seconds": 0.0459999999984575,
+      "host_crc": "8C6EBCF6",
+      "board": {
+        "id": "20",
+        "status": "PASS",
+        "expected": "513",
+        "received": "513",
+        "mismatch": "0",
+        "crc": "8C6EBCF6",
+        "first_valid": "0",
+        "first": "0",
+        "want": "0",
+        "got": "0",
+        "elapsed_ms": "358"
+      },
+      "passed": true,
+      "phase": "standard",
+      "started_utc": "2026-12-15T07:22:39.884875+00:00",
+      "finished_utc": "2026-12-15T07:22:40.267163+00:00"
+    },
+    {
+      "id": 21,
+      "case": {
+        "name": "boundary-2047",
+        "size": 2047,
+        "pattern": 2,
+        "seed": 3235835917,
+        "chunks": [],
+        "gaps_ms": [
+          5
+        ],
+        "random_chunks": false,
+        "quiet_ms": 300,
+        "mutation": ""
+      },
+      "submitted": 2047,
+      "blocks": 1,
+      "send_seconds": 0.18700000000171713,
+      "host_crc": "EFBDD27F",
+      "board": {
+        "id": "21",
+        "status": "PASS",
+        "expected": "2047",
+        "received": "2047",
+        "mismatch": "0",
+        "crc": "EFBDD27F",
+        "first_valid": "0",
+        "first": "0",
+        "want": "0",
+        "got": "0",
+        "elapsed_ms": "500"
+      },
+      "passed": true,
+      "phase": "standard",
+      "started_utc": "2026-12-15T07:22:40.269165+00:00",
+      "finished_utc": "2026-12-15T07:22:40.791982+00:00"
+    },
+    {
+      "id": 22,
+      "case": {
+        "name": "boundary-2048",
+        "size": 2048,
+        "pattern": 3,
+        "seed": 3235835917,
+        "chunks": [],
+        "gaps_ms": [
+          5
+        ],
+        "random_chunks": false,
+        "quiet_ms": 300,
+        "mutation": ""
+      },
+      "submitted": 2048,
+      "blocks": 1,
+      "send_seconds": 0.18700000000171713,
+      "host_crc": "3140E0E4",
+      "board": {
+        "id": "22",
+        "status": "PASS",
+        "expected": "2048",
+        "received": "2048",
+        "mismatch": "0",
+        "crc": "3140E0E4",
+        "first_valid": "0",
+        "first": "0",
+        "want": "0",
+        "got": "0",
+        "elapsed_ms": "490"
+      },
+      "passed": true,
+      "phase": "standard",
+      "started_utc": "2026-12-15T07:22:40.793984+00:00",
+      "finished_utc": "2026-12-15T07:22:41.306526+00:00"
+    },
+    {
+      "id": 23,
+      "case": {
+        "name": "boundary-2049",
+        "size": 2049,
+        "pattern": 4,
+        "seed": 3235835917,
+        "chunks": [],
+        "gaps_ms": [
+          5
+        ],
+        "random_chunks": false,
+        "quiet_ms": 300,
+        "mutation": ""
+      },
+      "submitted": 2049,
+      "blocks": 1,
+      "send_seconds": 0.18800000000192085,
+      "host_crc": "B72D6896",
+      "board": {
+        "id": "23",
+        "status": "PASS",
+        "expected": "2049",
+        "received": "2049",
+        "mismatch": "0",
+        "crc": "B72D6896",
+        "first_valid": "0",
+        "first": "0",
+        "want": "0",
+        "got": "0",
+        "elapsed_ms": "490"
+      },
+      "passed": true,
+      "phase": "standard",
+      "started_utc": "2026-12-15T07:22:41.308519+00:00",
+      "finished_utc": "2026-12-15T07:22:41.823568+00:00"
+    },
+    {
+      "id": 24,
+      "case": {
+        "name": "pattern-prng",
+        "size": 8192,
+        "pattern": 0,
+        "seed": 3235835917,
+        "chunks": [],
+        "gaps_ms": [
+          5
+        ],
+        "random_chunks": false,
+        "quiet_ms": 300,
+        "mutation": ""
+      },
+      "submitted": 8192,
+      "blocks": 1,
+      "send_seconds": 0.7189999999973224,
+      "host_crc": "24CF2BF7",
+      "board": {
+        "id": "24",
+        "status": "PASS",
+        "expected": "8192",
+        "received": "8192",
+        "mismatch": "0",
+        "crc": "24CF2BF7",
+        "first_valid": "0",
+        "first": "0",
+        "want": "0",
+        "got": "0",
+        "elapsed_ms": "1019"
+      },
+      "passed": true,
+      "phase": "standard",
+      "started_utc": "2026-12-15T07:22:41.824739+00:00",
+      "finished_utc": "2026-12-15T07:22:42.869294+00:00"
+    },
+    {
+      "id": 25,
+      "case": {
+        "name": "pattern-zero",
+        "size": 8192,
+        "pattern": 1,
+        "seed": 3235835917,
+        "chunks": [],
+        "gaps_ms": [
+          5
+        ],
+        "random_chunks": false,
+        "quiet_ms": 300,
+        "mutation": ""
+      },
+      "submitted": 8192,
+      "blocks": 1,
+      "send_seconds": 0.7190000000009604,
+      "host_crc": "D8F49994",
+      "board": {
+        "id": "25",
+        "status": "PASS",
+        "expected": "8192",
+        "received": "8192",
+        "mismatch": "0",
+        "crc": "D8F49994",
+        "first_valid": "0",
+        "first": "0",
+        "want": "0",
+        "got": "0",
+        "elapsed_ms": "1018"
+      },
+      "passed": true,
+      "phase": "standard",
+      "started_utc": "2026-12-15T07:22:42.871295+00:00",
+      "finished_utc": "2026-12-15T07:22:43.915045+00:00"
+    },
+    {
+      "id": 26,
+      "case": {
+        "name": "pattern-ff",
+        "size": 8192,
+        "pattern": 2,
+        "seed": 3235835917,
+        "chunks": [],
+        "gaps_ms": [
+          5
+        ],
+        "random_chunks": false,
+        "quiet_ms": 300,
+        "mutation": ""
+      },
+      "submitted": 8192,
+      "blocks": 1,
+      "send_seconds": 0.7190000000009604,
+      "host_crc": "B4293435",
+      "board": {
+        "id": "26",
+        "status": "PASS",
+        "expected": "8192",
+        "received": "8192",
+        "mismatch": "0",
+        "crc": "B4293435",
+        "first_valid": "0",
+        "first": "0",
+        "want": "0",
+        "got": "0",
+        "elapsed_ms": "1019"
+      },
+      "passed": true,
+      "phase": "standard",
+      "started_utc": "2026-12-15T07:22:43.917045+00:00",
+      "finished_utc": "2026-12-15T07:22:44.962289+00:00"
+    },
+    {
+      "id": 27,
+      "case": {
+        "name": "pattern-55aa",
+        "size": 8192,
+        "pattern": 3,
+        "seed": 3235835917,
+        "chunks": [],
+        "gaps_ms": [
+          5
+        ],
+        "random_chunks": false,
+        "quiet_ms": 300,
+        "mutation": ""
+      },
+      "submitted": 8192,
+      "blocks": 1,
+      "send_seconds": 0.7179999999971187,
+      "host_crc": "E3A1588C",
+      "board": {
+        "id": "27",
+        "status": "PASS",
+        "expected": "8192",
+        "received": "8192",
+        "mismatch": "0",
+        "crc": "E3A1588C",
+        "first_valid": "0",
+        "first": "0",
+        "want": "0",
+        "got": "0",
+        "elapsed_ms": "1018"
+      },
+      "passed": true,
+      "phase": "standard",
+      "started_utc": "2026-12-15T07:22:44.964289+00:00",
+      "finished_utc": "2026-12-15T07:22:46.009517+00:00"
+    },
+    {
+      "id": 28,
+      "case": {
+        "name": "pattern-increment",
+        "size": 8192,
+        "pattern": 4,
+        "seed": 3235835917,
+        "chunks": [],
+        "gaps_ms": [
+          5
+        ],
+        "random_chunks": false,
+        "quiet_ms": 300,
+        "mutation": ""
+      },
+      "submitted": 8192,
+      "blocks": 1,
+      "send_seconds": 0.7180000000007567,
+      "host_crc": "B6675307",
+      "board": {
+        "id": "28",
+        "status": "PASS",
+        "expected": "8192",
+        "received": "8192",
+        "mismatch": "0",
+        "crc": "B6675307",
+        "first_valid": "0",
+        "first": "0",
+        "want": "0",
+        "got": "0",
+        "elapsed_ms": "1019"
+      },
+      "passed": true,
+      "phase": "standard",
+      "started_utc": "2026-12-15T07:22:46.011547+00:00",
+      "finished_utc": "2026-12-15T07:22:47.057037+00:00"
+    },
+    {
+      "id": 29,
+      "case": {
+        "name": "pattern-walking-one",
+        "size": 8192,
+        "pattern": 5,
+        "seed": 3235835917,
+        "chunks": [],
+        "gaps_ms": [
+          5
+        ],
+        "random_chunks": false,
+        "quiet_ms": 300,
+        "mutation": ""
+      },
+      "submitted": 8192,
+      "blocks": 1,
+      "send_seconds": 0.7190000000009604,
+      "host_crc": "DAB70909",
+      "board": {
+        "id": "29",
+        "status": "PASS",
+        "expected": "8192",
+        "received": "8192",
+        "mismatch": "0",
+        "crc": "DAB70909",
+        "first_valid": "0",
+        "first": "0",
+        "want": "0",
+        "got": "0",
+        "elapsed_ms": "1018"
+      },
+      "passed": true,
+      "phase": "standard",
+      "started_utc": "2026-12-15T07:22:47.059037+00:00",
+      "finished_utc": "2026-12-15T07:22:48.104051+00:00"
+    }
+  ],
+  "handshakes": [
+    {
+      "phase": "initial",
+      "utc": "2026-12-15T07:22:33.188621+00:00",
+      "reply": "HELLO version=1"
+    }
+  ],
+  "completed": false,
+  "active_case": {
+    "id": 30,
+    "phase": "standard",
+    "case": {
+      "name": "pattern-walking-zero",
+      "size": 8192,
+      "pattern": 6,
+      "seed": 3235835917,
+      "chunks": [],
+      "gaps_ms": [
+        5
+      ],
+      "random_chunks": false,
+      "quiet_ms": 300,
+      "mutation": ""
+    },
+    "started_utc": "2026-12-15T07:22:48.105053+00:00"
+  }
+}

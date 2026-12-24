@@ -1,0 +1,50 @@
+{
+  "focus": "PASS",
+  "matches_failed_parameters": true,
+  "handshakes": 7,
+  "results": [
+    {
+      "id": 32,
+      "received": 8192,
+      "crc": "698501DF",
+      "elapsed_ms": 1019,
+      "result_after_write_ms": 1007.7942
+    },
+    {
+      "id": 32,
+      "received": 8192,
+      "crc": "698501DF",
+      "elapsed_ms": 1018,
+      "result_after_write_ms": 1007.6266
+    },
+    {
+      "id": 32,
+      "received": 8192,
+      "crc": "698501DF",
+      "elapsed_ms": 1019,
+      "result_after_write_ms": 1009.0197
+    },
+    {
+      "id": 32,
+      "received": 8192,
+      "crc": "698501DF",
+      "elapsed_ms": 1019,
+      "result_after_write_ms": 1008.1381
+    },
+    {
+      "id": 32,
+      "received": 8192,
+      "crc": "698501DF",
+      "elapsed_ms": 1019,
+      "result_after_write_ms": 1008.112
+    },
+    {
+      "id": 64,
+      "received": 1048576,
+      "crc": "F2092C8F",
+      "elapsed_ms": 90460,
+      "result_after_write_ms": 90438.4241
+    }
+  ],
+  "received": 1089536
+}

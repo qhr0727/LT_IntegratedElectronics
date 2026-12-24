@@ -1,0 +1,123 @@
+{"case_id": 60, "utc": "2026-12-15T07:33:00.318414+00:00", "first_ns": 17684432606800, "end_ns": 17684433083600, "line": "HELLO version=1\r\n"}
+{"case_id": 61, "utc": "2026-12-15T07:33:00.752913+00:00", "first_ns": 17684863550300, "end_ns": 17684867626200, "line": "READY id=61 size=1048576 pattern=0 seed=3235835977 quiet_ms=300\r\n"}
+{"case_id": 61, "utc": "2026-12-15T07:34:31.218189+00:00", "first_ns": 17775322943200, "end_ns": 17775333287200, "line": "RESULT id=61 status=PASS expected=1048576 received=1048576 mismatch=0 crc=9A34516A first_valid=0 first=0 want=0 got=0 elapsed_ms=90470\r\n"}
+{"case_id": 62, "utc": "2026-12-15T07:34:31.828063+00:00", "first_ns": 17775938719900, "end_ns": 17775942926900, "line": "READY id=62 size=65536 pattern=8 seed=3235835978 quiet_ms=300\r\n"}
+{"case_id": 62, "utc": "2026-12-15T07:34:38.485793+00:00", "first_ns": 17782591077500, "end_ns": 17782600893400, "line": "RESULT id=62 status=PASS expected=65536 received=65536 mismatch=0 crc=1483230E first_valid=0 first=0 want=0 got=0 elapsed_ms=6654\r\n"}
+{"case_id": 63, "utc": "2026-12-15T07:34:38.506834+00:00", "first_ns": 17782617149500, "end_ns": 17782621761100, "line": "READY id=63 size=2048 pattern=0 seed=3235835979 quiet_ms=300\r\n"}
+{"case_id": 63, "utc": "2026-12-15T07:34:40.043613+00:00", "first_ns": 17784148847200, "end_ns": 17784158615800, "line": "RESULT id=63 status=PASS expected=2048 received=2048 mismatch=0 crc=021AD586 first_valid=0 first=0 want=0 got=0 elapsed_ms=1532\r\n"}
+{"case_id": 64, "utc": "2026-12-15T07:34:40.377603+00:00", "first_ns": 17784488391900, "end_ns": 17784492375100, "line": "READY id=64 size=1048576 pattern=0 seed=3235835980 quiet_ms=300\r\n"}
+{"case_id": 64, "utc": "2026-12-15T07:36:10.839248+00:00", "first_ns": 17874944168800, "end_ns": 17874954499800, "line": "RESULT id=64 status=PASS expected=1048576 received=1048576 mismatch=0 crc=F2092C8F first_valid=0 first=0 want=0 got=0 elapsed_ms=90467\r\n"}
+{"case_id": 65, "utc": "2026-12-15T07:36:11.455721+00:00", "first_ns": 17875566136200, "end_ns": 17875570815900, "line": "READY id=65 size=65536 pattern=8 seed=3235835981 quiet_ms=300\r\n"}
+{"case_id": 65, "utc": "2026-12-15T07:36:18.075345+00:00", "first_ns": 17882180190900, "end_ns": 17882190169600, "line": "RESULT id=65 status=PASS expected=65536 received=65536 mismatch=0 crc=C50C63D6 first_valid=0 first=0 want=0 got=0 elapsed_ms=6615\r\n"}
+{"case_id": 66, "utc": "2026-12-15T07:36:18.095345+00:00", "first_ns": 17882205813200, "end_ns": 17882210399900, "line": "READY id=66 size=2048 pattern=0 seed=3235835982 quiet_ms=300\r\n"}
+{"case_id": 66, "utc": "2026-12-15T07:36:19.636513+00:00", "first_ns": 17883742330200, "end_ns": 17883751761900, "line": "RESULT id=66 status=PASS expected=2048 received=2048 mismatch=0 crc=6C984262 first_valid=0 first=0 want=0 got=0 elapsed_ms=1537\r\n"}
+{"case_id": 67, "utc": "2026-12-15T07:36:19.964175+00:00", "first_ns": 17884074857700, "end_ns": 17884078986800, "line": "READY id=67 size=1048576 pattern=0 seed=3235835983 quiet_ms=300\r\n"}
+{"case_id": 67, "utc": "2026-12-15T07:37:50.417966+00:00", "first_ns": 17974523312600, "end_ns": 17974533533000, "line": "RESULT id=67 status=PASS expected=1048576 received=1048576 mismatch=0 crc=1DFF62B9 first_valid=0 first=0 want=0 got=0 elapsed_ms=90459\r\n"}
+{"case_id": 68, "utc": "2026-12-15T07:37:51.040459+00:00", "first_ns": 17975150883800, "end_ns": 17975155258300, "line": "READY id=68 size=65536 pattern=8 seed=3235835984 quiet_ms=300\r\n"}
+{"case_id": 68, "utc": "2026-12-15T07:37:52.510229+00:00", "first_ns": 17976625086000, "end_ns": 17976625273200, "line": "ERROR command\r\n"}
+{"case_id": 68, "utc": "2026-12-15T07:37:52.575760+00:00", "first_ns": 17976691172500, "end_ns": 17976691372000, "line": "ERROR command\r\n"}
+{"case_id": 68, "utc": "2026-12-15T07:37:52.587401+00:00", "first_ns": 17976702099900, "end_ns": 17976702285200, "line": "ERROR command\r\n"}
+{"case_id": 68, "utc": "2026-12-15T07:37:52.598449+00:00", "first_ns": 17976713072100, "end_ns": 17976713217600, "line": "ERROR command\r\n"}
+{"case_id": 68, "utc": "2026-12-15T07:37:52.609054+00:00", "first_ns": 17976724123600, "end_ns": 17976724267200, "line": "ERROR command\r\n"}
+{"case_id": 68, "utc": "2026-12-15T07:37:52.686052+00:00", "first_ns": 17976801270500, "end_ns": 17976801468800, "line": "ERROR command\r\n"}
+{"case_id": 68, "utc": "2026-12-15T07:37:52.783977+00:00", "first_ns": 17976898610100, "end_ns": 17976898803800, "line": "ERROR command\r\n"}
+{"case_id": 68, "utc": "2026-12-15T07:37:52.794152+00:00", "first_ns": 17976909577200, "end_ns": 17976909746900, "line": "ERROR command\r\n"}
+{"case_id": 68, "utc": "2026-12-15T07:37:52.805142+00:00", "first_ns": 17976920599200, "end_ns": 17976920743800, "line": "ERROR command\r\n"}
+{"case_id": 68, "utc": "2026-12-15T07:37:52.829013+00:00", "first_ns": 17976944164400, "end_ns": 17976944324800, "line": "ERROR command\r\n"}
+{"case_id": 68, "utc": "2026-12-15T07:37:52.906693+00:00", "first_ns": 17977021273700, "end_ns": 17977021449500, "line": "ERROR command\r\n"}
+{"case_id": 68, "utc": "2026-12-15T07:37:52.972150+00:00", "first_ns": 17977087261600, "end_ns": 17977087429300, "line": "ERROR command\r\n"}
+{"case_id": 68, "utc": "2026-12-15T07:37:52.983707+00:00", "first_ns": 17977098164400, "end_ns": 17977098469100, "line": "ERROR command\r\n"}
+{"case_id": 68, "utc": "2026-12-15T07:37:52.992256+00:00", "first_ns": 17977106923600, "end_ns": 17977107118700, "line": "ERROR command\r\n"}
+{"case_id": 68, "utc": "2026-12-15T07:37:53.094401+00:00", "first_ns": 17977209609000, "end_ns": 17977209800300, "line": "ERROR command\r\n"}
+{"case_id": 68, "utc": "2026-12-15T07:37:53.160837+00:00", "first_ns": 17977275685500, "end_ns": 17977275858900, "line": "ERROR command\r\n"}
+{"case_id": 68, "utc": "2026-12-15T07:37:53.172019+00:00", "first_ns": 17977286672900, "end_ns": 17977286839300, "line": "ERROR command\r\n"}
+{"case_id": 68, "utc": "2026-12-15T07:37:53.182076+00:00", "first_ns": 17977297592100, "end_ns": 17977297798900, "line": "ERROR command\r\n"}
+{"case_id": 68, "utc": "2026-12-15T07:37:53.271066+00:00", "first_ns": 17977385583500, "end_ns": 17977385802900, "line": "ERROR command\r\n"}
+{"case_id": 68, "utc": "2026-12-15T07:37:53.354896+00:00", "first_ns": 17977470206900, "end_ns": 17977470386900, "line": "ERROR command\r\n"}
+{"case_id": 68, "utc": "2026-12-15T07:37:53.366002+00:00", "first_ns": 17977481240900, "end_ns": 17977481421400, "line": "ERROR command\r\n"}
+{"case_id": 68, "utc": "2026-12-15T07:37:53.377567+00:00", "first_ns": 17977492244300, "end_ns": 17977492436900, "line": "ERROR command\r\n"}
+{"case_id": 68, "utc": "2026-12-15T07:37:53.504236+00:00", "first_ns": 17977619041400, "end_ns": 17977619232400, "line": "ERROR command\r\n"}
+{"case_id": 68, "utc": "2026-12-15T07:37:53.570405+00:00", "first_ns": 17977684994800, "end_ns": 17977685175300, "line": "ERROR command\r\n"}
+{"case_id": 68, "utc": "2026-12-15T07:37:53.581092+00:00", "first_ns": 17977696066900, "end_ns": 17977696279200, "line": "ERROR command\r\n"}
+{"case_id": 68, "utc": "2026-12-15T07:37:53.592147+00:00", "first_ns": 17977707075800, "end_ns": 17977707257200, "line": "ERROR command\r\n"}
+{"case_id": 68, "utc": "2026-12-15T07:37:53.680371+00:00", "first_ns": 17977795114900, "end_ns": 17977795304000, "line": "ERROR command\r\n"}
+{"case_id": 68, "utc": "2026-12-15T07:37:53.746220+00:00", "first_ns": 17977861064300, "end_ns": 17977861248100, "line": "ERROR command\r\n"}
+{"case_id": 68, "utc": "2026-12-15T07:37:53.757331+00:00", "first_ns": 17977872084700, "end_ns": 17977872245500, "line": "ERROR command\r\n"}
+{"case_id": 68, "utc": "2026-12-15T07:37:53.768329+00:00", "first_ns": 17977883064700, "end_ns": 17977883233500, "line": "ERROR command\r\n"}
+{"case_id": 68, "utc": "2026-12-15T07:37:53.869684+00:00", "first_ns": 17977984510000, "end_ns": 17977984705300, "line": "ERROR command\r\n"}
+{"case_id": 68, "utc": "2026-12-15T07:37:53.935302+00:00", "first_ns": 17978050529600, "end_ns": 17978050719900, "line": "ERROR command\r\n"}
+{"case_id": 68, "utc": "2026-12-15T07:37:53.946384+00:00", "first_ns": 17978061443500, "end_ns": 17978061627600, "line": "ERROR command\r\n"}
+{"case_id": 68, "utc": "2026-12-15T07:37:53.957439+00:00", "first_ns": 17978072496900, "end_ns": 17978072673100, "line": "ERROR command\r\n"}
+{"case_id": 68, "utc": "2026-12-15T07:37:53.968433+00:00", "first_ns": 17978083491000, "end_ns": 17978083643100, "line": "ERROR command\r\n"}
+{"case_id": 68, "utc": "2026-12-15T07:37:53.979334+00:00", "first_ns": 17978094529900, "end_ns": 17978094704300, "line": "ERROR command\r\n"}
+{"case_id": 68, "utc": "2026-12-15T07:37:54.045188+00:00", "first_ns": 17978160673400, "end_ns": 17978160878500, "line": "ERROR command\r\n"}
+{"case_id": 68, "utc": "2026-12-15T07:37:54.111427+00:00", "first_ns": 17978226697600, "end_ns": 17978226882100, "line": "ERROR command\r\n"}
+{"case_id": 68, "utc": "2026-12-15T07:37:54.122427+00:00", "first_ns": 17978237577800, "end_ns": 17978237777700, "line": "ERROR command\r\n"}
+{"case_id": 68, "utc": "2026-12-15T07:37:54.133487+00:00", "first_ns": 17978248671000, "end_ns": 17978248840100, "line": "ERROR command\r\n"}
+{"case_id": 68, "utc": "2026-12-15T07:37:54.144484+00:00", "first_ns": 17978259638300, "end_ns": 17978259788500, "line": "ERROR command\r\n"}
+{"case_id": 68, "utc": "2026-12-15T07:37:54.260673+00:00", "first_ns": 17978375693100, "end_ns": 17978375881700, "line": "ERROR command\r\n"}
+{"case_id": 68, "utc": "2026-12-15T07:37:54.326957+00:00", "first_ns": 17978441726000, "end_ns": 17978441922300, "line": "ERROR command\r\n"}
+{"case_id": 68, "utc": "2026-12-15T07:37:54.338066+00:00", "first_ns": 17978452729400, "end_ns": 17978452921100, "line": "ERROR command\r\n"}
+{"case_id": 68, "utc": "2026-12-15T07:37:54.359926+00:00", "first_ns": 17978474653800, "end_ns": 17978474818600, "line": "ERROR command\r\n"}
+{"case_id": 68, "utc": "2026-12-15T07:37:54.436783+00:00", "first_ns": 17978551720800, "end_ns": 17978551916200, "line": "ERROR command\r\n"}
+{"case_id": 68, "utc": "2026-12-15T07:37:54.502409+00:00", "first_ns": 17978617830500, "end_ns": 17978618011200, "line": "ERROR command\r\n"}
+{"case_id": 68, "utc": "2026-12-15T07:37:54.513419+00:00", "first_ns": 17978628740300, "end_ns": 17978628918700, "line": "ERROR command\r\n"}
+{"case_id": 68, "utc": "2026-12-15T07:37:54.524418+00:00", "first_ns": 17978639674500, "end_ns": 17978639836800, "line": "ERROR command\r\n"}
+{"case_id": 68, "utc": "2026-12-15T07:37:54.558191+00:00", "first_ns": 17978673161500, "end_ns": 17978673361600, "line": "ERROR command\r\n"}
+{"case_id": 68, "utc": "2026-12-15T07:37:54.624554+00:00", "first_ns": 17978739196600, "end_ns": 17978739418000, "line": "ERROR command\r\n"}
+{"case_id": 68, "utc": "2026-12-15T07:37:54.731380+00:00", "first_ns": 17978846654300, "end_ns": 17978846832100, "line": "ERROR command\r\n"}
+{"case_id": 68, "utc": "2026-12-15T07:37:54.742660+00:00", "first_ns": 17978857722000, "end_ns": 17978857852300, "line": "ERROR command\r\n"}
+{"case_id": 68, "utc": "2026-12-15T07:37:54.841366+00:00", "first_ns": 17978956598900, "end_ns": 17978956790600, "line": "ERROR command\r\n"}
+{"case_id": 68, "utc": "2026-12-15T07:37:54.907628+00:00", "first_ns": 17979022781100, "end_ns": 17979022964300, "line": "ERROR command\r\n"}
+{"case_id": 68, "utc": "2026-12-15T07:37:54.918683+00:00", "first_ns": 17979033767600, "end_ns": 17979033966800, "line": "ERROR command\r\n"}
+{"case_id": 68, "utc": "2026-12-15T07:37:54.940674+00:00", "first_ns": 17979055510200, "end_ns": 17979055688800, "line": "ERROR command\r\n"}
+{"case_id": 68, "utc": "2026-12-15T07:37:55.022823+00:00", "first_ns": 17979138391400, "end_ns": 17979138562700, "line": "ERROR command\r\n"}
+{"case_id": 68, "utc": "2026-12-15T07:37:55.089126+00:00", "first_ns": 17979204407700, "end_ns": 17979204569400, "line": "ERROR command\r\n"}
+{"case_id": 68, "utc": "2026-12-15T07:37:55.100371+00:00", "first_ns": 17979215503600, "end_ns": 17979215634800, "line": "ERROR command\r\n"}
+{"case_id": 68, "utc": "2026-12-15T07:37:55.111370+00:00", "first_ns": 17979226466700, "end_ns": 17979226595600, "line": "ERROR command\r\n"}
+{"case_id": 68, "utc": "2026-12-15T07:37:55.209109+00:00", "first_ns": 17979324280600, "end_ns": 17979324456800, "line": "ERROR command\r\n"}
+{"case_id": 68, "utc": "2026-12-15T07:37:55.274949+00:00", "first_ns": 17979390244400, "end_ns": 17979390433000, "line": "ERROR command\r\n"}
+{"case_id": 68, "utc": "2026-12-15T07:37:55.286044+00:00", "first_ns": 17979401307200, "end_ns": 17979401479500, "line": "ERROR command\r\n"}
+{"case_id": 68, "utc": "2026-12-15T07:37:55.297318+00:00", "first_ns": 17979412259800, "end_ns": 17979412425800, "line": "ERROR command\r\n"}
+{"case_id": 68, "utc": "2026-12-15T07:37:55.385856+00:00", "first_ns": 17979500452500, "end_ns": 17979500651800, "line": "ERROR command\r\n"}
+{"case_id": 68, "utc": "2026-12-15T07:37:55.491443+00:00", "first_ns": 17979606267300, "end_ns": 17979606455500, "line": "ERROR command\r\n"}
+{"case_id": 68, "utc": "2026-12-15T07:37:55.502316+00:00", "first_ns": 17979617226300, "end_ns": 17979617392700, "line": "ERROR command\r\n"}
+{"case_id": 68, "utc": "2026-12-15T07:37:55.513524+00:00", "first_ns": 17979628427800, "end_ns": 17979628639400, "line": "ERROR command\r\n"}
+{"case_id": 68, "utc": "2026-12-15T07:37:55.601895+00:00", "first_ns": 17979716491200, "end_ns": 17979716757300, "line": "ERROR command\r\n"}
+{"case_id": 68, "utc": "2026-12-15T07:37:55.667206+00:00", "first_ns": 17979782487100, "end_ns": 17979782670700, "line": "ERROR command\r\n"}
+{"case_id": 68, "utc": "2026-12-15T07:37:55.678229+00:00", "first_ns": 17979793399400, "end_ns": 17979793545300, "line": "ERROR command\r\n"}
+{"case_id": 68, "utc": "2026-12-15T07:37:55.689238+00:00", "first_ns": 17979804349300, "end_ns": 17979804508300, "line": "ERROR command\r\n"}
+{"case_id": 68, "utc": "2026-12-15T07:37:55.700236+00:00", "first_ns": 17979815364300, "end_ns": 17979815549300, "line": "ERROR command\r\n"}
+{"case_id": 68, "utc": "2026-12-15T07:37:55.815494+00:00", "first_ns": 17979930773500, "end_ns": 17979930955900, "line": "ERROR command\r\n"}
+{"case_id": 68, "utc": "2026-12-15T07:37:55.881654+00:00", "first_ns": 17979996791900, "end_ns": 17979996975900, "line": "ERROR command\r\n"}
+{"case_id": 68, "utc": "2026-12-15T07:37:55.892715+00:00", "first_ns": 17980007771800, "end_ns": 17980007967700, "line": "ERROR command\r\n"}
+{"case_id": 68, "utc": "2026-12-15T07:37:55.903820+00:00", "first_ns": 17980018751600, "end_ns": 17980018902500, "line": "ERROR command\r\n"}
+{"case_id": 68, "utc": "2026-12-15T07:37:55.999330+00:00", "first_ns": 17980114643700, "end_ns": 17980114849300, "line": "ERROR command\r\n"}
+{"case_id": 68, "utc": "2026-12-15T07:37:56.065208+00:00", "first_ns": 17980180524500, "end_ns": 17980180693000, "line": "ERROR command\r\n"}
+{"case_id": 68, "utc": "2026-12-15T07:37:56.076256+00:00", "first_ns": 17980191518000, "end_ns": 17980191658700, "line": "ERROR command\r\n"}
+{"case_id": 68, "utc": "2026-12-15T07:37:56.087303+00:00", "first_ns": 17980202495200, "end_ns": 17980202656600, "line": "ERROR command\r\n"}
+{"case_id": 68, "utc": "2026-12-15T07:37:56.175585+00:00", "first_ns": 17980290569900, "end_ns": 17980290789300, "line": "ERROR command\r\n"}
+{"case_id": 68, "utc": "2026-12-15T07:37:56.241950+00:00", "first_ns": 17980356534700, "end_ns": 17980356813200, "line": "ERROR command\r\n"}
+{"case_id": 68, "utc": "2026-12-15T07:37:56.252949+00:00", "first_ns": 17980367482700, "end_ns": 17980367703600, "line": "ERROR command\r\n"}
+{"case_id": 68, "utc": "2026-12-15T07:37:56.262948+00:00", "first_ns": 17980378389900, "end_ns": 17980378542900, "line": "ERROR command\r\n"}
+{"case_id": 68, "utc": "2026-12-15T07:37:56.392198+00:00", "first_ns": 17980507742500, "end_ns": 17980507942000, "line": "ERROR command\r\n"}
+{"case_id": 68, "utc": "2026-12-15T07:37:56.459073+00:00", "first_ns": 17980573703600, "end_ns": 17980573911900, "line": "ERROR command\r\n"}
+{"case_id": 68, "utc": "2026-12-15T07:37:56.469215+00:00", "first_ns": 17980584663100, "end_ns": 17980584831600, "line": "ERROR command\r\n"}
+{"case_id": 68, "utc": "2026-12-15T07:37:56.480205+00:00", "first_ns": 17980595667500, "end_ns": 17980595860100, "line": "ERROR command\r\n"}
+{"case_id": 68, "utc": "2026-12-15T07:37:56.573523+00:00", "first_ns": 17980688172900, "end_ns": 17980688349900, "line": "ERROR command\r\n"}
+{"case_id": 68, "utc": "2026-12-15T07:37:56.650432+00:00", "first_ns": 17980765188300, "end_ns": 17980765389000, "line": "ERROR command\r\n"}
+{"case_id": 68, "utc": "2026-12-15T07:37:56.661425+00:00", "first_ns": 17980776117000, "end_ns": 17980776282300, "line": "ERROR command\r\n"}
+{"case_id": 68, "utc": "2026-12-15T07:37:56.749549+00:00", "first_ns": 17980864170100, "end_ns": 17980864349200, "line": "ERROR command\r\n"}
+{"case_id": 68, "utc": "2026-12-15T07:37:56.815570+00:00", "first_ns": 17980930186000, "end_ns": 17980930393600, "line": "ERROR command\r\n"}
+{"case_id": 68, "utc": "2026-12-15T07:37:56.826174+00:00", "first_ns": 17980941119900, "end_ns": 17980941257900, "line": "ERROR command\r\n"}
+{"case_id": 68, "utc": "2026-12-15T07:37:56.837330+00:00", "first_ns": 17980952087300, "end_ns": 17980952238200, "line": "ERROR command\r\n"}
+{"case_id": 68, "utc": "2026-12-15T07:37:56.972791+00:00", "first_ns": 17981087387200, "end_ns": 17981087616100, "line": "ERROR command\r\n"}
+{"case_id": 68, "utc": "2026-12-15T07:37:57.071891+00:00", "first_ns": 17981186641600, "end_ns": 17981186827200, "line": "ERROR command\r\n"}
+{"case_id": 68, "utc": "2026-12-15T07:37:57.082969+00:00", "first_ns": 17981197682300, "end_ns": 17981197861700, "line": "ERROR command\r\n"}
+{"case_id": 68, "utc": "2026-12-15T07:37:57.093978+00:00", "first_ns": 17981208748800, "end_ns": 17981208893800, "line": "ERROR command\r\n"}
+{"case_id": 68, "utc": "2026-12-15T07:37:57.104168+00:00", "first_ns": 17981219705200, "end_ns": 17981219854500, "line": "ERROR command\r\n"}
+{"case_id": 68, "utc": "2026-12-15T07:37:57.116170+00:00", "first_ns": 17981230820900, "end_ns": 17981231024000, "line": "ERROR command\r\n"}
+{"case_id": 68, "utc": "2026-12-15T07:37:57.181600+00:00", "first_ns": 17981296729500, "end_ns": 17981296899400, "line": "ERROR command\r\n"}
+{"case_id": 68, "utc": "2026-12-15T07:37:57.248263+00:00", "first_ns": 17981362865000, "end_ns": 17981363093800, "line": "ERROR command\r\n"}
+{"case_id": 68, "utc": "2026-12-15T07:37:57.258136+00:00", "first_ns": 17981373690900, "end_ns": 17981373853500, "line": "ERROR command\r\n"}
+{"case_id": 68, "utc": "2026-12-15T07:37:57.261147+00:00", "first_ns": 17981376497500, "end_ns": 17981376623100, "line": "ERROR command\r\n"}

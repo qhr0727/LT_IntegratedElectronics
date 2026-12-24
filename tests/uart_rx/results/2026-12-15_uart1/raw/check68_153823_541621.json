@@ -1,0 +1,158 @@
+{
+  "started_utc": "2026-12-15T07:38:23.537621+00:00",
+  "port": "COM3",
+  "hwid": "USB VID:PID=1A86:7523 SER= LOCATION=1-2.2",
+  "baud": 115200,
+  "host_elf_sha256": "c0e026cc4f34b7fd7b85e30ed676848e3c6e1382cb7be9bb628e586af54b3c69",
+  "script_sha256": "f86d6ae30694a53573287ffff373a53f18f557dd414454b823dc49391077a9c0",
+  "suite_sha256": "45d7466edddab779249ef8174c0eaf34aaf474267be309fc4414f09570bbde9c",
+  "timing": {
+    "intra_max_us": 300,
+    "inter_min_ms": 2,
+    "host_min_gap_ms": 5,
+    "wire_timing_measured": false
+  },
+  "cases": [
+    {
+      "id": 68,
+      "case": {
+        "name": "soak-mixed",
+        "size": 65536,
+        "pattern": 8,
+        "seed": 3235835984,
+        "chunks": [],
+        "gaps_ms": [
+          5,
+          10,
+          30
+        ],
+        "random_chunks": true,
+        "quiet_ms": 300,
+        "mutation": ""
+      },
+      "submitted": 65536,
+      "blocks": 25,
+      "send_seconds": 6.202999999997701,
+      "host_crc": "BEDE6421",
+      "board": {
+        "id": "68",
+        "status": "PASS",
+        "expected": "65536",
+        "received": "65536",
+        "mismatch": "0",
+        "crc": "BEDE6421",
+        "first_valid": "0",
+        "first": "0",
+        "want": "0",
+        "got": "0",
+        "elapsed_ms": "6526"
+      },
+      "passed": true,
+      "phase": "repeat68",
+      "started_utc": "2026-12-15T07:38:23.561225+00:00",
+      "finished_utc": "2026-12-15T07:38:30.134344+00:00"
+    },
+    {
+      "id": 68,
+      "case": {
+        "name": "soak-mixed",
+        "size": 65536,
+        "pattern": 8,
+        "seed": 3235835984,
+        "chunks": [],
+        "gaps_ms": [
+          5,
+          10,
+          30
+        ],
+        "random_chunks": true,
+        "quiet_ms": 300,
+        "mutation": ""
+      },
+      "submitted": 65536,
+      "blocks": 25,
+      "send_seconds": 6.21900000000096,
+      "host_crc": "BEDE6421",
+      "board": {
+        "id": "68",
+        "status": "PASS",
+        "expected": "65536",
+        "received": "65536",
+        "mismatch": "0",
+        "crc": "BEDE6421",
+        "first_valid": "0",
+        "first": "0",
+        "want": "0",
+        "got": "0",
+        "elapsed_ms": "6521"
+      },
+      "passed": true,
+      "phase": "repeat68",
+      "started_utc": "2026-12-15T07:38:30.152378+00:00",
+      "finished_utc": "2026-12-15T07:38:36.719192+00:00"
+    },
+    {
+      "id": 68,
+      "case": {
+        "name": "soak-mixed",
+        "size": 65536,
+        "pattern": 8,
+        "seed": 3235835984,
+        "chunks": [],
+        "gaps_ms": [
+          5,
+          10,
+          30
+        ],
+        "random_chunks": true,
+        "quiet_ms": 300,
+        "mutation": ""
+      },
+      "submitted": 65536,
+      "blocks": 25,
+      "send_seconds": 6.218000000000757,
+      "host_crc": "BEDE6421",
+      "board": {
+        "id": "68",
+        "status": "PASS",
+        "expected": "65536",
+        "received": "65536",
+        "mismatch": "0",
+        "crc": "BEDE6421",
+        "first_valid": "0",
+        "first": "0",
+        "want": "0",
+        "got": "0",
+        "elapsed_ms": "6525"
+      },
+      "passed": true,
+      "phase": "repeat68",
+      "started_utc": "2026-12-15T07:38:36.737343+00:00",
+      "finished_utc": "2026-12-15T07:38:43.309015+00:00"
+    }
+  ],
+  "handshakes": [
+    {
+      "phase": "initial",
+      "utc": "2026-12-15T07:38:23.560222+00:00",
+      "reply": "HELLO version=1"
+    },
+    {
+      "phase": "after-68-1",
+      "utc": "2026-12-15T07:38:30.151372+00:00",
+      "reply": "HELLO version=1"
+    },
+    {
+      "phase": "after-68-2",
+      "utc": "2026-12-15T07:38:36.737343+00:00",
+      "reply": "HELLO version=1"
+    },
+    {
+      "phase": "after-68-3",
+      "utc": "2026-12-15T07:38:43.326020+00:00",
+      "reply": "HELLO version=1"
+    }
+  ],
+  "completed": true,
+  "finished_utc": "2026-12-15T07:38:43.435089+00:00"
+}

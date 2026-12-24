@@ -1,2 +1,8 @@
 SOC/SR5E1E3_code/
 SOC/S32K396_code/
+
+Toolchain/
+Debug_FLASH/
+build/
+log/
+tmp/

@@ -1,0 +1,22 @@
+"""Send HELLO to the test UART only. Does not issue any reset commands."""
+import serial, serial.tools.list_ports, time, sys
+from datetime import datetime
+from pathlib import Path
+dev=next(p for p in serial.tools.list_ports.comports() if p.device==sys.argv[1] and (p.vid,p.pid)==(0x1a86,0x7523))
+out=Path(__file__).resolve().parent.parent/'raw'/('probe_'+datetime.now().strftime('%H%M%S_%f')+'.log')
+with out.open('x',encoding='ascii') as log,serial.Serial(dev.device,115200,timeout=1,write_timeout=2,dsrdtr=False,rtscts=False) as port:
+    def event(msg):
+        msg=datetime.now().astimezone().isoformat()+' '+msg
+        print(msg,flush=True)
+        print(msg,file=log,flush=True)
+    event(str((dev.device,dev.hwid)))
+    time.sleep(0.2)
+    for i in range(3):
+        event('TX HELLO')
+        port.write(b'HELLO\n')
+        port.flush()
+        line=port.readline()
+        event('RX '+repr(line))
+        if line.strip()==b'HELLO version=1':
+            break
+        time.sleep(0.2)

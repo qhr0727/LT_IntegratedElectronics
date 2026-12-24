@@ -1,0 +1,83 @@
+{
+  "completed": false,
+  "passed": false,
+  "seconds": null,
+  "totals": {
+    "total": {
+      "attempts": 31,
+      "passed": 28,
+      "failed": 3,
+      "submitted": 12210176,
+      "verified": 9064448,
+      "verified_segments": 766
+    },
+    "soak-dense": {
+      "attempts": 11,
+      "passed": 8,
+      "failed": 3,
+      "submitted": 11534336,
+      "verified": 8388608,
+      "verified_segments": 8
+    },
+    "soak-mixed": {
+      "attempts": 10,
+      "passed": 10,
+      "failed": 0,
+      "submitted": 655360,
+      "verified": 655360,
+      "verified_segments": 318
+    },
+    "soak-idle-resume": {
+      "attempts": 10,
+      "passed": 10,
+      "failed": 0,
+      "submitted": 20480,
+      "verified": 20480,
+      "verified_segments": 440
+    }
+  },
+  "failures": [
+    {
+      "id": 58,
+      "name": "soak-dense",
+      "error": "RuntimeError(\"Expected RESULT, received 'ERROR command'\")",
+      "seed": 3235835974,
+      "ready": true,
+      "error_lines": 2973,
+      "first_error_utc": "2026-12-15T07:39:25.721109+00:00",
+      "first_error_ms": 6904.1208,
+      "result_lines": [],
+      "probes": 1,
+      "recovery_seconds": 2.5309999999990396
+    },
+    {
+      "id": 85,
+      "name": "soak-dense",
+      "error": "RuntimeError(\"Expected RESULT, received 'ERROR command'\")",
+      "seed": 3235836001,
+      "ready": true,
+      "error_lines": 992,
+      "first_error_utc": "2026-12-15T07:55:19.337473+00:00",
+      "first_error_ms": 61513.3692,
+      "result_lines": [],
+      "probes": 1,
+      "recovery_seconds": 2.5159999999996217
+    },
+    {
+      "id": 88,
+      "name": "soak-dense",
+      "error": "TimeoutError(\"Board response timeout; partial=bytearray(b'')\")",
+      "seed": 3235836004,
+      "ready": true,
+      "error_lines": 0,
+      "first_error_utc": null,
+      "first_error_ms": null,
+      "result_lines": [],
+      "probes": 13,
+      "recovery_seconds": null
+    }
+  ],
+  "rx_records": 4027,
+  "min_host_gap_ms": 5.0973,
+  "wire_timing_measured": false
+}

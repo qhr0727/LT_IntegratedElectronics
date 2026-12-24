@@ -1,0 +1,19 @@
+PASS: half-full-continuous-stream
+PASS: idle-tail-notify-before-rearm
+PASS: full-then-idle-no-duplicate
+PASS: idle-then-stale-progress
+PASS: delayed-progress-crosses-wrap
+PASS: stop-suppresses-idle-rearm
+PASS: idle-waits-inflight-write
+PASS: tx-error-preserves-rx-and-other-events-filtered
+PASS: framing-error-stop-and-explicit-restart
+PASS: receive-error-statuses
+PASS: idle-dma-still-active
+PASS: idle-rearm-failure
+PASS: idle-circular-restore-failure
+PASS: rx-error-before-running-is-published
+PASS: receiver-not-yet-disabled
+PASS: abort-callback-in-task-context
+PASS: framing-error-while-parsing
+PASS: 17 cases using the complete UART RX module and ring code
+Boundary: RTD/kernel/register semantics are mocked; no board timing coverage.

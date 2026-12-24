@@ -1,0 +1,69 @@
+{
+  "model": "For each group of 128 consecutive bytes containing LF, expect one command error. Host timing approximates group spacing at 11.001 ms. Matching offsets are hypotheses, not hardware measurements.",
+  "cases": [
+    {
+      "id": 58,
+      "first_error_ms": 6904.1208,
+      "errors": 2973,
+      "first_ns": 18069836363000,
+      "outlier_residual_ms": [],
+      "matches": [
+        {
+          "first_reply_index": 1,
+          "last_reply_index": 2973,
+          "replies": 2973,
+          "half_groups": 7565,
+          "candidate_starts": [
+            80170
+          ],
+          "phases": [
+            42
+          ]
+        }
+      ]
+    },
+    {
+      "id": 85,
+      "first_error_ms": 61513.3692,
+      "errors": 992,
+      "first_ns": 19023452207800,
+      "outlier_residual_ms": [
+        -4.505
+      ],
+      "matches": [
+        {
+          "first_reply_index": 1,
+          "last_reply_index": 34,
+          "replies": 34,
+          "half_groups": 76,
+          "candidate_starts": [
+            715492,
+            715493,
+            715494,
+            715495,
+            715496
+          ],
+          "phases": [
+            100,
+            101,
+            102,
+            103,
+            104
+          ]
+        },
+        {
+          "first_reply_index": 35,
+          "last_reply_index": 992,
+          "replies": 958,
+          "half_groups": 2514,
+          "candidate_starts": [
+            726577
+          ],
+          "phases": [
+            49
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+Host compiler: C:\Program Files (x86)\Microsoft Visual Studio\18\BuildTools\VC\Tools\MSVC\14.51.36231\bin\Hostx64\x64\cl.exe
+PASS empty: bytes=0 mismatches=0
+PASS golden16: bytes=16 mismatches=0
+PASS whole-feed: bytes=16384 mismatches=0
+PASS one-byte-feed: bytes=16384 mismatches=0
+PASS split-127-128-129-255-256-257-2048: bytes=16384 mismatches=0
+PASS loss-1: bytes=16383 mismatches=15321
+PASS loss-256: bytes=16128 mismatches=15050
+PASS duplicate-1: bytes=16385 mismatches=15323
+PASS duplicate-256: bytes=16640 mismatches=15558
+PASS corruption-one: bytes=16384 mismatches=1
+PASS reset-clean: bytes=16421 mismatches=0
+PASS reset-preserves-error: bytes=16385 mismatches=1
+PASS long-one-million: bytes=1000000 mismatches=0
+PASS actual C execution: 13 cases; split/loss/dup/corruption/reset/long sequence

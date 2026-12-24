@@ -1,0 +1,50 @@
+{
+  "hello_before": "HELLO version=1",
+  "case_result": {
+    "id": 1001,
+    "case": {
+      "name": "short-gap-sweep",
+      "size": 16384,
+      "pattern": 4,
+      "seed": 3235835917,
+      "chunks": [
+        1,
+        17,
+        127,
+        129,
+        257
+      ],
+      "gaps_ms": [
+        0,
+        0.2,
+        0.5,
+        1,
+        2,
+        5
+      ],
+      "random_chunks": false,
+      "quiet_ms": 300,
+      "mutation": ""
+    },
+    "submitted": 16384,
+    "blocks": 155,
+    "send_seconds": 1.5319999999919673,
+    "host_crc": "E81722F0",
+    "board": {
+      "id": "1001",
+      "status": "SHORT",
+      "expected": "16384",
+      "received": "3187",
+      "mismatch": "0",
+      "crc": "5A53AA7A",
+      "first_valid": "0",
+      "first": "0",
+      "want": "0",
+      "got": "0",
+      "elapsed_ms": "607"
+    },
+    "passed": false,
+    "error": "received: board=3187, host=16384"
+  },
+  "hello_after_error": "Board response timeout; partial=bytearray(b'')"
+}

@@ -1,0 +1,71 @@
+"""Replay #68 with the actual host-compiled APP C protocol. No serial, no firmware writes."""
+from pathlib import Path
+import json, csv, sys
+sys.dont_write_bytecode=True
+here=Path(__file__).resolve().parents[1]
+sys.path.insert(0,str(here.parents[1]/"tools"/"host"))
+import test_uart_rx_suite as t
+p=here/'raw'/'soak_153300_298415.json'
+c=t.suite.Case(**json.loads(p.read_text())['active_case']['case'])
+data=t.suite.payload(c.pattern,c.size,c.seed)
+parts=list(t.suite.schedule(c,len(data)))
+with p.with_name(p.stem+'_writes.csv').open() as f:
+    tx=[list(map(int,x)) for x in list(csv.reader(f))[1:] if x[0]=='68'][1:]
+assert [x[1] for x in tx]==[n for _,n,_ in parts]
+rx=[json.loads(x) for x in p.with_name(p.stem+'_rx.jsonl').read_text().splitlines()]
+rx=[r for r in rx if r["case_id"]==68]
+assert rx[0]["line"].startswith("READY ")
+err=rx[1:]
+assert all(r["line"].strip()=="ERROR command" for r in err)
+# Host time stamps. Approximate speed from long write durations, not wire measurements.
+ref=tx[0][2]-20_000_000
+events=[]
+expect=[]
+for j,(off,n,gap) in enumerate(parts):
+    group=bytearray()
+    for k in range(0,n,128):
+        v=data[off+k:off+min(n,k+128)]
+        estimated_ns=tx[j][2]+(k+len(v))*90.12e9/1048576
+        stamp=round((estimated_ns-ref)/1e6)
+        group+=t.feed(stamp,v)+t.poll(stamp)
+        if j>=6 and b'\n' in v:
+            expect.append(estimated_ns)
+    events.append(group)
+lead=t.feed(0,t.command(c,68))+t.poll(0)
+first=b''.join(events[:6])
+rest=b''.join(events[6:])
+end=t.poll(stamp+310)
+t.ProtocolTests.setUpClass()
+try:
+    app=t.ProtocolTests()
+    normal=app.execute(lead+first+rest+end)
+    lost=app.execute(lead+b''.join(events[:3]+events[4:])+end)
+    # Synthetic time jump after the sixth segment simulates a full quiet timeout.
+    gap=app.execute(lead+first+t.poll(round((tx[6][2]-ref)/1e6)+301))
+    fresh=app.execute(rest+end)
+    assert fresh==[r['line'].strip() for r in err]
+    assert len(expect)==len(err)
+    dt=[round((r["first_ns"]-x)/1e6,3) for r,x in zip(err,expect)]
+    # Align on the first timestamp, then shift the rest of the input by the
+    # simulated 301 ms gap, retaining all event boundaries in the original order.
+    shift=301
+    split=round((tx[6][2]-ref)/1e6)
+    tail=bytearray()
+    for j,(off,n,gap_ms) in enumerate(parts):
+        if j<6:continue
+        for k in range(0,n,128):
+            v=data[off+k:off+min(n,k+128)]
+            when=round((tx[j][2]+(k+len(v))*90.12e9/1048576-ref)/1e6)+shift
+            tail+=t.feed(when,v)+t.poll(when)
+    quiet=app.execute(lead+first+t.poll(split+301)+tail+t.poll(when+310))
+    assert quiet==gap+fresh and gap[1].startswith('RESULT id=68 status=SHORT')
+    assert normal[1].startswith('RESULT id=68 status=PASS') and lost[1].startswith('RESULT id=68 status=SHORT')
+    print(json.dumps(dict(case=68,host_replay_only=True,actual_segments=len(parts),
+        start_offset_segment_7=parts[6][0],observed_error_lines=len(err),
+        uninterrupted=normal,omit_segment_4_only=lost,forced_quiet_prefix=gap,
+        forced_quiet_subsequent_errors=len(quiet)-2,fresh_protocol_on_tail_errors=len(fresh),
+        fresh_matches_observed_tail=(fresh==[r['line'].strip() for r in err]),
+        last_19_segments_estimated_offset_range_ms=[min(dt),max(dt)],
+        note="Comparison of mechanisms only. Missing RESULT or unexpected active changes cannot prove hardware reset."),indent=2))
+finally:
+    t.ProtocolTests.tearDownClass()

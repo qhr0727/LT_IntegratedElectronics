@@ -1,0 +1,15 @@
+PASS: unregistered
+PASS: sparse-ports-independent
+PASS: duplicate-uart-rejected
+PASS: duplicate-ring-rejected
+PASS: duplicate-wake-rejected
+PASS: unsupported-port-not-registered
+PASS: async-start-stop-restart
+PASS: start-requires-confirmed-cleanup
+PASS: coalesced-binary-wake
+PASS: ring-wrap-without-new-wake
+PASS: stop-inside-parser
+PASS: producer-during-parser
+PASS: data-and-stop-wake-blocked-task
+PASS: 13 cases using real registration, backend and ring code
+Boundary: frontend and FreeRTOS are mocked; no hardware timing coverage.

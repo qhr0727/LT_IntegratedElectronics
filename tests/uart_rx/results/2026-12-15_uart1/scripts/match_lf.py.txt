@@ -1,0 +1,44 @@
+"""Match application command errors to LF locations in the original 1 MiB streams, offline only."""
+import csv, json, sys
+from pathlib import Path
+sys.dont_write_bytecode=True
+here=Path(__file__).resolve().parents[1]
+sys.path.insert(0,str(here.parents[1]/'tools'))
+import uart_rx_suite as s
+p=here/'raw'/'observe_153918_359256.json'
+q=json.loads(p.read_text())
+rx=[json.loads(l) for l in p.with_name(p.stem+'_rx.jsonl').read_text().splitlines()]
+with p.with_name(p.stem+'_writes.csv').open() as f:
+    trace=list(csv.DictReader(f))
+def match(i):
+    c=next(r['case'] for r in q['failures'] if r['id']==i)
+    data=s.payload(c['pattern'],c['size'],c['seed'])
+    lf=[j for j,b in enumerate(data) if b==10]
+    times=[r['first_ns'] for r in rx if r['case_id']==i and r.get('line','').strip()=='ERROR command']
+    start=next(int(row['write_start_ns']) for row in trace if int(row['case_id'])==i and int(row['bytes'])==len(data))
+    period=11001000
+    residuals=[(y-x)-round((y-x)/period)*period for x,y in zip(times,times[1:])]
+    # Split only at measured inter-reply residuals greater than 3 ms.
+    edges=[0]+[j+1 for j,r in enumerate(residuals) if abs(r)>3000000]+[len(times)]
+    blocks=[]
+    for a,b in zip(edges,edges[1:]):
+        idx=[0]
+        for x,y in zip(times[a:b-1],times[a+1:b]):
+            idx.append(idx[-1]+round((y-x)/period))
+        pattern=bytearray(idx[-1]+1)
+        for k in idx:pattern[k]=1
+        hits=[]
+        for phase in range(128):
+            bits=bytearray((len(data)-phase+127)//128)
+            for j in lf:
+                if j>=phase:
+                    bits[(j-phase)//128]=1
+            pos=bits.find(pattern)
+            while pos!=-1:
+                hits.append(pos*128+phase)
+                pos=bits.find(pattern,pos+1)
+        blocks.append(dict(first_reply_index=a+1,last_reply_index=b,replies=b-a,
+            half_groups=len(pattern),candidate_starts=sorted(hits),phases=sorted(set(v%128 for v in hits))))
+    return dict(id=i,first_error_ms=(times[0]-start)/1e6,errors=len(times),first_ns=times[0],
+        outlier_residual_ms=[round(residuals[e-1]/1e6,4) for e in edges[1:-1]],matches=blocks)
+print(json.dumps(dict(model="For each group of 128 consecutive bytes containing LF, expect one command error. Host timing approximates group spacing at 11.001 ms. Matching offsets are hypotheses, not hardware measurements.",cases=[match(i) for i in (58,85)]),indent=2))

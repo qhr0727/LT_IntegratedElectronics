@@ -1,0 +1,8 @@
+{
+  "port": "COM56",
+  "baud": 115200,
+  "sent_hex": "48454c4c4f0a",
+  "submitted": 6,
+  "received_hex": "48454c4c4f2076657273696f6e3d310d0a",
+  "received_ascii": "b'HELLO version=1\\r\\n'"
+}

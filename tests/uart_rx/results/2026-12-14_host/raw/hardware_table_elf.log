@@ -1,0 +1,89 @@
+BUILD E:\wuzihao_code\s32k396_FreeRTos_Lab\artifacts\uart1_rx_dma\rx_table_bpgth4dg files 116 errors 0 warnings 0
+
+LINK 0 warnings 24
+   text	   data	    bss	    dec	    hex	filename
+ 190640	     12	  35696	 226348	  3742c	E:\wuzihao_code\s32k396_FreeRTos_Lab\artifacts\uart1_rx_dma\rx_table_bpgth4dg\uart_rx.elf
+
+20460020 00000140 b s_uartObjects
+0042b5f4 00000020 t s_uartRxHardware
+0040e128 00000068 T Uart_EventCallback
+004032f0 00000146 t UartRx_ConfigsValid
+00403296 0000005a t UartRx_Find
+00403578 00000036 T UartRx_GetState
+004035ec 00000064 T UartRx_HandleInterrupt
+00403436 000000d2 T UartRx_Init
+00403e40 00000074 T UartRx_InitHardware
+00403b20 00000056 t UartRx_IsReceiveError
+004035ae 0000003e T UartRx_Process
+00403508 00000036 T UartRx_Start
+0040353e 0000003a T UartRx_Stop
+004038fc 00000052 t UartRxBackend_CompleteStart
+0040394e 00000044 t UartRxBackend_CompleteStop
+00403a78 0000001e T UartRxBackend_GetState
+00403992 0000002a T UartRxBackend_Init
+00403a96 00000088 T UartRxBackend_Process
+004039bc 0000004a T UartRxBackend_RequestStart
+00403a06 00000052 T UartRxBackend_RequestStop
+00403a58 00000020 T UartRxBackend_RequestStopFromISR
+004038b4 00000048 t UartRxBackend_SelectWork
+00404170 00000082 t UartRxFrontend_Arm
+00404384 00000046 T UartRxFrontend_BlockRequests
+004041f2 000000a4 t UartRxFrontend_Collect
+00404098 00000036 t UartRxFrontend_DisableDma
+00403eb4 00000044 t UartRxFrontend_FindHardware
+0040448c 0000013a T UartRxFrontend_HandleInterrupt
+00404296 0000007e T UartRxFrontend_Init
+00403ef8 00000130 t UartRxFrontend_ResolveMux
+00404142 0000002e t UartRxFrontend_SetCircular
+00404028 00000070 t UartRxFrontend_SetMux
+00404314 00000070 T UartRxFrontend_Start
+004043ca 000000c2 T UartRxFrontend_Stop
+004040ce 00000074 t UartRxFrontend_WaitInactive
+header uart_rx.h OK
+header uart_rx_backend.h OK
+header uart_rx_frontend.h OK
+
+Identical linker warnings to prior build.
+$1 = 320
+$2 = 32
+$3 = {{base = 0x4032c000, config = 0x42c824 <Lpuart_Uart_Ip_xHwConfigPB_1>, uartInstance = 1 '\001', muxInstance = 0 '\000', muxSource = 40 '(', idleCfg = 3 '\003', hasReir = true}, {base = 0x40328000, config = 0x42c854 <Lpuart_Uart_Ip_xHwConfigPB_0>, uartInstance = 0 '\000', muxInstance = 0 '\000', muxSource = 38 '&', idleCfg = 6 '\006', hasReir = true}}
+$4 = {{Instance = 0 '\000', Channel = 0 '\000', ConfigValue = 168 '\250'}, {Instance = 0 '\000', Channel = 1 '\001', ConfigValue = 166 '\246'}}
+$5 = 2 '\002'
+$6 = {BaudRate = 115440, BaudRateDivisor = 33, BaudOverSamplingRatio = 21 '\025', ParityMode = LPUART_UART_IP_PARITY_DISABLED, StopBitsCount = LPUART_UART_IP_ONE_STOP_BIT, BitCountPerChar = LPUART_UART_IP_8_BITS_PER_CHAR, TransferType = LPUART_UART_IP_USING_DMA, Callback = 0x40e129 <Uart_EventCallback>, CallbackParam = 0x0, RxDMAChannel = 0, TxDMAChannel = 255, StateStruct = 0x20460a14 <Lpuart_Uart_Ip_apStateStructure>}
+$7 = {LogicChId = 0, HwVersId = 3 '\003', HwInstId = 0 '\000', HwChId = 0 '\000', IntCallback = 0x40e191 <Uart1_RxDma_DmaCallback>, ErrIntCallback = 0x40e19f <Uart1_RxDma_DmaErrorCallback>}
+$8 = {BaudRate = 919540, BaudRateDivisor = 3, BaudOverSamplingRatio = 29 '\035', ParityMode = LPUART_UART_IP_PARITY_DISABLED, StopBitsCount = LPUART_UART_IP_ONE_STOP_BIT, BitCountPerChar = LPUART_UART_IP_8_BITS_PER_CHAR, TransferType = LPUART_UART_IP_USING_DMA, Callback = 0x40e129 <Uart_EventCallback>, CallbackParam = 0x0, RxDMAChannel = 1, TxDMAChannel = 255, StateStruct = 0x20460a34 <Lpuart_Uart_Ip_apStateStructure+32>}
+$9 = {LogicChId = 1, HwVersId = 3 '\003', HwInstId = 0 '\000', HwChId = 1 '\001', IntCallback = 0x40e1ad <Uart0_RxDma_DmaCallback>, ErrIntCallback = 0x40e1bb <Uart0_RxDma_DmaErrorCallback>}
+
+Hardware_Init
+40ce8a:	f002 fbfb 	bl	40f684 <Clock_Ip_Init>
+40ce98:	f7f6 f95e 	bl	403158 <STM_Init>
+40ce9e:	f011 ff01 	bl	41eca4 <OsIf_Init>
+40cea6:	f01d f8e9 	bl	42a07c <Siul2_Port_Ip_Init>
+40ceb6:	f00f f9bb 	bl	41c230 <IntCtrl_Ip_Init>
+40cec8:	f01c fb7c 	bl	4295c4 <Siul2_Icu_Ip_Init>
+40ceda:	f01c fe13 	bl	429b04 <Siul2_Icu_Ip_EnableNotification>
+40cee2:	f01c fda3 	bl	429a2c <Siul2_Icu_Ip_EnableInterrupt>
+40cef8:	f00b fdf0 	bl	418adc <Dma_Ip_Init>
+40cf08:	f00e ff52 	bl	41bdb0 <Dma_Mux_Ip_Init>
+40cf0c:	f7f6 ff98 	bl	403e40 <UartRx_InitHardware>
+UartRxFrontend_SetMux
+404076:	f01a fd7b 	bl	41eb70 <OsIf_Interrupts_SuspendAllInterrupts>
+40407e:	f017 fe97 	bl	41bdb0 <Dma_Mux_Ip_Init>
+404082:	f3bf 8f4f 	dsb	sy
+404086:	f01a fdaf 	bl	41ebe8 <OsIf_Interrupts_ResumeAllInterrupts>
+UartRxFrontend_Start
+40431e:	f7ff fe83 	bl	404028 <UartRxFrontend_SetMux>
+404324:	f7ff feb8 	bl	404098 <UartRxFrontend_DisableDma>
+404336:	f7ff feca 	bl	4040ce <UartRxFrontend_WaitInactive>
+40434a:	f006 fd3f 	bl	40adcc <vPortEnterCritical>
+404356:	f7ff ff0b 	bl	404170 <UartRxFrontend_Arm>
+404370:	f000 f808 	bl	404384 <UartRxFrontend_BlockRequests>
+404374:	f006 fd5a 	bl	40ae2c <vPortExitCritical>
+UartRxFrontend_Arm
+404186:	f019 f8dd 	bl	41d344 <Lpuart_Uart_Ip_AsyncReceive>
+404198:	f7ff ff7e 	bl	404098 <UartRxFrontend_DisableDma>
+4041aa:	f7ff ffca 	bl	404142 <UartRxFrontend_SetCircular>
+4041c4:	f3bf 8f4f 	dsb	sy
+4041d0:	f014 feb8 	bl	418f44 <Dma_Ip_SetLogicChannelCommand>
+4041e4:	f7ff ff20 	bl	404028 <UartRxFrontend_SetMux>
+BSP optimized compile (-O2 -Werror -Wshadow) OK

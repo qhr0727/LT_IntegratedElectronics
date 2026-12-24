@@ -1,0 +1,213 @@
+{
+  "started_utc": "2026-12-15T07:21:57.585284+00:00",
+  "port": "COM3",
+  "hwid": "USB VID:PID=1A86:7523 SER= LOCATION=1-2.2",
+  "baud": 115200,
+  "host_elf_sha256": "c0e026cc4f34b7fd7b85e30ed676848e3c6e1382cb7be9bb628e586af54b3c69",
+  "script_sha256": "a07b630ab7a98b1f22862aafb43de57d2f7f5f6efaa4943002e71af551ada00e",
+  "suite_sha256": "45d7466edddab779249ef8174c0eaf34aaf474267be309fc4414f09570bbde9c",
+  "timing": {
+    "intra_max_us": 300,
+    "inter_min_ms": 2,
+    "host_min_gap_ms": 5,
+    "wire_timing_measured": false
+  },
+  "cases": [
+    {
+      "id": 32,
+      "case": {
+        "name": "pattern-mixed",
+        "size": 8192,
+        "pattern": 8,
+        "seed": 3235835917,
+        "chunks": [],
+        "gaps_ms": [
+          5
+        ],
+        "random_chunks": false,
+        "quiet_ms": 300,
+        "mutation": ""
+      },
+      "submitted": 8192,
+      "blocks": 1,
+      "send_seconds": 0.7190000000009604,
+      "host_crc": "698501DF",
+      "board": {
+        "id": "32",
+        "status": "PASS",
+        "expected": "8192",
+        "received": "8192",
+        "mismatch": "0",
+        "crc": "698501DF",
+        "first_valid": "0",
+        "first": "0",
+        "want": "0",
+        "got": "0",
+        "elapsed_ms": "1018"
+      },
+      "passed": true,
+      "phase": "repeat32",
+      "started_utc": "2026-12-15T07:21:57.610446+00:00",
+      "finished_utc": "2026-12-15T07:21:58.655800+00:00"
+    },
+    {
+      "id": 32,
+      "case": {
+        "name": "pattern-mixed",
+        "size": 8192,
+        "pattern": 8,
+        "seed": 3235835917,
+        "chunks": [],
+        "gaps_ms": [
+          5
+        ],
+        "random_chunks": false,
+        "quiet_ms": 300,
+        "mutation": ""
+      },
+      "submitted": 8192,
+      "blocks": 1,
+      "send_seconds": 0.7190000000009604,
+      "host_crc": "698501DF",
+      "board": {
+        "id": "32",
+        "status": "PASS",
+        "expected": "8192",
+        "received": "8192",
+        "mismatch": "0",
+        "crc": "698501DF",
+        "first_valid": "0",
+        "first": "0",
+        "want": "0",
+        "got": "0",
+        "elapsed_ms": "1019"
+      },
+      "passed": true,
+      "phase": "repeat32",
+      "started_utc": "2026-12-15T07:21:58.674125+00:00",
+      "finished_utc": "2026-12-15T07:21:59.718646+00:00"
+    },
+    {
+      "id": 32,
+      "case": {
+        "name": "pattern-mixed",
+        "size": 8192,
+        "pattern": 8,
+        "seed": 3235835917,
+        "chunks": [],
+        "gaps_ms": [
+          5
+        ],
+        "random_chunks": false,
+        "quiet_ms": 300,
+        "mutation": ""
+      },
+      "submitted": 8192,
+      "blocks": 1,
+      "send_seconds": 0.7190000000009604,
+      "host_crc": "698501DF",
+      "board": {
+        "id": "32",
+        "status": "PASS",
+        "expected": "8192",
+        "received": "8192",
+        "mismatch": "0",
+        "crc": "698501DF",
+        "first_valid": "0",
+        "first": "0",
+        "want": "0",
+        "got": "0",
+        "elapsed_ms": "1019"
+      },
+      "passed": true,
+      "phase": "repeat32",
+      "started_utc": "2026-12-15T07:21:59.735693+00:00",
+      "finished_utc": "2026-12-15T07:22:00.781632+00:00"
+    },
+    {
+      "id": 32,
+      "case": {
+        "name": "pattern-mixed",
+        "size": 8192,
+        "pattern": 8,
+        "seed": 3235835917,
+        "chunks": [],
+        "gaps_ms": [
+          5
+        ],
+        "random_chunks": false,
+        "quiet_ms": 300,
+        "mutation": ""
+      },
+      "submitted": 8192,
+      "blocks": 1,
+      "send_seconds": 0.7190000000009604,
+      "host_crc": "698501DF",
+      "board": {
+        "id": "32",
+        "status": "PASS",
+        "expected": "8192",
+        "received": "8192",
+        "mismatch": "0",
+        "crc": "698501DF",
+        "first_valid": "0",
+        "first": "0",
+        "want": "0",
+        "got": "0",
+        "elapsed_ms": "1019"
+      },
+      "passed": true,
+      "phase": "repeat32",
+      "started_utc": "2026-12-15T07:22:00.799633+00:00",
+      "finished_utc": "2026-12-15T07:22:01.843916+00:00"
+    }
+  ],
+  "handshakes": [
+    {
+      "phase": "initial",
+      "utc": "2026-12-15T07:21:57.609419+00:00",
+      "reply": "HELLO version=1"
+    },
+    {
+      "phase": "after-1",
+      "utc": "2026-12-15T07:21:58.673118+00:00",
+      "reply": "HELLO version=1"
+    },
+    {
+      "phase": "after-2",
+      "utc": "2026-12-15T07:21:59.734702+00:00",
+      "reply": "HELLO version=1"
+    },
+    {
+      "phase": "after-3",
+      "utc": "2026-12-15T07:22:00.798634+00:00",
+      "reply": "HELLO version=1"
+    },
+    {
+      "phase": "after-4",
+      "utc": "2026-12-15T07:22:01.860914+00:00",
+      "reply": "HELLO version=1"
+    }
+  ],
+  "completed": false,
+  "active_case": {
+    "id": 32,
+    "phase": "repeat32",
+    "case": {
+      "name": "pattern-mixed",
+      "size": 8192,
+      "pattern": 8,
+      "seed": 3235835917,
+      "chunks": [],
+      "gaps_ms": [
+        5
+      ],
+      "random_chunks": false,
+      "quiet_ms": 300,
+      "mutation": ""
+    },
+    "started_utc": "2026-12-15T07:22:01.861914+00:00"
+  },
+  "error": "RuntimeError(\"Expected RESULT, received 'ERROR command'\")",
+  "finished_utc": "2026-12-15T07:22:03.421531+00:00"
+}

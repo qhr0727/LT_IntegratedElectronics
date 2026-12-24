@@ -1,0 +1,24 @@
+{
+    "version": "2.0.0",
+    "tasks": [
+        {
+            "label": "S32DS: 自动同步 IntelliSense",
+            "type": "process",
+            "command": "python",
+            "args": ["${workspaceFolder}/tools/sync_vscode_config.py", "--watch"],
+            "options": {"cwd": "${workspaceFolder}"},
+            "isBackground": true,
+            "problemMatcher": [],
+            "runOptions": {"runOn": "folderOpen", "instanceLimit": 1},
+            "presentation": {"reveal": "never", "panel": "dedicated", "showReuseMessage": false}
+        },
+        {
+            "label": "S32DS: 立即同步 IntelliSense",
+            "type": "process",
+            "command": "python",
+            "args": ["${workspaceFolder}/tools/sync_vscode_config.py"],
+            "options": {"cwd": "${workspaceFolder}"},
+            "problemMatcher": []
+        }
+    ]
+}

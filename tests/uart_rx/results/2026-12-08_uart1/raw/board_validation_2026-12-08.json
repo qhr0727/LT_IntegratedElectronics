@@ -1,0 +1,101 @@
+{
+  "date": "2026-12-08",
+  "port": "COM53",
+  "baud": 115200,
+  "breakInjectionExecuted": true,
+  "skipAllBreakpoints": false,
+  "evidence": [
+    {
+      "stage": "initial",
+      "time": "2026-12-08T09:11:37.698Z",
+      "details": "\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t236 text field (编辑) Value: Name : diagnostics Details:{port = {state = UART_RX_PORT_RUNNING, faults = 0, dmaErrors = 0, uartStatus = 0, receivedBytes = 0, droppedBytes = 0, dmaIrqCount = 0, idleCount = 0, errorCount = 0, armCount = 1, restartCount = 0, deadlineCount = 0, pollCollectCount = 0, ringHighWater = 0, ringUsed = 0, lastDmaPosition = 0, maxServiceTicks = 2001}, lastFault = {state = UART_RX_PORT_UNINITIALIZED, faults = 0, dmaErrors = 0, uartStatus = 0, receivedBytes = 0, droppedBytes = 0, dmaIrqCount = 0, idleCount = 0, errorCount = 0, armCount = 0, restartCount = 0, deadlineCount = 0, pollCollectCount = 0, ringHighWater = 0, ringUsed = 0, lastDmaPosition = 0, maxServiceTicks = 0}, lastResult = UART_RX_PORT_OK, wakeCount = 0, recoveryCount = 0, failedSessions = 0, lastFaults = 0, stackFreeWords = 121} Default:{...} Decimal:{...} Hex:{...} Binary:{...} Octal:{...} ID: 397226"
+    },
+    {
+      "stage": "16-byte test diagnostics",
+      "sent": 16,
+      "time": "2026-12-08T09:12:51.011Z",
+      "details": "\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t236 text field (编辑) Value: Name : diagnostics Details:{port = {state = UART_RX_PORT_FAULT, faults = 34, dmaErrors = 0, uartStatus = 5, receivedBytes = 0, droppedBytes = 0, dmaIrqCount = 0, idleCount = 0, errorCount = 1, armCount = 1, restartCount = 0, deadlineCount = 0, pollCollectCount = 0, ringHighWater = 0, ringUsed = 0, lastDmaPosition = 0, maxServiceTicks = 2001}, lastFault = {state = UART_RX_PORT_FAULT, faults = 2, dmaErrors = 0, uartStatus = 5, receivedBytes = 0, droppedBytes = 0, dmaIrqCount = 0, idleCount = 0, errorCount = 1, armCount = 1, restartCount = 0, deadlineCount = 0, pollCollectCount = 0, ringHighWater = 0, ringUsed = 0, lastDmaPosition = 0, maxServiceTicks = 2001}, lastResult = UART_RX_PORT_UART_ERROR, wakeCount = 1, recoveryCount = 0, failedSessions = 1, lastFaults = 34, stackFreeWords = 121} Default:{...} Decimal:{...} Hex:{...} Binary:{...} Octal:{...} ID: 397226"
+    },
+    {
+      "stage": "fixed_initial",
+      "details": "\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t1921 text field (编辑) Value: Name : diagnostics Details:{port = {state = UART_RX_PORT_RUNNING, faults = 0, dmaErrors = 0, uartStatus = 0, receivedBytes = 0, droppedBytes = 0, dmaIrqCount = 0, idleCount = 0, errorCount = 0, armCount = 1, restartCount = 0, deadlineCount = 0, pollCollectCount = 0, ringHighWater = 0, ringUsed = 0, lastDmaPosition = 0, maxServiceTicks = 2001}, lastFault = {state = UART_RX_PORT_UNINITIALIZED, faults = 0, dmaErrors = 0, uartStatus = 0, receivedBytes = 0, droppedBytes = 0, dmaIrqCount = 0, idleCount = 0, errorCount = 0, armCount = 0, restartCount = 0, deadlineCount = 0, pollCollectCount = 0, ringHighWater = 0, ringUsed = 0, lastDmaPosition = 0, maxServiceTicks = 0}, lastResult = UART_RX_PORT_OK, wakeCount = 0, recoveryCount = 0, failedSessions = 0, lastFaults = 0, stackFreeWords = 121} Default:{...} Decimal:{...} Hex:{...} Binary:{...} Octal:{...} ID: 528298"
+    },
+    {
+      "stage": "fixed_16_bytes",
+      "details": "\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t1921 text field (编辑) Value: Name : diagnostics Details:{port = {state = UART_RX_PORT_RUNNING, faults = 0, dmaErrors = 0, uartStatus = 0, receivedBytes = 16, droppedBytes = 0, dmaIrqCount = 0, idleCount = 1, errorCount = 0, armCount = 2, restartCount = 0, deadlineCount = 0, pollCollectCount = 0, ringHighWater = 16, ringUsed = 0, lastDmaPosition = 0, maxServiceTicks = 2001}, lastFault = {state = UART_RX_PORT_UNINITIALIZED, faults = 0, dmaErrors = 0, uartStatus = 0, receivedBytes = 0, droppedBytes = 0, dmaIrqCount = 0, idleCount = 0, errorCount = 0, armCount = 0, restartCount = 0, deadlineCount = 0, pollCollectCount = 0, ringHighWater = 0, ringUsed = 0, lastDmaPosition = 0, maxServiceTicks = 0}, lastResult = UART_RX_PORT_OK, wakeCount = 1, recoveryCount = 0, failedSessions = 0, lastFaults = 0, stackFreeWords = 121} Default:{...} Decimal:{...} Hex:{...} Binary:{...} Octal:{...} ID: 528298"
+    },
+    {
+      "stage": "DCMRWD12",
+      "value": 1025,
+      "hex": "0x401"
+    },
+    {
+      "stage": "restart_app_300_checker",
+      "details": "\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t1762 text field (编辑) Value: Name : s_uart1Checker Details:{expected_state = 1896156265, reset_count = 0, total_bytes = 300, session_bytes = 300, mismatch_count = 0, first_error_offset = 0, first_error_session_offset = 0, last_error_offset = 0, first_error_session = 0, first_expected = 0 '\\0', first_actual = 0 '\\0', first_error_valid = false} Default:{...} Decimal:{...} Hex:{...} Binary:{...} Octal:{...} ID: 265978"
+    },
+    {
+      "stage": "restart_app_300_receiver",
+      "details": "\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t1762 text field (编辑) Value: Name : s_uart1Receiver Details:{config = {device = 0x20403bf0 <s_uart1>, consumer = {object = 0x20403158 <s_uart1Checker>, feed = 0x40b451 <Uart1Checker_Feed>, reset = 0x40b46d <Uart1Checker_Reset>}, name = 0x42ba10 \"UartRx1\", stack = 0x20402bd0 <s_uart1TaskStack>, stackDepth = 256, priority = 2, pollPeriodMs = 2, feedLimit = 128}, wakeStorage = {pvDummy1 = {0x20402ff8 <s_uart1Receiver+40>, 0x20402ff8 <s_uart1Receiver+40>, 0x20402ff8 <s_uart1Receiver+40>}, u = {pvDummy2 = 0x20402ff8 <s_uart1Receiver+40>, uxDummy2 = 541077496}, xDummy3 = {{uxDummy2 = 0, pvDummy3 = 0x20403010 <s_uart1Receiver+64>, xDummy4 = {xDummy2 = 4294967295, pvDummy3 = {0x20403010 <s_uart1Receiver+64>, 0x20403010 <s_uart1Receiver+64>}}}, {uxDummy2 = 1, pvDummy3 = 0x20403024 <s_uart1Receiver+84>, xDummy4 = {xDummy2 = 4294967295, pvDummy3 = {0x20403060 <s_uart1Receiver+144>, 0x20403060 <s_uart1Receiver+144>}}}}, uxDummy4 = {0, 1, 0}, ucDummy5 = \"ÿÿ\", ucDummy6 = 1 '\\001', uxDummy8 = 0, ucDummy9 = 3 '\\003'}, taskStorage = {pxDummy1 = 0x20402f2c <s_uart1TaskStack+860>, xDummy3 = {{xDummy2 = 60731, pvDummy3 = {0x20402920 <g_labTestTaskTcb+4>, 0x204001ac <xDelayedTaskList1+8>, 0x20403048 <s_uart1Receiver+120>, 0x204001a4 <xDelayedTaskList1>}}, {xDummy2 = 18, pvDummy3 = {0x20403024 <s_uart1Receiver+84>, 0x20403024 <s_uart1Receiver+84>, 0x20403048 <s_uart1Receiver+120>, 0x2040301c <s_uart1Receiver+76>}}}, uxDummy5 = 2, pxDummy6 = 0x20402bd0 <s_uart1TaskStack>, ucDummy7 = \"UartRx1\", '\\0' <repeats 12 times>, pxDummy8 = 0x20402fc8 <s_uart1TaskStack+1016>, uxDummy10 = {2, 0}, uxDummy12 = {2, 0}, ulDummy18 = {0}, ucDummy19 = \"\", uxDummy20 = 2 '\\002', ucDummy21 = 0 '\\0'}, wake = 0x20402ff8 <s_uart1Receiver+40>, task = 0x20403048 <s_uart1Receiver+120>, state = UART_RX_RECEIVER_RUNNING, diagnostics = {port = {state = UART_RX_PORT_RUNNING, faults = 0, dmaErrors = 0, uartStatus = 0, receivedBytes = 300, droppedBytes = 0, dmaIrqCount = 2, idleCount = 1, errorCount = 0, armCount = 2, restartCount = 0, deadlineCount = 0, pollCollectCount = 0, ringHighWater = 128, ringUsed = 0, lastDmaPosition = 0, maxServiceTicks = 2001}, lastFault = {state = UART_RX_PORT_UNINITIALIZED, faults = 0, dmaErrors = 0, uartStatus = 0, receivedBytes = 0, droppedBytes = 0, dmaIrqCount = 0, idleCount = 0, errorCount = 0, armCount = 0, restartCount = 0, deadlineCount = 0, pollCollectCount = 0, ringHighWater = 0, ringUsed = 0, lastDmaPosition = 0, maxServiceTicks = 0}, lastResult = UART_RX_PORT_OK, wakeCount = 3, recoveryCount = 0, failedSessions = 0, lastFaults = 0, stackFreeWords = 121}} Default:{...} Decimal:{...} Hex:{...} Binary:{...} Octal:{...} ID: 265978"
+    },
+    {
+      "stage": "boundary_10391_receiver",
+      "details": "\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t1762 text field (编辑) Value: Name : s_uart1Receiver Details:{config = {device = 0x20403bf0 <s_uart1>, consumer = {object = 0x20403158 <s_uart1Checker>, feed = 0x40b451 <Uart1Checker_Feed>, reset = 0x40b46d <Uart1Checker_Reset>}, name = 0x42ba10 \"UartRx1\", stack = 0x20402bd0 <s_uart1TaskStack>, stackDepth = 256, priority = 2, pollPeriodMs = 2, feedLimit = 128}, wakeStorage = {pvDummy1 = {0x20402ff8 <s_uart1Receiver+40>, 0x20402ff8 <s_uart1Receiver+40>, 0x20402ff8 <s_uart1Receiver+40>}, u = {pvDummy2 = 0x20402ff8 <s_uart1Receiver+40>, uxDummy2 = 541077496}, xDummy3 = {{uxDummy2 = 0, pvDummy3 = 0x20403010 <s_uart1Receiver+64>, xDummy4 = {xDummy2 = 4294967295, pvDummy3 = {0x20403010 <s_uart1Receiver+64>, 0x20403010 <s_uart1Receiver+64>}}}, {uxDummy2 = 1, pvDummy3 = 0x20403024 <s_uart1Receiver+84>, xDummy4 = {xDummy2 = 4294967295, pvDummy3 = {0x20403060 <s_uart1Receiver+144>, 0x20403060 <s_uart1Receiver+144>}}}}, uxDummy4 = {0, 1, 0}, ucDummy5 = \"ÿÿ\", ucDummy6 = 1 '\\001', uxDummy8 = 0, ucDummy9 = 3 '\\003'}, taskStorage = {pxDummy1 = 0x20402f2c <s_uart1TaskStack+860>, xDummy3 = {{xDummy2 = 104219, pvDummy3 = {0x20402920 <g_labTestTaskTcb+4>, 0x204001ac <xDelayedTaskList1+8>, 0x20403048 <s_uart1Receiver+120>, 0x204001a4 <xDelayedTaskList1>}}, {xDummy2 = 18, pvDummy3 = {0x20403024 <s_uart1Receiver+84>, 0x20403024 <s_uart1Receiver+84>, 0x20403048 <s_uart1Receiver+120>, 0x2040301c <s_uart1Receiver+76>}}}, uxDummy5 = 2, pxDummy6 = 0x20402bd0 <s_uart1TaskStack>, ucDummy7 = \"UartRx1\", '\\0' <repeats 12 times>, pxDummy8 = 0x20402fc8 <s_uart1TaskStack+1016>, uxDummy10 = {2, 0}, uxDummy12 = {2, 0}, ulDummy18 = {0}, ucDummy19 = \"\", uxDummy20 = 2 '\\002', ucDummy21 = 0 '\\0'}, wake = 0x20402ff8 <s_uart1Receiver+40>, task = 0x20403048 <s_uart1Receiver+120>, state = UART_RX_RECEIVER_RUNNING, diagnostics = {port = {state = UART_RX_PORT_RUNNING, faults = 0, dmaErrors = 0, uartStatus = 0, receivedBytes = 10391, droppedBytes = 0, dmaIrqCount = 79, idleCount = 11, errorCount = 0, armCount = 12, restartCount = 0, deadlineCount = 0, pollCollectCount = 0, ringHighWater = 128, ringUsed = 0, lastDmaPosition = 0, maxServiceTicks = 2001}, lastFault = {state = UART_RX_PORT_UNINITIALIZED, faults = 0, dmaErrors = 0, uartStatus = 0, receivedBytes = 0, droppedBytes = 0, dmaIrqCount = 0, idleCount = 0, errorCount = 0, armCount = 0, restartCount = 0, deadlineCount = 0, pollCollectCount = 0, ringHighWater = 0, ringUsed = 0, lastDmaPosition = 0, maxServiceTicks = 0}, lastResult = UART_RX_PORT_OK, wakeCount = 90, recoveryCount = 0, failedSessions = 0, lastFaults = 0, stackFreeWords = 121}} Default:{...} Decimal:{...} Hex:{...} Binary:{...} Octal:{...} ID: 265978"
+    },
+    {
+      "stage": "boundary_10391_checker",
+      "details": "\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t1762 text field (编辑) Value: Name : s_uart1Checker Details:{expected_state = 4240888502, reset_count = 0, total_bytes = 10391, session_bytes = 10391, mismatch_count = 0, first_error_offset = 0, first_error_session_offset = 0, last_error_offset = 0, first_error_session = 0, first_expected = 0 '\\0', first_actual = 0 '\\0', first_error_valid = false} Default:{...} Decimal:{...} Hex:{...} Binary:{...} Octal:{...} ID: 265978"
+    },
+    {
+      "stage": "stress_1MiB_not_accepted",
+      "sender": {
+        "startOffset": 10391,
+        "bytes": 1048576,
+        "expectedTotal": 1058967,
+        "expectedState": 2349686866,
+        "elapsedSeconds": 90.265
+      },
+      "result": "PEmicro exited before target counters could be read; no pass/fail conclusion for firmware",
+      "reconnectError": "E54431355 target connection failed"
+    },
+    {
+      "stage": "reconnect_64KiB_checker",
+      "details": "\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t220 text field (编辑) Value: Name : s_uart1Checker Details:{expected_state = 1406234673, reset_count = 0, total_bytes = 65536, session_bytes = 65536, mismatch_count = 0, first_error_offset = 0, first_error_session_offset = 0, last_error_offset = 0, first_error_session = 0, first_expected = 0 '\\0', first_actual = 0 '\\0', first_error_valid = false} Default:{...} Decimal:{...} Hex:{...} Binary:{...} Octal:{...} ID: 265978"
+    },
+    {
+      "stage": "reconnect_64KiB_receiver",
+      "details": "\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t220 text field (编辑) Value: Name : s_uart1Receiver Details:{config = {device = 0x20403bf0 <s_uart1>, consumer = {object = 0x20403158 <s_uart1Checker>, feed = 0x40b451 <Uart1Checker_Feed>, reset = 0x40b46d <Uart1Checker_Reset>}, name = 0x42ba10 \"UartRx1\", stack = 0x20402bd0 <s_uart1TaskStack>, stackDepth = 256, priority = 2, pollPeriodMs = 2, feedLimit = 128}, wakeStorage = {pvDummy1 = {0x20402ff8 <s_uart1Receiver+40>, 0x20402ff8 <s_uart1Receiver+40>, 0x20402ff8 <s_uart1Receiver+40>}, u = {pvDummy2 = 0x20402ff8 <s_uart1Receiver+40>, uxDummy2 = 541077496}, xDummy3 = {{uxDummy2 = 0, pvDummy3 = 0x20403010 <s_uart1Receiver+64>, xDummy4 = {xDummy2 = 4294967295, pvDummy3 = {0x20403010 <s_uart1Receiver+64>, 0x20403010 <s_uart1Receiver+64>}}}, {uxDummy2 = 1, pvDummy3 = 0x20403024 <s_uart1Receiver+84>, xDummy4 = {xDummy2 = 4294967295, pvDummy3 = {0x20403060 <s_uart1Receiver+144>, 0x20403060 <s_uart1Receiver+144>}}}}, uxDummy4 = {0, 1, 0}, ucDummy5 = \"ÿÿ\", ucDummy6 = 1 '\\001', uxDummy8 = 0, ucDummy9 = 3 '\\003'}, taskStorage = {pxDummy1 = 0x20402f2c <s_uart1TaskStack+860>, xDummy3 = {{xDummy2 = 53529, pvDummy3 = {0x20402920 <g_labTestTaskTcb+4>, 0x204001ac <xDelayedTaskList1+8>, 0x20403048 <s_uart1Receiver+120>, 0x204001a4 <xDelayedTaskList1>}}, {xDummy2 = 18, pvDummy3 = {0x20403024 <s_uart1Receiver+84>, 0x20403024 <s_uart1Receiver+84>, 0x20403048 <s_uart1Receiver+120>, 0x2040301c <s_uart1Receiver+76>}}}, uxDummy5 = 2, pxDummy6 = 0x20402bd0 <s_uart1TaskStack>, ucDummy7 = \"UartRx1\", '\\0' <repeats 12 times>, pxDummy8 = 0x20402fc8 <s_uart1TaskStack+1016>, uxDummy10 = {2, 0}, uxDummy12 = {2, 0}, ulDummy18 = {0}, ucDummy19 = \"\", uxDummy20 = 2 '\\002', ucDummy21 = 0 '\\0'}, wake = 0x20402ff8 <s_uart1Receiver+40>, task = 0x20403048 <s_uart1Receiver+120>, state = UART_RX_RECEIVER_RUNNING, diagnostics = {port = {state = UART_RX_PORT_RUNNING, faults = 0, dmaErrors = 0, uartStatus = 0, receivedBytes = 65536, droppedBytes = 0, dmaIrqCount = 512, idleCount = 1, errorCount = 0, armCount = 2, restartCount = 0, deadlineCount = 0, pollCollectCount = 0, ringHighWater = 128, ringUsed = 0, lastDmaPosition = 0, maxServiceTicks = 2035}, lastFault = {state = UART_RX_PORT_UNINITIALIZED, faults = 0, dmaErrors = 0, uartStatus = 0, receivedBytes = 0, droppedBytes = 0, dmaIrqCount = 0, idleCount = 0, errorCount = 0, armCount = 0, restartCount = 0, deadlineCount = 0, pollCollectCount = 0, ringHighWater = 0, ringUsed = 0, lastDmaPosition = 0, maxServiceTicks = 0}, lastResult = UART_RX_PORT_OK, wakeCount = 513, recoveryCount = 0, failedSessions = 0, lastFaults = 0, stackFreeWords = 121}} Default:{...} Decimal:{...} Hex:{...} Binary:{...} Octal:{...} ID: 265978"
+    },
+    {
+      "stage": "break_recovery_receiver",
+      "requestedMs": 20,
+      "apiIntervalMs": 32,
+      "details": "\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t220 text field (编辑) Value: Name : s_uart1Receiver Details:{config = {device = 0x20403bf0 <s_uart1>, consumer = {object = 0x20403158 <s_uart1Checker>, feed = 0x40b451 <Uart1Checker_Feed>, reset = 0x40b46d <Uart1Checker_Reset>}, name = 0x42ba10 \"UartRx1\", stack = 0x20402bd0 <s_uart1TaskStack>, stackDepth = 256, priority = 2, pollPeriodMs = 2, feedLimit = 128}, wakeStorage = {pvDummy1 = {0x20402ff8 <s_uart1Receiver+40>, 0x20402ff8 <s_uart1Receiver+40>, 0x20402ff8 <s_uart1Receiver+40>}, u = {pvDummy2 = 0x20402ff8 <s_uart1Receiver+40>, uxDummy2 = 541077496}, xDummy3 = {{uxDummy2 = 0, pvDummy3 = 0x20403010 <s_uart1Receiver+64>, xDummy4 = {xDummy2 = 4294967295, pvDummy3 = {0x20403010 <s_uart1Receiver+64>, 0x20403010 <s_uart1Receiver+64>}}}, {uxDummy2 = 1, pvDummy3 = 0x20403024 <s_uart1Receiver+84>, xDummy4 = {xDummy2 = 4294967295, pvDummy3 = {0x20403060 <s_uart1Receiver+144>, 0x20403060 <s_uart1Receiver+144>}}}}, uxDummy4 = {0, 1, 0}, ucDummy5 = \"ÿÿ\", ucDummy6 = 1 '\\001', uxDummy8 = 0, ucDummy9 = 3 '\\003'}, taskStorage = {pxDummy1 = 0x20402f2c <s_uart1TaskStack+860>, xDummy3 = {{xDummy2 = 115586, pvDummy3 = {0x20402920 <g_labTestTaskTcb+4>, 0x204001ac <xDelayedTaskList1+8>, 0x20403048 <s_uart1Receiver+120>, 0x204001a4 <xDelayedTaskList1>}}, {xDummy2 = 18, pvDummy3 = {0x20403024 <s_uart1Receiver+84>, 0x20403024 <s_uart1Receiver+84>, 0x20403048 <s_uart1Receiver+120>, 0x2040301c <s_uart1Receiver+76>}}}, uxDummy5 = 2, pxDummy6 = 0x20402bd0 <s_uart1TaskStack>, ucDummy7 = \"UartRx1\", '\\0' <repeats 12 times>, pxDummy8 = 0x20402fc8 <s_uart1TaskStack+1016>, uxDummy10 = {2, 0}, uxDummy12 = {2, 0}, ulDummy18 = {0}, ucDummy19 = \"\", uxDummy20 = 2 '\\002', ucDummy21 = 0 '\\0'}, wake = 0x20402ff8 <s_uart1Receiver+40>, task = 0x20403048 <s_uart1Receiver+120>, state = UART_RX_RECEIVER_RUNNING, diagnostics = {port = {state = UART_RX_PORT_RUNNING, faults = 0, dmaErrors = 0, uartStatus = 7, receivedBytes = 65537, droppedBytes = 0, dmaIrqCount = 512, idleCount = 2, errorCount = 102, armCount = 105, restartCount = 102, deadlineCount = 0, pollCollectCount = 0, ringHighWater = 128, ringUsed = 0, lastDmaPosition = 0, maxServiceTicks = 2035}, lastFault = {state = UART_RX_PORT_FAULT, faults = 2, dmaErrors = 0, uartStatus = 7, receivedBytes = 65536, droppedBytes = 0, dmaIrqCount = 512, idleCount = 1, errorCount = 102, armCount = 103, restartCount = 101, deadlineCount = 0, pollCollectCount = 0, ringHighWater = 128, ringUsed = 0, lastDmaPosition = 0, maxServiceTicks = 2035}, lastResult = UART_RX_PORT_OK, wakeCount = 616, recoveryCount = 102, failedSessions = 102, lastFaults = 2, stackFreeWords = 115}} Default:{...} Decimal:{...} Hex:{...} Binary:{...} Octal:{...} ID: 265978"
+    },
+    {
+      "stage": "break_recovery_checker",
+      "details": "\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t220 text field (编辑) Value: Name : s_uart1Checker Details:{expected_state = 3308565282, reset_count = 102, total_bytes = 65537, session_bytes = 1, mismatch_count = 1, first_error_offset = 65536, first_error_session_offset = 0, last_error_offset = 65536, first_error_session = 102, first_expected = 197 'Å', first_actual = 252 'ü', first_error_valid = true} Default:{...} Decimal:{...} Hex:{...} Binary:{...} Octal:{...} ID: 265978"
+    },
+    {
+      "stage": "post_break_4096_checker",
+      "details": "\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t220 text field (编辑) Value: Name : s_uart1Checker Details:{expected_state = 455917631, reset_count = 102, total_bytes = 69633, session_bytes = 4097, mismatch_count = 1, first_error_offset = 65536, first_error_session_offset = 0, last_error_offset = 65536, first_error_session = 102, first_expected = 197 'Å', first_actual = 252 'ü', first_error_valid = true} Default:{...} Decimal:{...} Hex:{...} Binary:{...} Octal:{...} ID: 265978"
+    },
+    {
+      "stage": "post_break_4096_receiver"
+    },
+    {
+      "stage": "post_break_1MiB_not_accepted",
+      "sender": {
+        "sequenceStartOffset": 4097,
+        "bytes": 1048576,
+        "expectedSessionTotal": 1052673,
+        "expectedLifetimeTotal": 1118209,
+        "expectedState": 1174582407,
+        "elapsedSeconds": 90.265
+      },
+      "result": "DAP/JTAG became unreadable before result collection; no board acceptance",
+      "log": "pemicro_disconnect_2026-12-08.txt"
+    }
+  ],
+  "latestInspectedElfSha256": "4E14C6FCF24CBC5A56D9738FF37C4EE24587FD4C8C5F04B7FBE7F696A60B5646",
+  "scopeNote": "The first two entries are the earlier pre-fix test; fixed_initial and later entries concern the corrected firmware. PC sent counts alone do not establish board reception."
+}

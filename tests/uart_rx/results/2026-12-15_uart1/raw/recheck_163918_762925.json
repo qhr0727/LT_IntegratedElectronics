@@ -1,0 +1,85 @@
+{
+  "started_utc": "2026-12-15T08:39:18.757925+00:00",
+  "port": "COM3",
+  "hwid": "USB VID:PID=1A86:7523 SER= LOCATION=1-2.2",
+  "baud": 115200,
+  "host_elf_sha256": "c0e026cc4f34b7fd7b85e30ed676848e3c6e1382cb7be9bb628e586af54b3c69",
+  "script_sha256": "1bd88f151631947adcd5f9136e37a7079db14c879bb694ca2a215caaf60503bb",
+  "suite_sha256": "45d7466edddab779249ef8174c0eaf34aaf474267be309fc4414f09570bbde9c",
+  "timing": {
+    "intra_max_us": 300,
+    "inter_min_ms": 2,
+    "host_min_gap_ms": 5,
+    "wire_timing_measured": false
+  },
+  "cases": [
+    {
+      "id": 88,
+      "case": {
+        "name": "soak-dense",
+        "size": 1048576,
+        "pattern": 0,
+        "seed": 3235836004,
+        "chunks": [],
+        "gaps_ms": [
+          5
+        ],
+        "random_chunks": false,
+        "quiet_ms": 300,
+        "mutation": ""
+      },
+      "submitted": 1048576,
+      "blocks": 1,
+      "send_seconds": 91.03200000000288,
+      "host_crc": "FE6B151B",
+      "board": {
+        "id": "88",
+        "status": "PASS",
+        "expected": "1048576",
+        "received": "1048576",
+        "mismatch": "0",
+        "crc": "FE6B151B",
+        "first_valid": "0",
+        "first": "0",
+        "want": "0",
+        "got": "0",
+        "elapsed_ms": "90435"
+      },
+      "passed": true,
+      "phase": "regression",
+      "started_utc": "2026-12-15T08:39:18.784956+00:00",
+      "finished_utc": "2026-12-15T08:40:50.236698+00:00"
+    }
+  ],
+  "handshakes": [
+    {
+      "phase": "initial",
+      "utc": "2026-12-15T08:39:18.783968+00:00",
+      "reply": "HELLO version=1"
+    },
+    {
+      "phase": "after-88",
+      "utc": "2026-12-15T08:40:50.253699+00:00",
+      "reply": "HELLO version=1"
+    }
+  ],
+  "completed": false,
+  "active_case": {
+    "id": 85,
+    "phase": "regression",
+    "case": {
+      "name": "soak-dense",
+      "size": 1048576,
+      "pattern": 0,
+      "seed": 3235836001,
+      "chunks": [],
+      "gaps_ms": [
+        5
+      ],
+      "random_chunks": false,
+      "quiet_ms": 300,
+      "mutation": ""
+    },
+    "started_utc": "2026-12-15T08:40:50.254700+00:00"
+  }
+}

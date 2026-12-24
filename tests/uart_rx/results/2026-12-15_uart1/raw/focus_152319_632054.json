@@ -1,0 +1,278 @@
+{
+  "started_utc": "2026-12-15T07:23:19.627128+00:00",
+  "port": "COM3",
+  "hwid": "USB VID:PID=1A86:7523 SER= LOCATION=1-2.2",
+  "baud": 115200,
+  "host_elf_sha256": "c0e026cc4f34b7fd7b85e30ed676848e3c6e1382cb7be9bb628e586af54b3c69",
+  "script_sha256": "0e19274ac4c52886c24b6c7addac9658d35390d7dbd683fcf44be83332122425",
+  "suite_sha256": "45d7466edddab779249ef8174c0eaf34aaf474267be309fc4414f09570bbde9c",
+  "timing": {
+    "intra_max_us": 300,
+    "inter_min_ms": 2,
+    "host_min_gap_ms": 5,
+    "wire_timing_measured": false
+  },
+  "cases": [
+    {
+      "id": 32,
+      "case": {
+        "name": "pattern-mixed",
+        "size": 8192,
+        "pattern": 8,
+        "seed": 3235835917,
+        "chunks": [],
+        "gaps_ms": [
+          5
+        ],
+        "random_chunks": false,
+        "quiet_ms": 300,
+        "mutation": ""
+      },
+      "submitted": 8192,
+      "blocks": 1,
+      "send_seconds": 0.7190000000009604,
+      "host_crc": "698501DF",
+      "board": {
+        "id": "32",
+        "status": "PASS",
+        "expected": "8192",
+        "received": "8192",
+        "mismatch": "0",
+        "crc": "698501DF",
+        "first_valid": "0",
+        "first": "0",
+        "want": "0",
+        "got": "0",
+        "elapsed_ms": "1019"
+      },
+      "passed": true,
+      "phase": "repeat32",
+      "started_utc": "2026-12-15T07:23:19.655051+00:00",
+      "finished_utc": "2026-12-15T07:23:20.701653+00:00"
+    },
+    {
+      "id": 32,
+      "case": {
+        "name": "pattern-mixed",
+        "size": 8192,
+        "pattern": 8,
+        "seed": 3235835917,
+        "chunks": [],
+        "gaps_ms": [
+          5
+        ],
+        "random_chunks": false,
+        "quiet_ms": 300,
+        "mutation": ""
+      },
+      "submitted": 8192,
+      "blocks": 1,
+      "send_seconds": 0.7179999999971187,
+      "host_crc": "698501DF",
+      "board": {
+        "id": "32",
+        "status": "PASS",
+        "expected": "8192",
+        "received": "8192",
+        "mismatch": "0",
+        "crc": "698501DF",
+        "first_valid": "0",
+        "first": "0",
+        "want": "0",
+        "got": "0",
+        "elapsed_ms": "1018"
+      },
+      "passed": true,
+      "phase": "repeat32",
+      "started_utc": "2026-12-15T07:23:20.719699+00:00",
+      "finished_utc": "2026-12-15T07:23:21.763335+00:00"
+    },
+    {
+      "id": 32,
+      "case": {
+        "name": "pattern-mixed",
+        "size": 8192,
+        "pattern": 8,
+        "seed": 3235835917,
+        "chunks": [],
+        "gaps_ms": [
+          5
+        ],
+        "random_chunks": false,
+        "quiet_ms": 300,
+        "mutation": ""
+      },
+      "submitted": 8192,
+      "blocks": 1,
+      "send_seconds": 0.7190000000009604,
+      "host_crc": "698501DF",
+      "board": {
+        "id": "32",
+        "status": "PASS",
+        "expected": "8192",
+        "received": "8192",
+        "mismatch": "0",
+        "crc": "698501DF",
+        "first_valid": "0",
+        "first": "0",
+        "want": "0",
+        "got": "0",
+        "elapsed_ms": "1019"
+      },
+      "passed": true,
+      "phase": "repeat32",
+      "started_utc": "2026-12-15T07:23:21.781383+00:00",
+      "finished_utc": "2026-12-15T07:23:22.827253+00:00"
+    },
+    {
+      "id": 32,
+      "case": {
+        "name": "pattern-mixed",
+        "size": 8192,
+        "pattern": 8,
+        "seed": 3235835917,
+        "chunks": [],
+        "gaps_ms": [
+          5
+        ],
+        "random_chunks": false,
+        "quiet_ms": 300,
+        "mutation": ""
+      },
+      "submitted": 8192,
+      "blocks": 1,
+      "send_seconds": 0.7179999999971187,
+      "host_crc": "698501DF",
+      "board": {
+        "id": "32",
+        "status": "PASS",
+        "expected": "8192",
+        "received": "8192",
+        "mismatch": "0",
+        "crc": "698501DF",
+        "first_valid": "0",
+        "first": "0",
+        "want": "0",
+        "got": "0",
+        "elapsed_ms": "1019"
+      },
+      "passed": true,
+      "phase": "repeat32",
+      "started_utc": "2026-12-15T07:23:22.845254+00:00",
+      "finished_utc": "2026-12-15T07:23:23.891974+00:00"
+    },
+    {
+      "id": 32,
+      "case": {
+        "name": "pattern-mixed",
+        "size": 8192,
+        "pattern": 8,
+        "seed": 3235835917,
+        "chunks": [],
+        "gaps_ms": [
+          5
+        ],
+        "random_chunks": false,
+        "quiet_ms": 300,
+        "mutation": ""
+      },
+      "submitted": 8192,
+      "blocks": 1,
+      "send_seconds": 0.7030000000013388,
+      "host_crc": "698501DF",
+      "board": {
+        "id": "32",
+        "status": "PASS",
+        "expected": "8192",
+        "received": "8192",
+        "mismatch": "0",
+        "crc": "698501DF",
+        "first_valid": "0",
+        "first": "0",
+        "want": "0",
+        "got": "0",
+        "elapsed_ms": "1019"
+      },
+      "passed": true,
+      "phase": "repeat32",
+      "started_utc": "2026-12-15T07:23:23.909751+00:00",
+      "finished_utc": "2026-12-15T07:23:24.954817+00:00"
+    },
+    {
+      "id": 64,
+      "case": {
+        "name": "soak-dense",
+        "size": 1048576,
+        "pattern": 0,
+        "seed": 3235835980,
+        "chunks": [],
+        "gaps_ms": [
+          5
+        ],
+        "random_chunks": false,
+        "quiet_ms": 300,
+        "mutation": ""
+      },
+      "submitted": 1048576,
+      "blocks": 1,
+      "send_seconds": 91.03200000000288,
+      "host_crc": "F2092C8F",
+      "board": {
+        "id": "64",
+        "status": "PASS",
+        "expected": "1048576",
+        "received": "1048576",
+        "mismatch": "0",
+        "crc": "F2092C8F",
+        "first_valid": "0",
+        "first": "0",
+        "want": "0",
+        "got": "0",
+        "elapsed_ms": "90460"
+      },
+      "passed": true,
+      "phase": "repeat64",
+      "started_utc": "2026-12-15T07:23:24.972817+00:00",
+      "finished_utc": "2026-12-15T07:24:56.362150+00:00"
+    }
+  ],
+  "handshakes": [
+    {
+      "phase": "initial",
+      "utc": "2026-12-15T07:23:19.654049+00:00",
+      "reply": "HELLO version=1"
+    },
+    {
+      "phase": "after-32-1",
+      "utc": "2026-12-15T07:23:20.718699+00:00",
+      "reply": "HELLO version=1"
+    },
+    {
+      "phase": "after-32-2",
+      "utc": "2026-12-15T07:23:21.780383+00:00",
+      "reply": "HELLO version=1"
+    },
+    {
+      "phase": "after-32-3",
+      "utc": "2026-12-15T07:23:22.844254+00:00",
+      "reply": "HELLO version=1"
+    },
+    {
+      "phase": "after-32-4",
+      "utc": "2026-12-15T07:23:23.908706+00:00",
+      "reply": "HELLO version=1"
+    },
+    {
+      "phase": "after-32-5",
+      "utc": "2026-12-15T07:23:24.971817+00:00",
+      "reply": "HELLO version=1"
+    },
+    {
+      "phase": "final",
+      "utc": "2026-12-15T07:24:56.379259+00:00",
+      "reply": "HELLO version=1"
+    }
+  ],
+  "completed": true,
+  "finished_utc": "2026-12-15T07:24:56.489047+00:00"
+}

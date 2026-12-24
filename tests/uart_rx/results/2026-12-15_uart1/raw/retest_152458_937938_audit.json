@@ -1,0 +1,106 @@
+{
+  "batch": "INCOMPLETE",
+  "verified_results": 60,
+  "aborted_case": {
+    "id": 61,
+    "phase": "soak",
+    "case": {
+      "name": "soak-dense",
+      "size": 1048576,
+      "pattern": 0,
+      "seed": 3235835977,
+      "chunks": [],
+      "gaps_ms": [
+        5
+      ],
+      "random_chunks": false,
+      "quiet_ms": 300,
+      "mutation": ""
+    },
+    "started_utc": "2026-12-15T07:30:04.356549+00:00"
+  },
+  "error": "TimeoutError(\"Board response timeout; partial=bytearray(b'')\")",
+  "totals": {
+    "standard": {
+      "cases": 51,
+      "submitted": 1481645,
+      "received": 1481645,
+      "segments": 538,
+      "mismatch": 4082,
+      "dense_mib": 1,
+      "PASS": 45,
+      "DATA": 2,
+      "SHORT": 3,
+      "EXTRA": 1
+    },
+    "total": {
+      "cases": 60,
+      "submitted": 2946799,
+      "received": 2946799,
+      "segments": 1775,
+      "mismatch": 4082,
+      "dense_mib": 2,
+      "PASS": 54,
+      "DATA": 2,
+      "SHORT": 3,
+      "EXTRA": 1,
+      "soak-dense": 1,
+      "soak-mixed": 1,
+      "soak-idle-resume": 1
+    },
+    "normal": {
+      "cases": 54,
+      "submitted": 2926336,
+      "received": 2926336,
+      "segments": 1770,
+      "mismatch": 0,
+      "dense_mib": 2,
+      "PASS": 54,
+      "soak-dense": 1,
+      "soak-mixed": 1,
+      "soak-idle-resume": 1
+    },
+    "injected": {
+      "cases": 6,
+      "submitted": 20463,
+      "received": 20463,
+      "segments": 5,
+      "mismatch": 4082,
+      "dense_mib": 0,
+      "DATA": 2,
+      "SHORT": 3,
+      "EXTRA": 1
+    },
+    "extra": {
+      "cases": 6,
+      "submitted": 348994,
+      "received": 348994,
+      "segments": 1156,
+      "mismatch": 0,
+      "dense_mib": 0,
+      "PASS": 6
+    },
+    "soak": {
+      "cases": 3,
+      "submitted": 1116160,
+      "received": 1116160,
+      "segments": 81,
+      "mismatch": 0,
+      "dense_mib": 1,
+      "PASS": 3,
+      "soak-dense": 1,
+      "soak-mixed": 1,
+      "soak-idle-resume": 1
+    }
+  },
+  "handshakes": 3,
+  "rx_lines_checked": 124,
+  "wall_seconds": 402.956013,
+  "soak_seconds": null,
+  "csv_rows": 1840,
+  "payload_gaps": 1717,
+  "min_host_gap_ms": 5.0611,
+  "min_host_spacing_minus_nominal_airtime_ms": 8.144994444444444,
+  "max_nominal_airtime_minus_flush_ms": 891.287522222221,
+  "wire_timing_measured": false
+}

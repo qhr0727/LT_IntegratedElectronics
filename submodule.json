@@ -8,7 +8,7 @@
     },
     {
         "name": "S32K396",
-        "path": "SOC/S32K396_code",
+        "path": ".",
         "url": "https://github.com/qhr0727/S32K369_code.git",
         "branch": "main",
         "commit": ""

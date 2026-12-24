@@ -1,0 +1,10 @@
+{
+  "started_utc": "2026-12-11T09:19:50.641031+00:00",
+  "port": "COM56",
+  "baud": 115200,
+  "suite": "quick",
+  "completed": false,
+  "cases": [],
+  "error": "Board response timeout; partial=bytearray(b'')",
+  "finished_utc": "2026-12-11T09:19:53.689037+00:00"
+}

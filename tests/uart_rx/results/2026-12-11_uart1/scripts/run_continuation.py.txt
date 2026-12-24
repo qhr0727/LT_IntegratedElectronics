@@ -1,0 +1,73 @@
+"""Continue fixed cases 40-51, then 30 minutes of active mixed soak time."""
+import json, sys, time
+from datetime import datetime, timezone
+from pathlib import Path
+from dataclasses import asdict, replace
+sys.path.insert(0, "E:\\wuzihao_code\\s32k396_FreeRTos_Lab\\__S32K396_from_Empty__\\__S32K396_from_Empty___M7_0_0\\tools")
+import serial
+import uart_rx_suite as suite
+output=Path("E:\\wuzihao_code\\s32k396_FreeRTos_Lab\\artifacts\\uart1_rx_dma\\board_batch_20261211\\continuation.json")
+report=dict(port="COM56",baud=115200,base_report="acceptance.json",
+            started_utc=datetime.now(timezone.utc).isoformat(),completed=False,
+            manual_resets_before_start=1,reset_requests=0,soak_active_seconds=0,cases=[])
+def save():
+    output.write_text(json.dumps(report,ensure_ascii=False,indent=2),encoding="utf-8")
+def connect(port):
+    while True:
+        port.reset_input_buffer()
+        suite.write_all(port,b"HELLO\n")
+        try:
+            hello=suite.parse_line(suite.read_line(port,3),"HELLO")
+            if hello!={"version":"1"}: raise RuntimeError(str(hello))
+            print("HANDSHAKE_OK",flush=True)
+            return
+        except (OSError,ValueError,RuntimeError) as error:
+            report["reset_requests"]+=1; save()
+            print("NEEDS_RESET "+str(error),flush=True)
+            if input().strip()!="reset": raise RuntimeError("Stopped while waiting for reset")
+def step(port,case,case_id,phase):
+    report["active_case"]=dict(id=case_id,phase=phase,case=asdict(case)); save()
+    print("WAIT_NEXT "+json.dumps(report["active_case"]),flush=True)
+    if input().strip()!="next": raise RuntimeError("Operator stopped before next case")
+    print("RUN "+str(case_id)+" "+case.name,flush=True)
+    started=time.monotonic()
+    try:
+        record=suite.run_case(port,case,case_id,115200)
+    except (OSError,ValueError,RuntimeError) as error:
+        record=dict(id=case_id,case=asdict(case),passed=False,transport_error=str(error))
+    active=time.monotonic()-started
+    record["phase"]=phase
+    report["cases"].append(record); report.pop("active_case",None)
+    if phase=="soak": report["soak_active_seconds"]+=active
+    save()
+    print("CASE_RESULT "+json.dumps(record),flush=True)
+    print("SOAK_ACTIVE_SECONDS "+str(round(report["soak_active_seconds"],3)),flush=True)
+    if not record["passed"]:
+        # Do not discard failed evidence or treat a dead receiver as new test results.
+        time.sleep(case.quiet_ms/1000+0.5)
+        connect(port)
+try:
+    with serial.Serial("COM56",115200,timeout=0.1,write_timeout=5,xonxoff=False,rtscts=False,dsrdtr=False) as port:
+        connect(port)
+        plan=suite.cases_for("standard",True)
+        for i in range(39,len(plan)):
+            step(port,plan[i],i+1,"remaining-fixed")
+        report["fixed_remaining_completed"]=True; save()
+        report["soak_started_utc"]=datetime.now(timezone.utc).isoformat()
+        templates=(suite.Case("soak-dense",1048576),
+                   suite.Case("soak-mixed",65536,8,random_chunks=True,gaps_ms=(0,1,10,30)),
+                   suite.Case("soak-idle-resume",2048,0,chunks=(1,17,127),gaps_ms=(20.0,)))
+        cycle=0
+        while report["soak_active_seconds"]<1800:
+            case=replace(templates[cycle%3],seed=(suite.SEED+len(plan)+cycle)&suite.MASK32 or 1)
+            step(port,case,len(plan)+cycle+1,"soak")
+            cycle+=1
+        report["soak_completed"]=True
+        report["completed"]=True
+except (Exception,KeyboardInterrupt) as error:
+    report["error"]=str(error) or type(error).__name__
+    print("STOPPED "+report["error"],flush=True)
+finally:
+    report["finished_utc"]=datetime.now(timezone.utc).isoformat(); save()
+    print("FINISHED "+json.dumps(dict(completed=report["completed"],cases=len(report["cases"]),report=str(output))),flush=True)
+

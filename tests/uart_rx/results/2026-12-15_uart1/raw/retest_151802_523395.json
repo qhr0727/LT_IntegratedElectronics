@@ -1,0 +1,20 @@
+{
+  "started_utc": "2026-12-15T07:18:02.519401+00:00",
+  "port": "COM3",
+  "hwid": "USB VID:PID=1A86:7523 SER= LOCATION=1-2.2",
+  "baud": 115200,
+  "host_elf_sha256": "c0e026cc4f34b7fd7b85e30ed676848e3c6e1382cb7be9bb628e586af54b3c69",
+  "script_sha256": "51b2596d5a2afa804a5edbd222b3b3df22ebe6b0d3934be8ab8965b4b502ffd1",
+  "suite_sha256": "45d7466edddab779249ef8174c0eaf34aaf474267be309fc4414f09570bbde9c",
+  "timing": {
+    "intra_max_us": 300,
+    "inter_min_ms": 2,
+    "host_min_gap_ms": 5,
+    "wire_timing_measured": false
+  },
+  "cases": [],
+  "handshakes": [],
+  "completed": false,
+  "error": "TimeoutError(\"Board response timeout; partial=bytearray(b'')\")",
+  "finished_utc": "2026-12-15T07:18:06.346871+00:00"
+}

@@ -1,0 +1,62 @@
+{
+    "configurations": [
+        {
+            "name": "Debug_FLASH",
+            "compilerPath": "${workspaceFolder}/Toolchain/NXP/gcc-10.2-arm32-eabi-b1728/bin/arm-none-eabi-gcc.exe",
+            "compilerArgs": [
+                "-mcpu=cortex-m7",
+                "-mfloat-abi=hard",
+                "-mfpu=fpv5-sp-d16",
+                "-mthumb",
+                "-mlittle-endian",
+                "--sysroot=${workspaceFolder}/Toolchain/NXP/gcc-10.2-arm32-eabi-b1728/arm-none-eabi/lib",
+                "-funsigned-char",
+                "-fomit-frame-pointer",
+                "-fno-short-enums",
+                "-funsigned-bitfields",
+                "-O0"
+            ],
+            "intelliSenseMode": "windows-gcc-arm",
+            "cStandard": "c11",
+            "defines": [
+                "D_CACHE_ENABLE",
+                "I_CACHE_ENABLE",
+                "ENABLE_FPU",
+                "MPU_ENABLE",
+                "GCC",
+                "CPU_S32K396",
+                "CPU_CORTEX_M7"
+            ],
+            "includePath": [
+                "${workspaceFolder}/RTD/include",
+                "${workspaceFolder}/FreeRTOS/Source/portable/GCC/ARM_CM7/r0p1",
+                "${workspaceFolder}/FreeRTOS/Source/include",
+                "${workspaceFolder}/SAF/eMcem/include",
+                "${workspaceFolder}/SAF/sReco/include",
+                "${workspaceFolder}/SAF/Rte/include",
+                "${workspaceFolder}/SAF/SafetyBase/include",
+                "${workspaceFolder}/SAF/Bist/include",
+                "${workspaceFolder}/RTD/BaseNXP/header",
+                "${workspaceFolder}/RTD/BaseNXP/include",
+                "${workspaceFolder}/RTD/Platform/include",
+                "${workspaceFolder}/RTD/Platform/startup/include",
+                "${workspaceFolder}/common",
+                "${workspaceFolder}/data_struct/ringbuffer",
+                "${workspaceFolder}/app/app_freertos",
+                "${workspaceFolder}/app/labs",
+                "${workspaceFolder}/app/sbus",
+                "${workspaceFolder}/app/jy901s",
+                "${workspaceFolder}/bsp/time",
+                "${workspaceFolder}/app",
+                "${workspaceFolder}/drivers/include",
+                "${workspaceFolder}/drivers/uart",
+                "${workspaceFolder}/bsp/board/include",
+                "${workspaceFolder}/bsp/board/s32k396_empty",
+                "${workspaceFolder}/bsp/hal/include",
+                "${workspaceFolder}/board",
+                "${workspaceFolder}/generate/include"
+            ]
+        }
+    ],
+    "version": 4
+}

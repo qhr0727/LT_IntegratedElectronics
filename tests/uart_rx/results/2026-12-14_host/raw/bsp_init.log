@@ -1,0 +1,78 @@
+$ python -B tests/uart_rx/run_instance_tests.py
+PASS: unregistered
+PASS: sparse-ports-independent
+PASS: duplicate-uart-rejected
+PASS: duplicate-ring-rejected
+PASS: duplicate-wake-rejected
+PASS: unsupported-port-not-registered
+PASS: async-start-stop-restart
+PASS: start-requires-confirmed-cleanup
+PASS: coalesced-binary-wake
+PASS: ring-wrap-without-new-wake
+PASS: stop-inside-parser
+PASS: producer-during-parser
+PASS: data-and-stop-wake-blocked-task
+PASS: 13 cases using real registration, backend and ring code
+Boundary: frontend and FreeRTOS are mocked; no hardware timing coverage.
+
+$ python -B tests/uart_rx/run_frontend_current_tests.py
+PASS: hardware-idle-config-before-registration
+PASS: half-full-continuous-stream
+PASS: idle-tail-notify-before-rearm
+PASS: full-then-idle-no-duplicate
+PASS: idle-then-stale-progress
+PASS: delayed-progress-crosses-wrap
+PASS: stop-suppresses-idle-rearm
+PASS: idle-waits-inflight-write
+PASS: tx-error-preserves-rx-and-other-events-filtered
+PASS: framing-error-stop-and-explicit-restart
+PASS: receive-error-statuses
+PASS: idle-dma-still-active
+PASS: idle-rearm-failure
+PASS: idle-circular-restore-failure
+PASS: rx-error-before-running-is-published
+PASS: receiver-not-yet-disabled
+PASS: abort-callback-in-task-context
+PASS: framing-error-while-parsing
+PASS: 18 cases using the complete UART RX module and ring code
+Boundary: RTD/kernel/register semantics are mocked; no board timing coverage.
+
+$ python -B tests/uart_rx/tools/uart_rx_suite.py --self-test
+test_all_planned_vectors_and_pacing (__main__.ProtocolTests.test_all_planned_vectors_and_pacing) ... ok
+test_extra_after_expected_count_is_not_early_pass (__main__.ProtocolTests.test_extra_after_expected_count_is_not_early_pass) ... ok
+test_gap_smaller_than_quiet_does_not_finish (__main__.ProtocolTests.test_gap_smaller_than_quiet_does_not_finish) ... ok
+test_golden_patterns (__main__.ProtocolTests.test_golden_patterns) ... ok
+test_host_handshake_segment_writes_and_actual_c_results (__main__.ProtocolTests.test_host_handshake_segment_writes_and_actual_c_results) ... ok
+test_host_missing_reply_is_a_failure (__main__.ProtocolTests.test_host_missing_reply_is_a_failure) ... ok
+test_host_rejects_false_pass_count_crc_and_id (__main__.ProtocolTests.test_host_rejects_false_pass_count_crc_and_id) ... ok
+test_host_report_parser_and_schedule (__main__.ProtocolTests.test_host_report_parser_and_schedule) ... ok
+test_invalid_commands_then_resynchronize (__main__.ProtocolTests.test_invalid_commands_then_resynchronize) ... ok
+test_millisecond_wrap (__main__.ProtocolTests.test_millisecond_wrap) ... ok
+test_partial_command_and_binary_payload (__main__.ProtocolTests.test_partial_command_and_binary_payload) ... ok
+test_same_uart_multiple_sessions_no_reset (__main__.ProtocolTests.test_same_uart_multiple_sessions_no_reset) ... ok
+test_segment_gap_limits (__main__.ProtocolTests.test_segment_gap_limits) ... ok
+test_short_tail_is_detected_even_without_mismatch (__main__.ProtocolTests.test_short_tail_is_detected_even_without_mismatch) ... ok
+test_short_write_aborts_segment_without_retry (__main__.ProtocolTests.test_short_write_aborts_segment_without_retry) ... ok
+test_unterminated_command_timeout (__main__.ProtocolTests.test_unterminated_command_timeout) ... ok
+
+----------------------------------------------------------------------
+Ran 16 tests in 9.602s
+
+OK
+
+$ python -B tests/uart_rx/tools/uart_rx_stream_test.py --self-test
+Host compiler: C:\Program Files (x86)\Microsoft Visual Studio\18\BuildTools\VC\Tools\MSVC\14.51.36231\bin\Hostx64\x64\cl.exe
+PASS empty: bytes=0 mismatches=0
+PASS golden16: bytes=16 mismatches=0
+PASS whole-feed: bytes=16384 mismatches=0
+PASS one-byte-feed: bytes=16384 mismatches=0
+PASS split-127-128-129-255-256-257-2048: bytes=16384 mismatches=0
+PASS loss-1: bytes=16383 mismatches=15321
+PASS loss-256: bytes=16128 mismatches=15050
+PASS duplicate-1: bytes=16385 mismatches=15323
+PASS duplicate-256: bytes=16640 mismatches=15558
+PASS corruption-one: bytes=16384 mismatches=1
+PASS reset-clean: bytes=16421 mismatches=0
+PASS reset-preserves-error: bytes=16385 mismatches=1
+PASS long-one-million: bytes=1000000 mismatches=0
+PASS actual C execution: 13 cases; split/loss/dup/corruption/reset/long sequence

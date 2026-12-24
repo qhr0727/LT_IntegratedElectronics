@@ -1,0 +1,89 @@
+{
+  "batch": "PASS",
+  "verified_results": 112,
+  "aborted_case": null,
+  "error": null,
+  "totals": {
+    "standard": {
+      "cases": 51,
+      "submitted": 1481645,
+      "received": 1481645,
+      "segments": 538,
+      "mismatch": 4082,
+      "dense_mib": 1,
+      "PASS": 45,
+      "DATA": 2,
+      "SHORT": 3,
+      "EXTRA": 1
+    },
+    "total": {
+      "cases": 112,
+      "submitted": 22970095,
+      "received": 22970095,
+      "segments": 3118,
+      "mismatch": 4082,
+      "dense_mib": 20,
+      "PASS": 106,
+      "DATA": 2,
+      "SHORT": 3,
+      "EXTRA": 1,
+      "soak-dense": 19,
+      "soak-mixed": 18,
+      "soak-idle-resume": 18
+    },
+    "normal": {
+      "cases": 106,
+      "submitted": 22949632,
+      "received": 22949632,
+      "segments": 3113,
+      "mismatch": 0,
+      "dense_mib": 20,
+      "PASS": 106,
+      "soak-dense": 19,
+      "soak-mixed": 18,
+      "soak-idle-resume": 18
+    },
+    "injected": {
+      "cases": 6,
+      "submitted": 20463,
+      "received": 20463,
+      "segments": 5,
+      "mismatch": 4082,
+      "dense_mib": 0,
+      "DATA": 2,
+      "SHORT": 3,
+      "EXTRA": 1
+    },
+    "extra": {
+      "cases": 6,
+      "submitted": 348994,
+      "received": 348994,
+      "segments": 1156,
+      "mismatch": 0,
+      "dense_mib": 0,
+      "PASS": 6
+    },
+    "soak": {
+      "cases": 55,
+      "submitted": 21139456,
+      "received": 21139456,
+      "segments": 1424,
+      "mismatch": 0,
+      "dense_mib": 19,
+      "PASS": 55,
+      "soak-dense": 19,
+      "soak-mixed": 18,
+      "soak-idle-resume": 18
+    }
+  },
+  "handshakes": 4,
+  "rx_lines_checked": 228,
+  "wall_seconds": 2090.859651,
+  "soak_seconds": 1884.850874300002,
+  "csv_rows": 3234,
+  "payload_gaps": 3008,
+  "min_host_gap_ms": 5.0501,
+  "min_host_spacing_minus_nominal_airtime_ms": 8.14538888888889,
+  "max_nominal_airtime_minus_flush_ms": 922.7012222222256,
+  "wire_timing_measured": false
+}

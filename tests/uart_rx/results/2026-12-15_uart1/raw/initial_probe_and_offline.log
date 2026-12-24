@@ -1,0 +1,66 @@
+Enumerated [('COM3', 'USB VID:PID=1A86:7523 SER= LOCATION=1-2.2')]
+ELF modified 2026-12-14 18:18:09.684391
+Sent: 2026-12-15T15:00:54.699638+08:00 HELLO
+Received: HELLO version=1 2026-12-15T15:00:54.704021+08:00
+
+Offline C protocol replay only. Not a board run.
+1 boundary-1 1 1 PASS 390CD9B2
+2 boundary-2 2 1 PASS 41D912FF
+3 boundary-3 3 1 PASS FFFFFF00
+4 boundary-7 7 1 PASS A3BD8F7F
+5 boundary-15 15 1 PASS A06C675E
+6 boundary-16 16 1 PASS 5ED097DD
+7 boundary-17 17 1 PASS 968B1AE4
+8 boundary-31 31 1 PASS 2E0DF91F
+9 boundary-63 63 1 PASS 3105E37A
+10 boundary-64 64 1 PASS 413A15F3
+11 boundary-65 65 1 PASS 1DCDF777
+12 boundary-127 127 1 PASS 92E7FA81
+13 boundary-128 128 1 PASS E3E3365E
+14 boundary-129 129 1 PASS CA91CDF7
+15 boundary-255 255 1 PASS B9D92EE5
+16 boundary-256 256 1 PASS 1C5D8E0D
+17 boundary-257 257 1 PASS 6C55549C
+18 boundary-511 511 1 PASS B2BA2BD6
+19 boundary-512 512 1 PASS 6302ADB7
+20 boundary-513 513 1 PASS 8C6EBCF6
+21 boundary-2047 2047 1 PASS EFBDD27F
+22 boundary-2048 2048 1 PASS 3140E0E4
+23 boundary-2049 2049 1 PASS B72D6896
+24 pattern-prng 8192 1 PASS 24CF2BF7
+25 pattern-zero 8192 1 PASS D8F49994
+26 pattern-ff 8192 1 PASS B4293435
+27 pattern-55aa 8192 1 PASS E3A1588C
+28 pattern-increment 8192 1 PASS B6675307
+29 pattern-walking-one 8192 1 PASS DAB70909
+30 pattern-walking-zero 8192 1 PASS B66AA4A8
+31 pattern-text 8192 1 PASS 09C5BCA0
+32 pattern-mixed 8192 1 PASS 698501DF
+33 zero-length 0 0 PASS 00000000
+34 idle-only-bytes 32 32 PASS C5348E88
+35 idle-resume-short 1024 25 PASS 70355DCF
+36 dma-boundaries-with-idle 32768 172 PASS 8C808A8A
+37 ring-wrap-with-idle 65536 33 PASS 91B91C2F
+38 random-sizes-random-gaps 131072 69 PASS A2F1BF35
+39 short-segments 16384 155 PASS E81722F0
+40 long-idle-then-resume 1024 8 PASS 58AFEF40
+41 burst-then-one-byte-tail 4097 2 PASS 3D40F34D
+42 one-byte-then-long-burst 8193 2 PASS 07466142
+43 dense-64k-new-seed 65536 1 PASS 0E1D8E82
+44 dense-1mib 1048576 1 PASS 54AE1963
+45 negative-flip 4096 1 DATA C87CA8B4
+46 negative-drop-middle 4095 1 SHORT 04511D3B
+47 negative-drop-tail 4079 1 SHORT 470A5A9C
+48 negative-duplicate 4097 1 EXTRA 4324874D
+49 negative-swap 4096 1 DATA 7CB02E4D
+50 negative-silence 0 0 SHORT 00000000
+51 after-negative-clean 4096 1 PASS 169E0B2A
+52 single-byte-512 512 512 PASS 6302ADB7
+53 all-dma-tails 32896 256 PASS DC3F4EC5
+54 reversed-dma-tails 32896 256 PASS 7179B0EE
+55 repeated-full-and-one 12352 128 PASS C14D3145
+56 multi-wrap-tail-one 262145 1 PASS 3C4B0D32
+57 resume-after-multiwrap 8193 3 PASS 895B6024
+58 soak-dense 1048576 1 PASS 54AE1963
+59 soak-mixed 65536 32 PASS 91B91C2F
+60 soak-idle-resume 2048 44 PASS 7AEF2900

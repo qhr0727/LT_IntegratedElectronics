@@ -1,0 +1,19 @@
+{"case_id": 31, "utc": "2026-12-15T07:21:57.609419+00:00", "first_ns": 17021723504400, "end_ns": 17021724181300, "line": "HELLO version=1\r\n"}
+{"case_id": 32, "utc": "2026-12-15T07:21:57.632420+00:00", "first_ns": 17021742682700, "end_ns": 17021747269700, "line": "READY id=32 size=8192 pattern=8 seed=3235835917 quiet_ms=300\r\n"}
+{"case_id": 32, "utc": "2026-12-15T07:21:58.655800+00:00", "first_ns": 17022760744800, "end_ns": 17022770437200, "line": "RESULT id=32 status=PASS expected=8192 received=8192 mismatch=0 crc=698501DF first_valid=0 first=0 want=0 got=0 elapsed_ms=1018\r\n"}
+{"case_id": 32, "utc": "2026-12-15T07:21:58.673118+00:00", "first_ns": 17022787247700, "end_ns": 17022787682800, "line": "HELLO version=1\r\n"}
+{"case_id": 32, "utc": "2026-12-15T07:21:58.695297+00:00", "first_ns": 17022805360900, "end_ns": 17022810078800, "line": "READY id=32 size=8192 pattern=8 seed=3235835917 quiet_ms=300\r\n"}
+{"case_id": 32, "utc": "2026-12-15T07:21:59.718646+00:00", "first_ns": 17023823643100, "end_ns": 17023833145400, "line": "RESULT id=32 status=PASS expected=8192 received=8192 mismatch=0 crc=698501DF first_valid=0 first=0 want=0 got=0 elapsed_ms=1019\r\n"}
+{"case_id": 32, "utc": "2026-12-15T07:21:59.734702+00:00", "first_ns": 17023849697700, "end_ns": 17023850001100, "line": "HELLO version=1\r\n"}
+{"case_id": 32, "utc": "2026-12-15T07:21:59.757743+00:00", "first_ns": 17023868015500, "end_ns": 17023872490000, "line": "READY id=32 size=8192 pattern=8 seed=3235835917 quiet_ms=300\r\n"}
+{"case_id": 32, "utc": "2026-12-15T07:22:00.781632+00:00", "first_ns": 17024886443200, "end_ns": 17024896127200, "line": "RESULT id=32 status=PASS expected=8192 received=8192 mismatch=0 crc=698501DF first_valid=0 first=0 want=0 got=0 elapsed_ms=1019\r\n"}
+{"case_id": 32, "utc": "2026-12-15T07:22:00.797632+00:00", "first_ns": 17024912654100, "end_ns": 17024913070400, "line": "HELLO version=1\r\n"}
+{"case_id": 32, "utc": "2026-12-15T07:22:00.820632+00:00", "first_ns": 17024930835500, "end_ns": 17024935506800, "line": "READY id=32 size=8192 pattern=8 seed=3235835917 quiet_ms=300\r\n"}
+{"case_id": 32, "utc": "2026-12-15T07:22:01.843916+00:00", "first_ns": 17025949293200, "end_ns": 17025958857700, "line": "RESULT id=32 status=PASS expected=8192 received=8192 mismatch=0 crc=698501DF first_valid=0 first=0 want=0 got=0 elapsed_ms=1019\r\n"}
+{"case_id": 32, "utc": "2026-12-15T07:22:01.860914+00:00", "first_ns": 17025975006300, "end_ns": 17025975557200, "line": "HELLO version=1\r\n"}
+{"case_id": 32, "utc": "2026-12-15T07:22:01.882917+00:00", "first_ns": 17025993150300, "end_ns": 17025997981000, "line": "READY id=32 size=8192 pattern=8 seed=3235835917 quiet_ms=300\r\n"}
+{"case_id": 32, "utc": "2026-12-15T07:22:02.164729+00:00", "first_ns": 17026279051500, "end_ns": 17026279368500, "line": "ERROR command\r\n"}
+{"case_id": 32, "utc": "2026-12-15T07:22:02.230733+00:00", "first_ns": 17026345187500, "end_ns": 17026345378100, "line": "ERROR command\r\n"}
+{"case_id": 32, "utc": "2026-12-15T07:22:02.241835+00:00", "first_ns": 17026356217900, "end_ns": 17026356396500, "line": "ERROR command\r\n"}
+{"case_id": 32, "utc": "2026-12-15T07:22:02.252010+00:00", "first_ns": 17026367122300, "end_ns": 17026367300600, "line": "ERROR command\r\n"}
+{"case_id": 32, "utc": "2026-12-15T07:22:02.340733+00:00", "first_ns": 17026455217000, "end_ns": 17026455461300, "line": "ERROR command\r\n"}

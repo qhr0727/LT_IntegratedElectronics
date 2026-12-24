@@ -1,0 +1,21 @@
+test_all_planned_vectors_and_pacing (__main__.ProtocolTests.test_all_planned_vectors_and_pacing) ... ok
+test_extra_after_expected_count_is_not_early_pass (__main__.ProtocolTests.test_extra_after_expected_count_is_not_early_pass) ... ok
+test_gap_smaller_than_quiet_does_not_finish (__main__.ProtocolTests.test_gap_smaller_than_quiet_does_not_finish) ... ok
+test_golden_patterns (__main__.ProtocolTests.test_golden_patterns) ... ok
+test_host_handshake_segment_writes_and_actual_c_results (__main__.ProtocolTests.test_host_handshake_segment_writes_and_actual_c_results) ... ok
+test_host_missing_reply_is_a_failure (__main__.ProtocolTests.test_host_missing_reply_is_a_failure) ... ok
+test_host_rejects_false_pass_count_crc_and_id (__main__.ProtocolTests.test_host_rejects_false_pass_count_crc_and_id) ... ok
+test_host_report_parser_and_schedule (__main__.ProtocolTests.test_host_report_parser_and_schedule) ... ok
+test_invalid_commands_then_resynchronize (__main__.ProtocolTests.test_invalid_commands_then_resynchronize) ... ok
+test_millisecond_wrap (__main__.ProtocolTests.test_millisecond_wrap) ... ok
+test_partial_command_and_binary_payload (__main__.ProtocolTests.test_partial_command_and_binary_payload) ... ok
+test_same_uart_multiple_sessions_no_reset (__main__.ProtocolTests.test_same_uart_multiple_sessions_no_reset) ... ok
+test_segment_gap_limits (__main__.ProtocolTests.test_segment_gap_limits) ... ok
+test_short_tail_is_detected_even_without_mismatch (__main__.ProtocolTests.test_short_tail_is_detected_even_without_mismatch) ... ok
+test_short_write_aborts_segment_without_retry (__main__.ProtocolTests.test_short_write_aborts_segment_without_retry) ... ok
+test_unterminated_command_timeout (__main__.ProtocolTests.test_unterminated_command_timeout) ... ok
+
+----------------------------------------------------------------------
+Ran 16 tests in 9.758s
+
+OK

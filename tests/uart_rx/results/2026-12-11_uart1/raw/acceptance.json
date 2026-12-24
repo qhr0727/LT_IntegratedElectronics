@@ -1,0 +1,1411 @@
+{
+  "port": "COM56",
+  "baud": 115200,
+  "started_utc": "2026-12-11T09:22:16.890388+00:00",
+  "completed": false,
+  "cases": [
+    {
+      "id": 1,
+      "case": {
+        "name": "boundary-1",
+        "size": 1,
+        "pattern": 0,
+        "seed": 3235835917,
+        "chunks": [],
+        "gaps_ms": [
+          0.0
+        ],
+        "random_chunks": false,
+        "quiet_ms": 300,
+        "mutation": ""
+      },
+      "submitted": 1,
+      "blocks": 1,
+      "send_seconds": 0.0,
+      "host_crc": "390CD9B2",
+      "board": {
+        "id": "1",
+        "status": "PASS",
+        "expected": "1",
+        "received": "1",
+        "mismatch": "0",
+        "crc": "390CD9B2",
+        "first_valid": "0",
+        "first": "0",
+        "want": "0",
+        "got": "0",
+        "elapsed_ms": "317"
+      },
+      "passed": true,
+      "phase": "quick"
+    },
+    {
+      "id": 2,
+      "case": {
+        "name": "boundary-2",
+        "size": 2,
+        "pattern": 1,
+        "seed": 3235835917,
+        "chunks": [],
+        "gaps_ms": [
+          0.0
+        ],
+        "random_chunks": false,
+        "quiet_ms": 300,
+        "mutation": ""
+      },
+      "submitted": 2,
+      "blocks": 1,
+      "send_seconds": 0.0,
+      "host_crc": "41D912FF",
+      "board": {
+        "id": "2",
+        "status": "PASS",
+        "expected": "2",
+        "received": "2",
+        "mismatch": "0",
+        "crc": "41D912FF",
+        "first_valid": "0",
+        "first": "0",
+        "want": "0",
+        "got": "0",
+        "elapsed_ms": "307"
+      },
+      "passed": true,
+      "phase": "quick"
+    },
+    {
+      "id": 3,
+      "case": {
+        "name": "boundary-3",
+        "size": 3,
+        "pattern": 2,
+        "seed": 3235835917,
+        "chunks": [],
+        "gaps_ms": [
+          0.0
+        ],
+        "random_chunks": false,
+        "quiet_ms": 300,
+        "mutation": ""
+      },
+      "submitted": 3,
+      "blocks": 1,
+      "send_seconds": 0.0,
+      "host_crc": "FFFFFF00",
+      "board": {
+        "id": "3",
+        "status": "PASS",
+        "expected": "3",
+        "received": "3",
+        "mismatch": "0",
+        "crc": "FFFFFF00",
+        "first_valid": "0",
+        "first": "0",
+        "want": "0",
+        "got": "0",
+        "elapsed_ms": "308"
+      },
+      "passed": true,
+      "phase": "quick"
+    },
+    {
+      "id": 4,
+      "case": {
+        "name": "boundary-7",
+        "size": 7,
+        "pattern": 3,
+        "seed": 3235835917,
+        "chunks": [],
+        "gaps_ms": [
+          0.0
+        ],
+        "random_chunks": false,
+        "quiet_ms": 300,
+        "mutation": ""
+      },
+      "submitted": 7,
+      "blocks": 1,
+      "send_seconds": 0.0,
+      "host_crc": "A3BD8F7F",
+      "board": {
+        "id": "4",
+        "status": "PASS",
+        "expected": "7",
+        "received": "7",
+        "mismatch": "0",
+        "crc": "A3BD8F7F",
+        "first_valid": "0",
+        "first": "0",
+        "want": "0",
+        "got": "0",
+        "elapsed_ms": "307"
+      },
+      "passed": true,
+      "phase": "quick"
+    },
+    {
+      "id": 5,
+      "case": {
+        "name": "boundary-15",
+        "size": 15,
+        "pattern": 4,
+        "seed": 3235835917,
+        "chunks": [],
+        "gaps_ms": [
+          0.0
+        ],
+        "random_chunks": false,
+        "quiet_ms": 300,
+        "mutation": ""
+      },
+      "submitted": 15,
+      "blocks": 1,
+      "send_seconds": 0.0,
+      "host_crc": "A06C675E",
+      "board": {
+        "id": "5",
+        "status": "PASS",
+        "expected": "15",
+        "received": "15",
+        "mismatch": "0",
+        "crc": "A06C675E",
+        "first_valid": "0",
+        "first": "0",
+        "want": "0",
+        "got": "0",
+        "elapsed_ms": "318"
+      },
+      "passed": true,
+      "phase": "quick"
+    },
+    {
+      "id": 6,
+      "case": {
+        "name": "boundary-16",
+        "size": 16,
+        "pattern": 5,
+        "seed": 3235835917,
+        "chunks": [],
+        "gaps_ms": [
+          0.0
+        ],
+        "random_chunks": false,
+        "quiet_ms": 300,
+        "mutation": ""
+      },
+      "submitted": 16,
+      "blocks": 1,
+      "send_seconds": 0.0,
+      "host_crc": "5ED097DD",
+      "board": {
+        "id": "6",
+        "status": "PASS",
+        "expected": "16",
+        "received": "16",
+        "mismatch": "0",
+        "crc": "5ED097DD",
+        "first_valid": "0",
+        "first": "0",
+        "want": "0",
+        "got": "0",
+        "elapsed_ms": "309"
+      },
+      "passed": true,
+      "phase": "quick"
+    },
+    {
+      "id": 7,
+      "case": {
+        "name": "boundary-17",
+        "size": 17,
+        "pattern": 6,
+        "seed": 3235835917,
+        "chunks": [],
+        "gaps_ms": [
+          0.0
+        ],
+        "random_chunks": false,
+        "quiet_ms": 300,
+        "mutation": ""
+      },
+      "submitted": 17,
+      "blocks": 1,
+      "send_seconds": 0.0,
+      "host_crc": "968B1AE4",
+      "board": {
+        "id": "7",
+        "status": "PASS",
+        "expected": "17",
+        "received": "17",
+        "mismatch": "0",
+        "crc": "968B1AE4",
+        "first_valid": "0",
+        "first": "0",
+        "want": "0",
+        "got": "0",
+        "elapsed_ms": "309"
+      },
+      "passed": true,
+      "phase": "quick"
+    },
+    {
+      "id": 8,
+      "case": {
+        "name": "boundary-31",
+        "size": 31,
+        "pattern": 7,
+        "seed": 3235835917,
+        "chunks": [],
+        "gaps_ms": [
+          0.0
+        ],
+        "random_chunks": false,
+        "quiet_ms": 300,
+        "mutation": ""
+      },
+      "submitted": 31,
+      "blocks": 1,
+      "send_seconds": 0.0,
+      "host_crc": "2E0DF91F",
+      "board": {
+        "id": "8",
+        "status": "PASS",
+        "expected": "31",
+        "received": "31",
+        "mismatch": "0",
+        "crc": "2E0DF91F",
+        "first_valid": "0",
+        "first": "0",
+        "want": "0",
+        "got": "0",
+        "elapsed_ms": "310"
+      },
+      "passed": true,
+      "phase": "quick"
+    },
+    {
+      "id": 9,
+      "case": {
+        "name": "boundary-63",
+        "size": 63,
+        "pattern": 8,
+        "seed": 3235835917,
+        "chunks": [],
+        "gaps_ms": [
+          0.0
+        ],
+        "random_chunks": false,
+        "quiet_ms": 300,
+        "mutation": ""
+      },
+      "submitted": 63,
+      "blocks": 1,
+      "send_seconds": 0.0,
+      "host_crc": "3105E37A",
+      "board": {
+        "id": "9",
+        "status": "PASS",
+        "expected": "63",
+        "received": "63",
+        "mismatch": "0",
+        "crc": "3105E37A",
+        "first_valid": "0",
+        "first": "0",
+        "want": "0",
+        "got": "0",
+        "elapsed_ms": "313"
+      },
+      "passed": true,
+      "phase": "quick"
+    },
+    {
+      "id": 10,
+      "case": {
+        "name": "boundary-64",
+        "size": 64,
+        "pattern": 0,
+        "seed": 3235835917,
+        "chunks": [],
+        "gaps_ms": [
+          0.0
+        ],
+        "random_chunks": false,
+        "quiet_ms": 300,
+        "mutation": ""
+      },
+      "submitted": 64,
+      "blocks": 1,
+      "send_seconds": 0.0,
+      "host_crc": "413A15F3",
+      "board": {
+        "id": "10",
+        "status": "PASS",
+        "expected": "64",
+        "received": "64",
+        "mismatch": "0",
+        "crc": "413A15F3",
+        "first_valid": "0",
+        "first": "0",
+        "want": "0",
+        "got": "0",
+        "elapsed_ms": "313"
+      },
+      "passed": true,
+      "phase": "quick"
+    },
+    {
+      "id": 11,
+      "case": {
+        "name": "boundary-65",
+        "size": 65,
+        "pattern": 1,
+        "seed": 3235835917,
+        "chunks": [],
+        "gaps_ms": [
+          0.0
+        ],
+        "random_chunks": false,
+        "quiet_ms": 300,
+        "mutation": ""
+      },
+      "submitted": 65,
+      "blocks": 1,
+      "send_seconds": 0.0,
+      "host_crc": "1DCDF777",
+      "board": {
+        "id": "11",
+        "status": "PASS",
+        "expected": "65",
+        "received": "65",
+        "mismatch": "0",
+        "crc": "1DCDF777",
+        "first_valid": "0",
+        "first": "0",
+        "want": "0",
+        "got": "0",
+        "elapsed_ms": "313"
+      },
+      "passed": true,
+      "phase": "quick"
+    },
+    {
+      "id": 12,
+      "case": {
+        "name": "boundary-127",
+        "size": 127,
+        "pattern": 2,
+        "seed": 3235835917,
+        "chunks": [],
+        "gaps_ms": [
+          0.0
+        ],
+        "random_chunks": false,
+        "quiet_ms": 300,
+        "mutation": ""
+      },
+      "submitted": 127,
+      "blocks": 1,
+      "send_seconds": 0.01600000000325963,
+      "host_crc": "92E7FA81",
+      "board": {
+        "id": "12",
+        "status": "PASS",
+        "expected": "127",
+        "received": "127",
+        "mismatch": "0",
+        "crc": "92E7FA81",
+        "first_valid": "0",
+        "first": "0",
+        "want": "0",
+        "got": "0",
+        "elapsed_ms": "319"
+      },
+      "passed": true,
+      "phase": "quick"
+    },
+    {
+      "id": 13,
+      "case": {
+        "name": "boundary-128",
+        "size": 128,
+        "pattern": 3,
+        "seed": 3235835917,
+        "chunks": [],
+        "gaps_ms": [
+          0.0
+        ],
+        "random_chunks": false,
+        "quiet_ms": 300,
+        "mutation": ""
+      },
+      "submitted": 128,
+      "blocks": 1,
+      "send_seconds": 0.014999999999417923,
+      "host_crc": "E3E3365E",
+      "board": {
+        "id": "13",
+        "status": "PASS",
+        "expected": "128",
+        "received": "128",
+        "mismatch": "0",
+        "crc": "E3E3365E",
+        "first_valid": "0",
+        "first": "0",
+        "want": "0",
+        "got": "0",
+        "elapsed_ms": "318"
+      },
+      "passed": true,
+      "phase": "quick"
+    },
+    {
+      "id": 14,
+      "case": {
+        "name": "boundary-129",
+        "size": 129,
+        "pattern": 4,
+        "seed": 3235835917,
+        "chunks": [],
+        "gaps_ms": [
+          0.0
+        ],
+        "random_chunks": false,
+        "quiet_ms": 300,
+        "mutation": ""
+      },
+      "submitted": 129,
+      "blocks": 1,
+      "send_seconds": 0.01600000000325963,
+      "host_crc": "CA91CDF7",
+      "board": {
+        "id": "14",
+        "status": "PASS",
+        "expected": "129",
+        "received": "129",
+        "mismatch": "0",
+        "crc": "CA91CDF7",
+        "first_valid": "0",
+        "first": "0",
+        "want": "0",
+        "got": "0",
+        "elapsed_ms": "319"
+      },
+      "passed": true,
+      "phase": "quick"
+    },
+    {
+      "id": 15,
+      "case": {
+        "name": "boundary-255",
+        "size": 255,
+        "pattern": 5,
+        "seed": 3235835917,
+        "chunks": [],
+        "gaps_ms": [
+          0.0
+        ],
+        "random_chunks": false,
+        "quiet_ms": 300,
+        "mutation": ""
+      },
+      "submitted": 255,
+      "blocks": 1,
+      "send_seconds": 0.01600000000325963,
+      "host_crc": "B9D92EE5",
+      "board": {
+        "id": "15",
+        "status": "PASS",
+        "expected": "255",
+        "received": "255",
+        "mismatch": "0",
+        "crc": "B9D92EE5",
+        "first_valid": "0",
+        "first": "0",
+        "want": "0",
+        "got": "0",
+        "elapsed_ms": "330"
+      },
+      "passed": true,
+      "phase": "quick"
+    },
+    {
+      "id": 16,
+      "case": {
+        "name": "boundary-256",
+        "size": 256,
+        "pattern": 6,
+        "seed": 3235835917,
+        "chunks": [],
+        "gaps_ms": [
+          0.0
+        ],
+        "random_chunks": false,
+        "quiet_ms": 300,
+        "mutation": ""
+      },
+      "submitted": 256,
+      "blocks": 1,
+      "send_seconds": 0.031000000002677552,
+      "host_crc": "1C5D8E0D",
+      "board": {
+        "id": "16",
+        "status": "PASS",
+        "expected": "256",
+        "received": "256",
+        "mismatch": "0",
+        "crc": "1C5D8E0D",
+        "first_valid": "0",
+        "first": "0",
+        "want": "0",
+        "got": "0",
+        "elapsed_ms": "330"
+      },
+      "passed": true,
+      "phase": "quick"
+    },
+    {
+      "id": 17,
+      "case": {
+        "name": "boundary-257",
+        "size": 257,
+        "pattern": 7,
+        "seed": 3235835917,
+        "chunks": [],
+        "gaps_ms": [
+          0.0
+        ],
+        "random_chunks": false,
+        "quiet_ms": 300,
+        "mutation": ""
+      },
+      "submitted": 257,
+      "blocks": 1,
+      "send_seconds": 0.01600000000325963,
+      "host_crc": "6C55549C",
+      "board": {
+        "id": "17",
+        "status": "PASS",
+        "expected": "257",
+        "received": "257",
+        "mismatch": "0",
+        "crc": "6C55549C",
+        "first_valid": "0",
+        "first": "0",
+        "want": "0",
+        "got": "0",
+        "elapsed_ms": "330"
+      },
+      "passed": true,
+      "phase": "quick"
+    },
+    {
+      "id": 18,
+      "case": {
+        "name": "boundary-511",
+        "size": 511,
+        "pattern": 8,
+        "seed": 3235835917,
+        "chunks": [],
+        "gaps_ms": [
+          0.0
+        ],
+        "random_chunks": false,
+        "quiet_ms": 300,
+        "mutation": ""
+      },
+      "submitted": 511,
+      "blocks": 1,
+      "send_seconds": 0.031000000002677552,
+      "host_crc": "B2BA2BD6",
+      "board": {
+        "id": "18",
+        "status": "PASS",
+        "expected": "511",
+        "received": "511",
+        "mismatch": "0",
+        "crc": "B2BA2BD6",
+        "first_valid": "0",
+        "first": "0",
+        "want": "0",
+        "got": "0",
+        "elapsed_ms": "352"
+      },
+      "passed": true,
+      "phase": "quick"
+    },
+    {
+      "id": 19,
+      "case": {
+        "name": "boundary-512",
+        "size": 512,
+        "pattern": 0,
+        "seed": 3235835917,
+        "chunks": [],
+        "gaps_ms": [
+          0.0
+        ],
+        "random_chunks": false,
+        "quiet_ms": 300,
+        "mutation": ""
+      },
+      "submitted": 512,
+      "blocks": 1,
+      "send_seconds": 0.030999999988125637,
+      "host_crc": "6302ADB7",
+      "board": {
+        "id": "19",
+        "status": "PASS",
+        "expected": "512",
+        "received": "512",
+        "mismatch": "0",
+        "crc": "6302ADB7",
+        "first_valid": "0",
+        "first": "0",
+        "want": "0",
+        "got": "0",
+        "elapsed_ms": "352"
+      },
+      "passed": true,
+      "phase": "quick"
+    },
+    {
+      "id": 20,
+      "case": {
+        "name": "boundary-513",
+        "size": 513,
+        "pattern": 1,
+        "seed": 3235835917,
+        "chunks": [],
+        "gaps_ms": [
+          0.0
+        ],
+        "random_chunks": false,
+        "quiet_ms": 300,
+        "mutation": ""
+      },
+      "submitted": 513,
+      "blocks": 1,
+      "send_seconds": 0.04700000000593718,
+      "host_crc": "8C6EBCF6",
+      "board": {
+        "id": "20",
+        "status": "PASS",
+        "expected": "513",
+        "received": "513",
+        "mismatch": "0",
+        "crc": "8C6EBCF6",
+        "first_valid": "0",
+        "first": "0",
+        "want": "0",
+        "got": "0",
+        "elapsed_ms": "352"
+      },
+      "passed": true,
+      "phase": "quick"
+    },
+    {
+      "id": 21,
+      "case": {
+        "name": "boundary-2047",
+        "size": 2047,
+        "pattern": 2,
+        "seed": 3235835917,
+        "chunks": [],
+        "gaps_ms": [
+          0.0
+        ],
+        "random_chunks": false,
+        "quiet_ms": 300,
+        "mutation": ""
+      },
+      "submitted": 2047,
+      "blocks": 1,
+      "send_seconds": 0.15599999998812564,
+      "host_crc": "EFBDD27F",
+      "board": {
+        "id": "21",
+        "status": "PASS",
+        "expected": "2047",
+        "received": "2047",
+        "mismatch": "0",
+        "crc": "EFBDD27F",
+        "first_valid": "0",
+        "first": "0",
+        "want": "0",
+        "got": "0",
+        "elapsed_ms": "484"
+      },
+      "passed": true,
+      "phase": "quick"
+    },
+    {
+      "id": 22,
+      "case": {
+        "name": "boundary-2048",
+        "size": 2048,
+        "pattern": 3,
+        "seed": 3235835917,
+        "chunks": [],
+        "gaps_ms": [
+          0.0
+        ],
+        "random_chunks": false,
+        "quiet_ms": 300,
+        "mutation": ""
+      },
+      "submitted": 2048,
+      "blocks": 1,
+      "send_seconds": 0.17200000000593718,
+      "host_crc": "3140E0E4",
+      "board": {
+        "id": "22",
+        "status": "PASS",
+        "expected": "2048",
+        "received": "2048",
+        "mismatch": "0",
+        "crc": "3140E0E4",
+        "first_valid": "0",
+        "first": "0",
+        "want": "0",
+        "got": "0",
+        "elapsed_ms": "484"
+      },
+      "passed": true,
+      "phase": "quick"
+    },
+    {
+      "id": 23,
+      "case": {
+        "name": "boundary-2049",
+        "size": 2049,
+        "pattern": 4,
+        "seed": 3235835917,
+        "chunks": [],
+        "gaps_ms": [
+          0.0
+        ],
+        "random_chunks": false,
+        "quiet_ms": 300,
+        "mutation": ""
+      },
+      "submitted": 2049,
+      "blocks": 1,
+      "send_seconds": 0.17199999999138527,
+      "host_crc": "B72D6896",
+      "board": {
+        "id": "23",
+        "status": "PASS",
+        "expected": "2049",
+        "received": "2049",
+        "mismatch": "0",
+        "crc": "B72D6896",
+        "first_valid": "0",
+        "first": "0",
+        "want": "0",
+        "got": "0",
+        "elapsed_ms": "484"
+      },
+      "passed": true,
+      "phase": "quick"
+    },
+    {
+      "id": 24,
+      "case": {
+        "name": "pattern-prng",
+        "size": 8192,
+        "pattern": 0,
+        "seed": 3235835917,
+        "chunks": [],
+        "gaps_ms": [
+          0.0
+        ],
+        "random_chunks": false,
+        "quiet_ms": 300,
+        "mutation": ""
+      },
+      "submitted": 8192,
+      "blocks": 1,
+      "send_seconds": 0.7029999999940628,
+      "host_crc": "24CF2BF7",
+      "board": {
+        "id": "24",
+        "status": "PASS",
+        "expected": "8192",
+        "received": "8192",
+        "mismatch": "0",
+        "crc": "24CF2BF7",
+        "first_valid": "0",
+        "first": "0",
+        "want": "0",
+        "got": "0",
+        "elapsed_ms": "1012"
+      },
+      "passed": true,
+      "phase": "quick"
+    },
+    {
+      "id": 25,
+      "case": {
+        "name": "pattern-zero",
+        "size": 8192,
+        "pattern": 1,
+        "seed": 3235835917,
+        "chunks": [],
+        "gaps_ms": [
+          0.0
+        ],
+        "random_chunks": false,
+        "quiet_ms": 300,
+        "mutation": ""
+      },
+      "submitted": 8192,
+      "blocks": 1,
+      "send_seconds": 0.6879999999946449,
+      "host_crc": "D8F49994",
+      "board": {
+        "id": "25",
+        "status": "PASS",
+        "expected": "8192",
+        "received": "8192",
+        "mismatch": "0",
+        "crc": "D8F49994",
+        "first_valid": "0",
+        "first": "0",
+        "want": "0",
+        "got": "0",
+        "elapsed_ms": "1011"
+      },
+      "passed": true,
+      "phase": "quick"
+    },
+    {
+      "id": 26,
+      "case": {
+        "name": "pattern-ff",
+        "size": 8192,
+        "pattern": 2,
+        "seed": 3235835917,
+        "chunks": [],
+        "gaps_ms": [
+          0.0
+        ],
+        "random_chunks": false,
+        "quiet_ms": 300,
+        "mutation": ""
+      },
+      "submitted": 8192,
+      "blocks": 1,
+      "send_seconds": 0.7030000000086147,
+      "host_crc": "B4293435",
+      "board": {
+        "id": "26",
+        "status": "PASS",
+        "expected": "8192",
+        "received": "8192",
+        "mismatch": "0",
+        "crc": "B4293435",
+        "first_valid": "0",
+        "first": "0",
+        "want": "0",
+        "got": "0",
+        "elapsed_ms": "1012"
+      },
+      "passed": true,
+      "phase": "quick"
+    },
+    {
+      "id": 27,
+      "case": {
+        "name": "pattern-55aa",
+        "size": 8192,
+        "pattern": 3,
+        "seed": 3235835917,
+        "chunks": [],
+        "gaps_ms": [
+          0.0
+        ],
+        "random_chunks": false,
+        "quiet_ms": 300,
+        "mutation": ""
+      },
+      "submitted": 8192,
+      "blocks": 1,
+      "send_seconds": 0.7029999999940628,
+      "host_crc": "E3A1588C",
+      "board": {
+        "id": "27",
+        "status": "PASS",
+        "expected": "8192",
+        "received": "8192",
+        "mismatch": "0",
+        "crc": "E3A1588C",
+        "first_valid": "0",
+        "first": "0",
+        "want": "0",
+        "got": "0",
+        "elapsed_ms": "1011"
+      },
+      "passed": true,
+      "phase": "quick"
+    },
+    {
+      "id": 28,
+      "case": {
+        "name": "pattern-increment",
+        "size": 8192,
+        "pattern": 4,
+        "seed": 3235835917,
+        "chunks": [],
+        "gaps_ms": [
+          0.0
+        ],
+        "random_chunks": false,
+        "quiet_ms": 300,
+        "mutation": ""
+      },
+      "submitted": 8192,
+      "blocks": 1,
+      "send_seconds": 0.7029999999940628,
+      "host_crc": "B6675307",
+      "board": {
+        "id": "28",
+        "status": "PASS",
+        "expected": "8192",
+        "received": "8192",
+        "mismatch": "0",
+        "crc": "B6675307",
+        "first_valid": "0",
+        "first": "0",
+        "want": "0",
+        "got": "0",
+        "elapsed_ms": "1012"
+      },
+      "passed": true,
+      "phase": "quick"
+    },
+    {
+      "id": 29,
+      "case": {
+        "name": "pattern-walking-one",
+        "size": 8192,
+        "pattern": 5,
+        "seed": 3235835917,
+        "chunks": [],
+        "gaps_ms": [
+          0.0
+        ],
+        "random_chunks": false,
+        "quiet_ms": 300,
+        "mutation": ""
+      },
+      "submitted": 8192,
+      "blocks": 1,
+      "send_seconds": 0.6880000000091968,
+      "host_crc": "DAB70909",
+      "board": {
+        "id": "29",
+        "status": "PASS",
+        "expected": "8192",
+        "received": "8192",
+        "mismatch": "0",
+        "crc": "DAB70909",
+        "first_valid": "0",
+        "first": "0",
+        "want": "0",
+        "got": "0",
+        "elapsed_ms": "1011"
+      },
+      "passed": true,
+      "phase": "quick"
+    },
+    {
+      "id": 30,
+      "case": {
+        "name": "pattern-walking-zero",
+        "size": 8192,
+        "pattern": 6,
+        "seed": 3235835917,
+        "chunks": [],
+        "gaps_ms": [
+          0.0
+        ],
+        "random_chunks": false,
+        "quiet_ms": 300,
+        "mutation": ""
+      },
+      "submitted": 8192,
+      "blocks": 1,
+      "send_seconds": 0.7029999999940628,
+      "host_crc": "B66AA4A8",
+      "board": {
+        "id": "30",
+        "status": "PASS",
+        "expected": "8192",
+        "received": "8192",
+        "mismatch": "0",
+        "crc": "B66AA4A8",
+        "first_valid": "0",
+        "first": "0",
+        "want": "0",
+        "got": "0",
+        "elapsed_ms": "1012"
+      },
+      "passed": true,
+      "phase": "quick"
+    },
+    {
+      "id": 31,
+      "case": {
+        "name": "pattern-text",
+        "size": 8192,
+        "pattern": 7,
+        "seed": 3235835917,
+        "chunks": [],
+        "gaps_ms": [
+          0.0
+        ],
+        "random_chunks": false,
+        "quiet_ms": 300,
+        "mutation": ""
+      },
+      "submitted": 8192,
+      "blocks": 1,
+      "send_seconds": 0.7039999999979045,
+      "host_crc": "09C5BCA0",
+      "board": {
+        "id": "31",
+        "status": "PASS",
+        "expected": "8192",
+        "received": "8192",
+        "mismatch": "0",
+        "crc": "09C5BCA0",
+        "first_valid": "0",
+        "first": "0",
+        "want": "0",
+        "got": "0",
+        "elapsed_ms": "1011"
+      },
+      "passed": true,
+      "phase": "quick"
+    },
+    {
+      "id": 32,
+      "case": {
+        "name": "pattern-mixed",
+        "size": 8192,
+        "pattern": 8,
+        "seed": 3235835917,
+        "chunks": [],
+        "gaps_ms": [
+          0.0
+        ],
+        "random_chunks": false,
+        "quiet_ms": 300,
+        "mutation": ""
+      },
+      "submitted": 8192,
+      "blocks": 1,
+      "send_seconds": 0.7030000000086147,
+      "host_crc": "698501DF",
+      "board": {
+        "id": "32",
+        "status": "PASS",
+        "expected": "8192",
+        "received": "8192",
+        "mismatch": "0",
+        "crc": "698501DF",
+        "first_valid": "0",
+        "first": "0",
+        "want": "0",
+        "got": "0",
+        "elapsed_ms": "1011"
+      },
+      "passed": true,
+      "phase": "quick"
+    },
+    {
+      "id": 33,
+      "case": {
+        "name": "zero-length",
+        "size": 0,
+        "pattern": 0,
+        "seed": 3235835917,
+        "chunks": [],
+        "gaps_ms": [
+          0.0
+        ],
+        "random_chunks": false,
+        "quiet_ms": 300,
+        "mutation": ""
+      },
+      "submitted": 0,
+      "blocks": 0,
+      "send_seconds": 0.0,
+      "host_crc": "00000000",
+      "board": {
+        "id": "33",
+        "status": "PASS",
+        "expected": "0",
+        "received": "0",
+        "mismatch": "0",
+        "crc": "00000000",
+        "first_valid": "0",
+        "first": "0",
+        "want": "0",
+        "got": "0",
+        "elapsed_ms": "305"
+      },
+      "passed": true,
+      "phase": "quick"
+    },
+    {
+      "id": 34,
+      "case": {
+        "name": "idle-only-bytes",
+        "size": 32,
+        "pattern": 0,
+        "seed": 3235835917,
+        "chunks": [
+          1
+        ],
+        "gaps_ms": [
+          20.0
+        ],
+        "random_chunks": false,
+        "quiet_ms": 300,
+        "mutation": ""
+      },
+      "submitted": 32,
+      "blocks": 32,
+      "send_seconds": 0.6559999999881256,
+      "host_crc": "C5348E88",
+      "board": {
+        "id": "34",
+        "status": "PASS",
+        "expected": "32",
+        "received": "32",
+        "mismatch": "0",
+        "crc": "C5348E88",
+        "first_valid": "0",
+        "first": "0",
+        "want": "0",
+        "got": "0",
+        "elapsed_ms": "956"
+      },
+      "passed": true,
+      "phase": "quick"
+    },
+    {
+      "id": 35,
+      "case": {
+        "name": "idle-resume-short",
+        "size": 1024,
+        "pattern": 8,
+        "seed": 3235835917,
+        "chunks": [
+          1,
+          3,
+          17,
+          63,
+          127
+        ],
+        "gaps_ms": [
+          20.0
+        ],
+        "random_chunks": false,
+        "quiet_ms": 300,
+        "mutation": ""
+      },
+      "submitted": 1024,
+      "blocks": 25,
+      "send_seconds": 0.5310000000026776,
+      "host_crc": "70355DCF",
+      "board": {
+        "id": "35",
+        "status": "PASS",
+        "expected": "1024",
+        "received": "1024",
+        "mismatch": "0",
+        "crc": "70355DCF",
+        "first_valid": "0",
+        "first": "0",
+        "want": "0",
+        "got": "0",
+        "elapsed_ms": "842"
+      },
+      "passed": true,
+      "phase": "quick"
+    },
+    {
+      "id": 36,
+      "case": {
+        "name": "dma-boundaries-with-idle",
+        "size": 32768,
+        "pattern": 0,
+        "seed": 3235835917,
+        "chunks": [
+          127,
+          128,
+          129,
+          255,
+          256,
+          257
+        ],
+        "gaps_ms": [
+          10.0
+        ],
+        "random_chunks": false,
+        "quiet_ms": 300,
+        "mutation": ""
+      },
+      "submitted": 32768,
+      "blocks": 172,
+      "send_seconds": 3.9060000000026776,
+      "host_crc": "8C808A8A",
+      "board": {
+        "id": "36",
+        "status": "PASS",
+        "expected": "32768",
+        "received": "32768",
+        "mismatch": "0",
+        "crc": "8C808A8A",
+        "first_valid": "0",
+        "first": "0",
+        "want": "0",
+        "got": "0",
+        "elapsed_ms": "4210"
+      },
+      "passed": true,
+      "phase": "extended"
+    },
+    {
+      "id": 37,
+      "case": {
+        "name": "ring-wrap-with-idle",
+        "size": 65536,
+        "pattern": 8,
+        "seed": 3235835917,
+        "chunks": [
+          2047,
+          2048,
+          2049
+        ],
+        "gaps_ms": [
+          5.0
+        ],
+        "random_chunks": false,
+        "quiet_ms": 300,
+        "mutation": ""
+      },
+      "submitted": 65536,
+      "blocks": 33,
+      "send_seconds": 5.687999999994645,
+      "host_crc": "91B91C2F",
+      "board": {
+        "id": "37",
+        "status": "PASS",
+        "expected": "65536",
+        "received": "65536",
+        "mismatch": "0",
+        "crc": "91B91C2F",
+        "first_valid": "0",
+        "first": "0",
+        "want": "0",
+        "got": "0",
+        "elapsed_ms": "5987"
+      },
+      "passed": true,
+      "phase": "extended"
+    },
+    {
+      "id": 38,
+      "case": {
+        "name": "random-sizes-random-gaps",
+        "size": 131072,
+        "pattern": 8,
+        "seed": 3235835917,
+        "chunks": [],
+        "gaps_ms": [
+          0,
+          0,
+          1,
+          5,
+          20,
+          50
+        ],
+        "random_chunks": true,
+        "quiet_ms": 300,
+        "mutation": ""
+      },
+      "submitted": 131072,
+      "blocks": 57,
+      "send_seconds": 12.110000000000582,
+      "host_crc": "A2F1BF35",
+      "board": {
+        "id": "38",
+        "status": "PASS",
+        "expected": "131072",
+        "received": "131072",
+        "mismatch": "0",
+        "crc": "A2F1BF35",
+        "first_valid": "0",
+        "first": "0",
+        "want": "0",
+        "got": "0",
+        "elapsed_ms": "12410"
+      },
+      "passed": true,
+      "phase": "extended"
+    },
+    {
+      "id": 39,
+      "case": {
+        "name": "short-gap-sweep",
+        "size": 16384,
+        "pattern": 4,
+        "seed": 3235835917,
+        "chunks": [
+          1,
+          17,
+          127,
+          129,
+          257
+        ],
+        "gaps_ms": [
+          0,
+          0.2,
+          0.5,
+          1,
+          2,
+          5
+        ],
+        "random_chunks": false,
+        "quiet_ms": 300,
+        "mutation": ""
+      },
+      "submitted": 16384,
+      "blocks": 155,
+      "send_seconds": 1.5310000000026776,
+      "host_crc": "E81722F0",
+      "board": {
+        "id": "39",
+        "status": "SHORT",
+        "expected": "16384",
+        "received": "1",
+        "mismatch": "0",
+        "crc": "D202EF8D",
+        "first_valid": "0",
+        "first": "0",
+        "want": "0",
+        "got": "0",
+        "elapsed_ms": "317"
+      },
+      "passed": false,
+      "error": "received: board=1, host=16384",
+      "phase": "extended"
+    }
+  ],
+  "error": "received: board=1, host=16384",
+  "finished_utc": "2026-12-11T09:26:06.002797+00:00"
+}

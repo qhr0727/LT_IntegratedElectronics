@@ -1,0 +1,127 @@
+"""Read-only audit of an acceptance batch. Usage: python -B audit.py.txt <batch.json>"""
+import csv
+import hashlib
+import json
+import sys
+import zlib
+from collections import Counter
+from dataclasses import replace
+from pathlib import Path
+from datetime import datetime
+import runpy
+
+sys.dont_write_bytecode = True
+raw = Path(sys.argv[1])
+log = json.loads(raw.read_text(encoding='utf-8'))
+kind=raw.stem.split('_')[0]
+runner = raw.parent.parent / 'scripts' / {'batch':'acceptance.py.txt','soak':'soak.py.txt','retest':'retest.py.txt'}[kind]
+base=60 if kind=='soak' else 0
+ns = runpy.run_path(str(runner),run_name='audit_input')
+s,plan = ns['s'],ns['plan']
+assert hashlib.sha256(runner.read_bytes()).hexdigest() == log['script_sha256']
+assert hashlib.sha256(Path(s.__file__).read_bytes()).hexdigest() == log['suite_sha256']
+assert log['baud']==115200 and 'finished_utc' in log
+complete = log['completed']
+if complete:
+    assert 'error' not in log and 'active_case' not in log and log['soak_seconds']>=1800
+else:
+    assert 'error' in log and log['active_case']['id']==base+len(log['cases'])+1
+phases=['initial']+([] if base else ['after-standard','after-extra'])
+assert [h['phase'] for h in log['handshakes']]==phases+(['final'] if complete else [])
+assert all(h['reply']=='HELLO version=1' for h in log['handshakes'])
+assert base+len(log['cases'])>len(plan)
+with raw.with_name(raw.stem+'_writes.csv').open(encoding='ascii') as f:
+    trace=[list(map(int,row)) for row in list(csv.reader(f))[1:]]
+for a,b in zip(trace,trace[1:]):
+    assert a[2]<=a[3]<=a[4]<=b[2]
+writes=iter(trace)
+def take(number,length):
+    row=next(writes)
+    assert row[:2]==[number,length],(number,length,row)
+    return row
+
+take(base,6)
+summaries={}
+host_spaces=[]
+nominal_spaces=[]
+early_flush=[]
+for i,r in enumerate(log['cases'],base+1):
+    phase='standard' if i<=51 else 'extra' if i<=57 else 'soak'
+    assert (r['id'],r['phase'],r['passed'])==(i,phase,True)
+    c=plan[i-1] if i<=len(plan) else replace(s.SOAK_CASES[(i-1-len(plan))%3],seed=((s.SEED+i-1)&s.MASK32) or 1)
+    assert r['case']==json.loads(json.dumps(s.asdict(c)))
+    if phase=='soak':
+        assert (datetime.fromisoformat(r['started_utc'])-datetime.fromisoformat(log['soak_started_utc'])).total_seconds()<1800.1
+    command=f'TEST {i} {c.size} {c.pattern} {c.seed} {c.quiet_ms}\n'.encode()
+    take(i,len(command))
+    b=r['board']
+    clean=s.payload(c.pattern,c.size,c.seed)
+    data=s.mutate(clean,c.mutation)
+    ref=clean if len(data)<=len(clean) else s.payload(c.pattern,len(data),c.seed)
+    diffs=[k for k,(x,y) in enumerate(zip(ref,data)) if x!=y] if c.mutation else []
+    first=diffs[0] if diffs else 0
+    status='SHORT' if len(data)<c.size else 'EXTRA' if len(data)>c.size else 'DATA' if diffs else 'PASS'
+    crc='%08X'%zlib.crc32(data)
+    assert r['host_crc']==b['crc']==crc and r['submitted']==len(data)
+    assert int(b['id'])==i and int(b['expected'])==c.size and int(b['received'])==len(data)
+    assert b['status']==status and int(b['mismatch'])==len(diffs)
+    assert (int(b['first_valid']),int(b['first']),int(b['want']),int(b['got']))==(int(bool(diffs)),first,ref[first] if diffs else 0,data[first] if diffs else 0)
+    parts=list(s.schedule(c,len(data)))
+    assert r['blocks']==len(parts)
+    prev=None
+    for offset,count,gap in parts:
+        row=take(i,count)
+        if prev:
+            assert prev_gap>=5
+            host_spaces.append((row[2]-prev[4])/1e6)
+            nominal_spaces.append((row[2]-prev[2])/1e6-prev[1]*10000/log['baud'])
+        early_flush.append(count*10000/log['baud']-(row[3]-row[2])/1e6)
+        prev,prev_gap=row,gap
+    if i in (51,57): take(i,6)
+    for key in (phase,'total','injected' if c.mutation else 'normal'):
+        z=summaries.setdefault(key,Counter())
+        z.update(cases=1,submitted=len(data),received=int(b['received']),segments=len(parts),mismatch=len(diffs),dense_mib=int(len(data)==1048576))
+        z[status]+=1
+        if phase=='soak': z[c.name]+=1
+if complete:
+    take(base+len(log['cases']),6)
+else:
+    i=base+len(log['cases'])+1
+    c=replace(s.SOAK_CASES[(i-1-len(plan))%3],seed=((s.SEED+i-1)&s.MASK32) or 1)
+    assert log['active_case']['case']==json.loads(json.dumps(s.asdict(c)))
+    take(i,len(f'TEST {i} {c.size} {c.pattern} {c.seed} {c.quiet_ms}\n'.encode()))
+    for _,count,_ in s.schedule(c,c.size):
+        take(i,count)
+assert next(writes,None) is None
+capture=raw.with_name(raw.stem+'_rx.jsonl')
+checked=0
+if capture.exists():
+    lines=[json.loads(row) for row in capture.read_text(encoding='ascii').splitlines()]
+    replies=iter(lines)
+    assert next(replies)['line'].strip()=='HELLO version=1'
+    for r in log['cases']:
+        ready=next(replies)
+        result=next(replies)
+        assert ready['case_id']==result['case_id']==r['id']
+        assert s.parse_line(ready['line'].strip(),'READY')==dict(id=str(r['id']),**{k:str(r['case'][k]) for k in ('size','pattern','seed','quiet_ms')})
+        assert ready['end_ns']<=result['first_ns']
+        assert s.parse_line(result['line'].strip(),'RESULT')==r['board']
+        if r['id'] in (51,57):
+            assert next(replies)['line'].strip()=='HELLO version=1'
+    if complete:
+        assert next(replies)['line'].strip()=='HELLO version=1'
+        assert next(replies,None) is None
+        checked=len(lines)
+    else:
+        remaining=list(replies)
+        assert s.parse_line(remaining[0]['line'].strip(),'READY')==dict(id=str(i),size=str(c.size),pattern=str(c.pattern),seed=str(c.seed),quiet_ms=str(c.quiet_ms))
+        checked=len(lines)-len(remaining)+1
+        if log['error'].startswith('TimeoutError'):
+            assert len(remaining)==1
+print(json.dumps(dict(batch='PASS' if complete else 'INCOMPLETE',verified_results=len(log['cases']),
+    aborted_case=log.get('active_case'),error=log.get('error'),totals=summaries,
+    handshakes=len(log['handshakes']),rx_lines_checked=checked,
+    wall_seconds=(datetime.fromisoformat(log['finished_utc'])-datetime.fromisoformat(log['started_utc'])).total_seconds(),
+    soak_seconds=log.get('soak_seconds'),csv_rows=len(trace),payload_gaps=len(host_spaces),
+    min_host_gap_ms=min(host_spaces,default=None),min_host_spacing_minus_nominal_airtime_ms=min(nominal_spaces,default=None),
+    max_nominal_airtime_minus_flush_ms=max(early_flush,default=None),wire_timing_measured=False),indent=2))

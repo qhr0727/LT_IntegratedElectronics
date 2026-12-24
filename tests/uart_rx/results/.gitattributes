@@ -1,0 +1,4 @@
+# Preserve the original line endings of captured evidence across checkouts.
+*/raw/* -text
+*/debug/* -text
+*/scripts/* -text

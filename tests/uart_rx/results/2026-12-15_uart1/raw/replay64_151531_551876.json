@@ -1,0 +1,44 @@
+{
+  "started_utc": "2026-12-15T07:15:31.547883+00:00",
+  "port": "COM3",
+  "hwid": "USB VID:PID=1A86:7523 SER= LOCATION=1-2.2",
+  "baud": 115200,
+  "host_elf_sha256": "c0e026cc4f34b7fd7b85e30ed676848e3c6e1382cb7be9bb628e586af54b3c69",
+  "script_sha256": "1e2dc490d68d0ff858cd677301acf32d696188a61600b4e2dfb84f40d441e26d",
+  "suite_sha256": "45d7466edddab779249ef8174c0eaf34aaf474267be309fc4414f09570bbde9c",
+  "timing": {
+    "intra_max_us": 300,
+    "inter_min_ms": 2,
+    "host_min_gap_ms": 5,
+    "wire_timing_measured": false
+  },
+  "cases": [],
+  "handshakes": [
+    {
+      "phase": "initial",
+      "utc": "2026-12-15T07:15:31.571879+00:00",
+      "reply": "HELLO version=1"
+    }
+  ],
+  "completed": false,
+  "active_case": {
+    "id": 64,
+    "phase": "replay",
+    "case": {
+      "name": "soak-dense",
+      "size": 1048576,
+      "pattern": 0,
+      "seed": 3235835980,
+      "chunks": [],
+      "gaps_ms": [
+        5
+      ],
+      "random_chunks": false,
+      "quiet_ms": 300,
+      "mutation": ""
+    },
+    "started_utc": "2026-12-15T07:15:31.572883+00:00"
+  },
+  "error": "TimeoutError(\"Board response timeout; partial=bytearray(b'')\")",
+  "finished_utc": "2026-12-15T07:17:08.310416+00:00"
+}

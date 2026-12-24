@@ -1,0 +1,200 @@
+"""Reproduce this UART1 batch from its archived location. No port is opened without --port."""
+import argparse
+import hashlib
+import json
+from dataclasses import asdict, replace
+from datetime import datetime, timezone
+from pathlib import Path
+import sys
+import time
+from threading import Thread, Event
+from queue import Queue, Empty
+
+sys.dont_write_bytecode = True
+HERE = Path(__file__).resolve().parent.parent
+TOOLS = HERE.parents[1] / "tools"
+sys.path.insert(0, str(TOOLS))
+import uart_rx_suite as s
+
+BAUD = 115200
+lengths = tuple(range(1, 257))
+extra = [
+    s.Case('single-byte-512', 512, chunks=(1,), gaps_ms=(5,)),
+    s.Case('all-dma-tails', sum(lengths), 8, chunks=lengths, gaps_ms=(5,)),
+    s.Case('reversed-dma-tails', sum(lengths), 0, 0xFFFFFFFF, chunks=lengths[::-1], gaps_ms=(5, 9)),
+    s.Case('repeated-full-and-one', (256+1+128+1)*32, 4, chunks=(256,1,128,1), gaps_ms=(5,)),
+    s.Case('multi-wrap-tail-one', 262145, 0, 0x1234ABCD),
+    s.Case('resume-after-multiwrap', 8193, 8, 0x32C396, chunks=(4095, 2, 4096), gaps_ms=(100, 200)),
+]
+standard = s.cases_for('standard', True)
+plan = standard + extra
+
+def now():
+    return datetime.now(timezone.utc).isoformat()
+
+def offline():
+    sys.path.insert(0, str(TOOLS / 'host'))
+    from test_uart_rx_suite import ProtocolTests
+    ProtocolTests.setUpClass()
+    try:
+        host = ProtocolTests()
+        for i,c in enumerate(plan + list(s.SOAK_CASES), 1):
+            data = s.mutate(s.payload(c.pattern, c.size, c.seed), c.mutation)
+            parts = list(s.schedule(c, len(data)))
+            assert sum(n for _,n,_ in parts) == len(data)
+            assert all(g >= 5 for _,_,g in parts[:-1])
+            answer = host.exercise(c,parts,number=i)
+            print(i,c.name,len(data),len(parts),answer['status'],answer['crc'])
+    finally:
+        ProtocolTests.tearDownClass()
+
+def run(args):
+    import serial
+    import serial.tools.list_ports
+    dev = next(p for p in serial.tools.list_ports.comports() if p.device == args.port)
+    if (dev.vid, dev.pid) != (0x1A86,0x7523):
+        raise RuntimeError('Expected USB-SERIAL CH340')
+    elf = next((TOOLS.parents[2] / 'Debug_FLASH').glob('*.elf'))
+    report = dict(started_utc=now(), port=args.port, hwid=dev.hwid, baud=BAUD,
+                  host_elf_sha256=hashlib.sha256(elf.read_bytes()).hexdigest(),
+                  script_sha256=hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),
+                  suite_sha256=hashlib.sha256(Path(s.__file__).read_bytes()).hexdigest(),
+                  timing=dict(intra_max_us=300, inter_min_ms=2, host_min_gap_ms=5,
+                              wire_timing_measured=False), cases=[], handshakes=[], completed=False)
+    raw = HERE/'raw'
+    raw.mkdir(exist_ok=True, parents=True)
+    stem = 'focus_'+datetime.now().strftime('%H%M%S_%f')
+    output = raw/(stem+'.json')
+    print('Report',output,flush=True)
+    def save():
+        temp = output.with_suffix('.tmp')
+        temp.write_text(json.dumps(report,indent=2),encoding='utf-8')
+        temp.replace(output)
+
+    class TimedSerial(serial.Serial):
+        # The capture thread alone reads from the serial driver, including during long writes.
+        def begin_capture(self):
+            self.rx = Queue()
+            self.done = Event()
+            self.worker = Thread(target=self.capture, daemon=True)
+            self.worker.start()
+
+        def capture(self):
+            data=bytearray()
+            first=0
+            with (raw/(stem+'_rx.jsonl')).open('x',encoding='ascii') as replies:
+                try:
+                    while not self.done.is_set():
+                        value=super().read(1)
+                        if not value:
+                            continue
+                        if not data:
+                            first=time.perf_counter_ns()
+                        data.extend(value)
+                        if value==b'\n' or len(data)>=1024:
+                            replies.write(json.dumps(dict(case_id=idx,utc=now(),first_ns=first,
+                                end_ns=time.perf_counter_ns(),line=data.decode('ascii','backslashreplace')))+'\n')
+                            replies.flush()
+                            data.clear()
+                        self.rx.put(value)
+                except Exception as ex:
+                    self.rx.put(ex)
+                finally:
+                    if data:
+                        replies.write(json.dumps(dict(case_id=idx,utc=now(),first_ns=first,
+                            partial=data.decode('ascii','backslashreplace')))+'\n')
+
+        def read(self,size=1):
+            assert size==1
+            try:
+                value=self.rx.get(timeout=0.1)
+            except Empty:
+                return b''
+            if isinstance(value,Exception):
+                raise value
+            return value
+
+        def __exit__(self,kind,value,tb):
+            if hasattr(self,'worker'):
+                if kind:
+                    time.sleep(0.75)
+                self.done.set()
+                self.worker.join(timeout=1.0)
+            return super().__exit__(kind,value,tb)
+
+        def write(self,data):
+            self.start_ns = time.perf_counter_ns()
+            self.length = len(data)
+            return super().write(data)
+        def flush(self):
+            super().flush()
+            # CH340 host TX queue can empty while the final bytes are still in transit.
+            # For split payloads, wait at least the nominal 8N1 airtime + 3 ms
+            # before starting the requested inter-segment sleep.
+            if not hasattr(self, 'start_ns'):
+                return
+            start, count = self.start_ns, self.length
+            flushed = time.perf_counter_ns()
+            left = count*10/BAUD + 0.003 - (flushed-start)/1e9
+            if left > 0:
+                time.sleep(left)
+            end = time.perf_counter_ns()
+            trace.write(f'{idx},{count},{start},{flushed},{end}\n')
+            trace.flush()
+            del self.start_ns
+
+    def hello(tag):
+        time.sleep(0.01)
+        s.write_all(port, b'HELLO\n')
+        reply = s.read_line(port,3)
+        report['handshakes'].append(dict(phase=tag,utc=now(),reply=reply))
+        save()
+        if s.parse_line(reply,'HELLO') != {'version':'1'}:
+            raise RuntimeError(reply)
+
+    def step(case, phase):
+        nonlocal idx
+        idx+=1
+        report['active_case']=dict(id=idx,phase=phase,case=asdict(case),started_utc=now())
+        save()
+        print('RUN',idx,phase,case.name,case.size,flush=True)
+        rec=s.run_case(port,case,idx,BAUD)
+        rec.update(phase=phase,started_utc=report['active_case']['started_utc'],finished_utc=now())
+        report['cases'].append(rec)
+        del report['active_case']
+        save()
+        print('RESULT',idx,rec['passed'],rec['board'],flush=True)
+        if not rec['passed']:
+            raise RuntimeError(rec.get('error','failed'))
+    idx=0
+    try:
+        with (raw/(stem+'_writes.csv')).open('x',encoding='ascii') as trace, TimedSerial(
+                args.port, BAUD, timeout=0.1, write_timeout=5, xonxoff=False, rtscts=False, dsrdtr=False) as port:
+            trace.write('case_id,bytes,write_start_ns,flush_end_ns,guard_end_ns\n')
+            port.reset_input_buffer()
+            port.begin_capture()
+            hello('initial')
+            for attempt in range(5):
+                idx=31
+                step(standard[31],'repeat32')
+                hello('after-32-'+str(attempt+1))
+            idx=63
+            step(replace(s.SOAK_CASES[0],seed=3235835980),'repeat64')
+            hello('final')
+            report['completed']=True
+    except (Exception, KeyboardInterrupt) as exc:
+        report['error']=repr(exc)
+        raise
+    finally:
+        report['finished_utc']=now()
+        save()
+        print('FINISH',len(report['cases']),report['completed'],output,flush=True)
+
+if __name__=='__main__':
+    parser=argparse.ArgumentParser()
+    parser.add_argument('--port')
+    args=parser.parse_args()
+    if args.port:
+        run(args)
+    else:
+        offline()

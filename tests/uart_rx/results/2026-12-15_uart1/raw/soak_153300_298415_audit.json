@@ -1,0 +1,73 @@
+{
+  "batch": "INCOMPLETE",
+  "verified_results": 7,
+  "aborted_case": {
+    "id": 68,
+    "phase": "soak",
+    "case": {
+      "name": "soak-mixed",
+      "size": 65536,
+      "pattern": 8,
+      "seed": 3235835984,
+      "chunks": [],
+      "gaps_ms": [
+        5,
+        10,
+        30
+      ],
+      "random_chunks": true,
+      "quiet_ms": 300,
+      "mutation": ""
+    },
+    "started_utc": "2026-12-15T07:37:50.997893+00:00"
+  },
+  "error": "RuntimeError(\"Expected RESULT, received 'ERROR command'\")",
+  "totals": {
+    "soak": {
+      "cases": 7,
+      "submitted": 3280896,
+      "received": 3280896,
+      "segments": 156,
+      "mismatch": 0,
+      "dense_mib": 3,
+      "PASS": 7,
+      "soak-dense": 3,
+      "soak-mixed": 2,
+      "soak-idle-resume": 2
+    },
+    "total": {
+      "cases": 7,
+      "submitted": 3280896,
+      "received": 3280896,
+      "segments": 156,
+      "mismatch": 0,
+      "dense_mib": 3,
+      "PASS": 7,
+      "soak-dense": 3,
+      "soak-mixed": 2,
+      "soak-idle-resume": 2
+    },
+    "normal": {
+      "cases": 7,
+      "submitted": 3280896,
+      "received": 3280896,
+      "segments": 156,
+      "mismatch": 0,
+      "dense_mib": 3,
+      "PASS": 7,
+      "soak-dense": 3,
+      "soak-mixed": 2,
+      "soak-idle-resume": 2
+    }
+  },
+  "handshakes": 1,
+  "rx_lines_checked": 16,
+  "wall_seconds": 297.72864,
+  "soak_seconds": null,
+  "csv_rows": 190,
+  "payload_gaps": 149,
+  "min_host_gap_ms": 5.1022,
+  "min_host_spacing_minus_nominal_airtime_ms": 9.021594444444474,
+  "max_nominal_airtime_minus_flush_ms": 892.408622222225,
+  "wire_timing_measured": false
+}

@@ -1,0 +1,87 @@
+>>> 1-gdb-set pagination off
+=thread-group-added,id="i1"
+~"GNU gdb (GDB src=g3848e4251b0 bld=g3848e4251b0 ) 15.1\n"
+~"Copyright (C) 2024 Free Software Foundation, Inc.\n"
+~"License GPLv3+: GNU GPL version 3 or later <http://gnu.org/licenses/gpl.html>\nThis is free software: you are free to change and redistribute it.\nThere is NO WARRANTY, to the extent permitted by law."
+~"\nType \"show copying\" and \"show warranty\" for details.\n"
+~"This GDB was configured as \"--host=x86_64-w64-mingw32 --target=arm-none-eabi\".\n"
+~"Type \"show configuration\" for configuration details.\n"
+~"For bug reporting instructions, please see:\n"
+~"<https://www.gnu.org/software/gdb/bugs/>.\n"
+~"Find the GDB manual and other documentation resources online at:\n    <"
+~"http://www.gnu.org/software/gdb/documentation/>.\n\n"
+~"For help, type \"help\".\n"
+~"Type \"apropos word\" to search for commands related to \"word\".\n"
+(gdb)
+1^done
+>>> 2-gdb-set mi-async on
+(gdb)
+2^done
+>>> 3-file-exec-and-symbols "Debug_FLASH/__S32K396_from_Empty___M7_0_0.elf"
+(gdb)
+3^done
+>>> 4-target-select remote 127.0.0.1:7234
+(gdb)
+=thread-group-started,id="i1",pid="42000"
+=thread-created,id="1",group-id="i1"
+~"0x00000000 in ?? ()\n"
+*stopped,frame={addr="0x00000000",func="??",args=[],arch="armv7e-m"},thread-id="1",stopped-threads="all"
+4^connected
+>>> 5-exec-continue
+(gdb)
+5^running
+>>> 6-exec-interrupt --all
+*running,thread-id="all"
+(gdb)
+6^done
+(gdb)
+~"\nProgram"
+~" received signal SIGINT, Interrupt.\n"
+~"0x00408a42 in prvIdleTask (pvParameters=0x0) at ../FreeRTOS/Source/tasks.c:5797\n"
+~"5797\t            if( listCURRENT_LIST_LENGTH( &( pxReadyTasksLists[ tskIDLE_PRIORITY ] ) ) > ( UBaseType_t ) configNUMBER_OF_CORES )\n"
+*stopped,reason="signal-received",signal-name="SIGINT",signal-meaning="Interrupt",frame={addr="0x00408a42",func="prvIdleTask",args=[{name="pvParameters",value="0x0"}],file="../FreeRTOS/Source/tasks.c",fullname="E:\\wuzihao_code\\s32k396_FreeRTos_Lab\\__S32K396_from_Empty__\\__S32K396_from_Empty___M7_0_0\\FreeRTOS\\Source\\tasks.c",line="5797",arch="armv7e-m"},thread-id="1",stopped-threads="all"
+>>> 7-data-evaluate-expression "Lpuart_Uart_Ip_apStateStructure[0].ReceiveStatus"
+7^done,value="LPUART_UART_IP_STATUS_FRAMING_ERROR"
+>>> 8-data-evaluate-expression "s_uartObjects[0].frontend.lastDmaPosition"
+(gdb)
+8^done,value="0"
+>>> 9-data-evaluate-expression "*(unsigned int*)0x40210000"
+(gdb)
+9^done,value="4"
+>>> 10-data-evaluate-expression "*(unsigned int*)0x40210004"
+(gdb)
+10^done,value="0"
+>>> 11-data-evaluate-expression "*(unsigned int*)0x40210008"
+(gdb)
+11^done,value="0"
+>>> 12-data-evaluate-expression "*(unsigned short*)0x4021003c"
+(gdb)
+12^done,value="6"
+>>> 13-data-evaluate-expression "*(unsigned short*)0x40210036"
+(gdb)
+13^done,value="253"
+>>> 14-data-evaluate-expression "*(unsigned short*)0x4021003e"
+(gdb)
+14^done,value="256"
+>>> 15-data-evaluate-expression "*(unsigned int*)0x40210030"
+(gdb)
+15^done,value="541458499"
+>>> 16-data-evaluate-expression "*(unsigned int*)0x40210038"
+(gdb)
+16^done,value="4294967040"
+>>> 17-data-evaluate-expression "*(unsigned char*)0x40280003"
+(gdb)
+17^done,value="168 '\\250'"
+>>> 18-interpreter-exec console "compare-sections .pflash"
+(gdb)
+&"Invalid hex digit 75\n"
+18^error,msg="Invalid hex digit 75"
+>>> 19-target-detach
+(gdb)
+=thread-exited,id="1",group-id="i1"
+=thread-group-exited,id="i1"
+~"[Inferior 1 (Remote target) detached]\n"
+19^done
+>>> 20-gdb-exit
+(gdb)
+20^exit

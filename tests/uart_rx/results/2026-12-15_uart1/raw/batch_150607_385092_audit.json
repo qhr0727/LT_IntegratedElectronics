@@ -1,0 +1,106 @@
+{
+  "batch": "INCOMPLETE",
+  "verified_results": 63,
+  "aborted_case": {
+    "id": 64,
+    "phase": "soak",
+    "case": {
+      "name": "soak-dense",
+      "size": 1048576,
+      "pattern": 0,
+      "seed": 3235835980,
+      "chunks": [],
+      "gaps_ms": [
+        5
+      ],
+      "random_chunks": false,
+      "quiet_ms": 300,
+      "mutation": ""
+    },
+    "started_utc": "2026-12-15T07:12:52.405362+00:00"
+  },
+  "error": "RuntimeError(\"Expected RESULT, received 'ERROR command'\")",
+  "totals": {
+    "standard": {
+      "cases": 51,
+      "submitted": 1481645,
+      "received": 1481645,
+      "segments": 538,
+      "mismatch": 4082,
+      "dense_mib": 1,
+      "PASS": 45,
+      "DATA": 2,
+      "SHORT": 3,
+      "EXTRA": 1
+    },
+    "total": {
+      "cases": 63,
+      "submitted": 4062959,
+      "received": 4062959,
+      "segments": 1853,
+      "mismatch": 4082,
+      "dense_mib": 3,
+      "PASS": 57,
+      "DATA": 2,
+      "SHORT": 3,
+      "EXTRA": 1,
+      "soak-dense": 2,
+      "soak-mixed": 2,
+      "soak-idle-resume": 2
+    },
+    "normal": {
+      "cases": 57,
+      "submitted": 4042496,
+      "received": 4042496,
+      "segments": 1848,
+      "mismatch": 0,
+      "dense_mib": 3,
+      "PASS": 57,
+      "soak-dense": 2,
+      "soak-mixed": 2,
+      "soak-idle-resume": 2
+    },
+    "injected": {
+      "cases": 6,
+      "submitted": 20463,
+      "received": 20463,
+      "segments": 5,
+      "mismatch": 4082,
+      "dense_mib": 0,
+      "DATA": 2,
+      "SHORT": 3,
+      "EXTRA": 1
+    },
+    "extra": {
+      "cases": 6,
+      "submitted": 348994,
+      "received": 348994,
+      "segments": 1156,
+      "mismatch": 0,
+      "dense_mib": 0,
+      "PASS": 6
+    },
+    "soak": {
+      "cases": 6,
+      "submitted": 2232320,
+      "received": 2232320,
+      "segments": 159,
+      "mismatch": 0,
+      "dense_mib": 2,
+      "PASS": 6,
+      "soak-dense": 2,
+      "soak-mixed": 2,
+      "soak-idle-resume": 2
+    }
+  },
+  "handshakes": 3,
+  "rx_lines_checked": 0,
+  "wall_seconds": 496.386514,
+  "soak_seconds": null,
+  "csv_rows": 1921,
+  "payload_gaps": 1792,
+  "min_host_gap_ms": 5.0556,
+  "min_host_spacing_minus_nominal_airtime_ms": 8.115894444444445,
+  "max_nominal_airtime_minus_flush_ms": 886.3400222222263,
+  "wire_timing_measured": false
+}

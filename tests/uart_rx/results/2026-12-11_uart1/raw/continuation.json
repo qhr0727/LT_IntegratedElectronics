@@ -1,0 +1,2498 @@
+{
+  "port": "COM56",
+  "baud": 115200,
+  "base_report": "acceptance.json",
+  "started_utc": "2026-12-11T09:30:12.186805+00:00",
+  "completed": true,
+  "manual_resets_before_start": 1,
+  "reset_requests": 0,
+  "soak_active_seconds": 1860.968000000008,
+  "cases": [
+    {
+      "id": 40,
+      "case": {
+        "name": "long-idle-then-resume",
+        "size": 1024,
+        "pattern": 0,
+        "seed": 3235835917,
+        "chunks": [
+          127,
+          1,
+          128,
+          257
+        ],
+        "gaps_ms": [
+          800.0
+        ],
+        "random_chunks": false,
+        "quiet_ms": 2000,
+        "mutation": ""
+      },
+      "submitted": 1024,
+      "blocks": 8,
+      "send_seconds": 5.671999999991385,
+      "host_crc": "58AFEF40",
+      "board": {
+        "id": "40",
+        "status": "PASS",
+        "expected": "1024",
+        "received": "1024",
+        "mismatch": "0",
+        "crc": "58AFEF40",
+        "first_valid": "0",
+        "first": "0",
+        "want": "0",
+        "got": "0",
+        "elapsed_ms": "7677"
+      },
+      "passed": true,
+      "phase": "remaining-fixed"
+    },
+    {
+      "id": 41,
+      "case": {
+        "name": "burst-then-one-byte-tail",
+        "size": 4097,
+        "pattern": 0,
+        "seed": 3235835917,
+        "chunks": [
+          4096,
+          1
+        ],
+        "gaps_ms": [
+          100.0
+        ],
+        "random_chunks": false,
+        "quiet_ms": 300,
+        "mutation": ""
+      },
+      "submitted": 4097,
+      "blocks": 2,
+      "send_seconds": 0.4539999999979045,
+      "host_crc": "3D40F34D",
+      "board": {
+        "id": "41",
+        "status": "PASS",
+        "expected": "4097",
+        "received": "4097",
+        "mismatch": "0",
+        "crc": "3D40F34D",
+        "first_valid": "0",
+        "first": "0",
+        "want": "0",
+        "got": "0",
+        "elapsed_ms": "755"
+      },
+      "passed": true,
+      "phase": "remaining-fixed"
+    },
+    {
+      "id": 42,
+      "case": {
+        "name": "one-byte-then-long-burst",
+        "size": 8193,
+        "pattern": 0,
+        "seed": 3235835917,
+        "chunks": [
+          1,
+          8192
+        ],
+        "gaps_ms": [
+          100.0
+        ],
+        "random_chunks": false,
+        "quiet_ms": 300,
+        "mutation": ""
+      },
+      "submitted": 8193,
+      "blocks": 2,
+      "send_seconds": 0.7970000000059372,
+      "host_crc": "07466142",
+      "board": {
+        "id": "42",
+        "status": "PASS",
+        "expected": "8193",
+        "received": "8193",
+        "mismatch": "0",
+        "crc": "07466142",
+        "first_valid": "0",
+        "first": "0",
+        "want": "0",
+        "got": "0",
+        "elapsed_ms": "1113"
+      },
+      "passed": true,
+      "phase": "remaining-fixed"
+    },
+    {
+      "id": 43,
+      "case": {
+        "name": "dense-64k-new-seed",
+        "size": 65536,
+        "pattern": 0,
+        "seed": 305419896,
+        "chunks": [],
+        "gaps_ms": [
+          0.0
+        ],
+        "random_chunks": false,
+        "quiet_ms": 300,
+        "mutation": ""
+      },
+      "submitted": 65536,
+      "blocks": 1,
+      "send_seconds": 5.625,
+      "host_crc": "0E1D8E82",
+      "board": {
+        "id": "43",
+        "status": "PASS",
+        "expected": "65536",
+        "received": "65536",
+        "mismatch": "0",
+        "crc": "0E1D8E82",
+        "first_valid": "0",
+        "first": "0",
+        "want": "0",
+        "got": "0",
+        "elapsed_ms": "5943"
+      },
+      "passed": true,
+      "phase": "remaining-fixed"
+    },
+    {
+      "id": 44,
+      "case": {
+        "name": "dense-1mib",
+        "size": 1048576,
+        "pattern": 0,
+        "seed": 3235835917,
+        "chunks": [],
+        "gaps_ms": [
+          0.0
+        ],
+        "random_chunks": false,
+        "quiet_ms": 300,
+        "mutation": ""
+      },
+      "submitted": 1048576,
+      "blocks": 1,
+      "send_seconds": 90.13999999999942,
+      "host_crc": "54AE1963",
+      "board": {
+        "id": "44",
+        "status": "PASS",
+        "expected": "1048576",
+        "received": "1048576",
+        "mismatch": "0",
+        "crc": "54AE1963",
+        "first_valid": "0",
+        "first": "0",
+        "want": "0",
+        "got": "0",
+        "elapsed_ms": "90459"
+      },
+      "passed": true,
+      "phase": "remaining-fixed"
+    },
+    {
+      "id": 45,
+      "case": {
+        "name": "negative-flip",
+        "size": 4096,
+        "pattern": 0,
+        "seed": 3235835917,
+        "chunks": [],
+        "gaps_ms": [
+          0.0
+        ],
+        "random_chunks": false,
+        "quiet_ms": 300,
+        "mutation": "flip"
+      },
+      "submitted": 4096,
+      "blocks": 1,
+      "send_seconds": 0.34399999999732245,
+      "host_crc": "C87CA8B4",
+      "board": {
+        "id": "45",
+        "status": "DATA",
+        "expected": "4096",
+        "received": "4096",
+        "mismatch": "1",
+        "crc": "C87CA8B4",
+        "first_valid": "1",
+        "first": "2048",
+        "want": "98",
+        "got": "226",
+        "elapsed_ms": "659"
+      },
+      "passed": true,
+      "phase": "remaining-fixed"
+    },
+    {
+      "id": 46,
+      "case": {
+        "name": "negative-drop-middle",
+        "size": 4096,
+        "pattern": 0,
+        "seed": 3235835917,
+        "chunks": [],
+        "gaps_ms": [
+          0.0
+        ],
+        "random_chunks": false,
+        "quiet_ms": 300,
+        "mutation": "drop-middle"
+      },
+      "submitted": 4095,
+      "blocks": 1,
+      "send_seconds": 0.34399999999732245,
+      "host_crc": "04511D3B",
+      "board": {
+        "id": "46",
+        "status": "SHORT",
+        "expected": "4096",
+        "received": "4095",
+        "mismatch": "2039",
+        "crc": "04511D3B",
+        "first_valid": "1",
+        "first": "2048",
+        "want": "98",
+        "got": "189",
+        "elapsed_ms": "660"
+      },
+      "passed": true,
+      "phase": "remaining-fixed"
+    },
+    {
+      "id": 47,
+      "case": {
+        "name": "negative-drop-tail",
+        "size": 4096,
+        "pattern": 0,
+        "seed": 3235835917,
+        "chunks": [],
+        "gaps_ms": [
+          0.0
+        ],
+        "random_chunks": false,
+        "quiet_ms": 300,
+        "mutation": "drop-tail"
+      },
+      "submitted": 4079,
+      "blocks": 1,
+      "send_seconds": 0.34399999999732245,
+      "host_crc": "470A5A9C",
+      "board": {
+        "id": "47",
+        "status": "SHORT",
+        "expected": "4096",
+        "received": "4079",
+        "mismatch": "0",
+        "crc": "470A5A9C",
+        "first_valid": "0",
+        "first": "0",
+        "want": "0",
+        "got": "0",
+        "elapsed_ms": "659"
+      },
+      "passed": true,
+      "phase": "remaining-fixed"
+    },
+    {
+      "id": 48,
+      "case": {
+        "name": "negative-duplicate",
+        "size": 4096,
+        "pattern": 0,
+        "seed": 3235835917,
+        "chunks": [],
+        "gaps_ms": [
+          0.0
+        ],
+        "random_chunks": false,
+        "quiet_ms": 300,
+        "mutation": "duplicate"
+      },
+      "submitted": 4097,
+      "blocks": 1,
+      "send_seconds": 0.35899999999674037,
+      "host_crc": "4324874D",
+      "board": {
+        "id": "48",
+        "status": "EXTRA",
+        "expected": "4096",
+        "received": "4097",
+        "mismatch": "2040",
+        "crc": "4324874D",
+        "first_valid": "1",
+        "first": "2049",
+        "want": "189",
+        "got": "98",
+        "elapsed_ms": "660"
+      },
+      "passed": true,
+      "phase": "remaining-fixed"
+    },
+    {
+      "id": 49,
+      "case": {
+        "name": "negative-swap",
+        "size": 4096,
+        "pattern": 0,
+        "seed": 3235835917,
+        "chunks": [],
+        "gaps_ms": [
+          0.0
+        ],
+        "random_chunks": false,
+        "quiet_ms": 300,
+        "mutation": "swap"
+      },
+      "submitted": 4096,
+      "blocks": 1,
+      "send_seconds": 0.34399999999732245,
+      "host_crc": "7CB02E4D",
+      "board": {
+        "id": "49",
+        "status": "DATA",
+        "expected": "4096",
+        "received": "4096",
+        "mismatch": "2",
+        "crc": "7CB02E4D",
+        "first_valid": "1",
+        "first": "2048",
+        "want": "98",
+        "got": "189",
+        "elapsed_ms": "660"
+      },
+      "passed": true,
+      "phase": "remaining-fixed"
+    },
+    {
+      "id": 50,
+      "case": {
+        "name": "negative-silence",
+        "size": 4096,
+        "pattern": 0,
+        "seed": 3235835917,
+        "chunks": [],
+        "gaps_ms": [
+          0.0
+        ],
+        "random_chunks": false,
+        "quiet_ms": 300,
+        "mutation": "silence"
+      },
+      "submitted": 0,
+      "blocks": 0,
+      "send_seconds": 0.0,
+      "host_crc": "00000000",
+      "board": {
+        "id": "50",
+        "status": "SHORT",
+        "expected": "4096",
+        "received": "0",
+        "mismatch": "0",
+        "crc": "00000000",
+        "first_valid": "0",
+        "first": "0",
+        "want": "0",
+        "got": "0",
+        "elapsed_ms": "305"
+      },
+      "passed": true,
+      "phase": "remaining-fixed"
+    },
+    {
+      "id": 51,
+      "case": {
+        "name": "after-negative-clean",
+        "size": 4096,
+        "pattern": 0,
+        "seed": 1821285621,
+        "chunks": [],
+        "gaps_ms": [
+          0.0
+        ],
+        "random_chunks": false,
+        "quiet_ms": 300,
+        "mutation": ""
+      },
+      "submitted": 4096,
+      "blocks": 1,
+      "send_seconds": 0.35899999999674037,
+      "host_crc": "169E0B2A",
+      "board": {
+        "id": "51",
+        "status": "PASS",
+        "expected": "4096",
+        "received": "4096",
+        "mismatch": "0",
+        "crc": "169E0B2A",
+        "first_valid": "0",
+        "first": "0",
+        "want": "0",
+        "got": "0",
+        "elapsed_ms": "660"
+      },
+      "passed": true,
+      "phase": "remaining-fixed"
+    },
+    {
+      "id": 52,
+      "case": {
+        "name": "soak-dense",
+        "size": 1048576,
+        "pattern": 0,
+        "seed": 3235835968,
+        "chunks": [],
+        "gaps_ms": [
+          0.0
+        ],
+        "random_chunks": false,
+        "quiet_ms": 300,
+        "mutation": ""
+      },
+      "submitted": 1048576,
+      "blocks": 1,
+      "send_seconds": 90.15600000000268,
+      "host_crc": "BBFC47EB",
+      "board": {
+        "id": "52",
+        "status": "PASS",
+        "expected": "1048576",
+        "received": "1048576",
+        "mismatch": "0",
+        "crc": "BBFC47EB",
+        "first_valid": "0",
+        "first": "0",
+        "want": "0",
+        "got": "0",
+        "elapsed_ms": "90469"
+      },
+      "passed": true,
+      "phase": "soak"
+    },
+    {
+      "id": 53,
+      "case": {
+        "name": "soak-mixed",
+        "size": 65536,
+        "pattern": 8,
+        "seed": 3235835969,
+        "chunks": [],
+        "gaps_ms": [
+          0,
+          1,
+          10,
+          30
+        ],
+        "random_chunks": true,
+        "quiet_ms": 300,
+        "mutation": ""
+      },
+      "submitted": 65536,
+      "blocks": 35,
+      "send_seconds": 5.969000000011874,
+      "host_crc": "9A3F1E12",
+      "board": {
+        "id": "53",
+        "status": "PASS",
+        "expected": "65536",
+        "received": "65536",
+        "mismatch": "0",
+        "crc": "9A3F1E12",
+        "first_valid": "0",
+        "first": "0",
+        "want": "0",
+        "got": "0",
+        "elapsed_ms": "6277"
+      },
+      "passed": true,
+      "phase": "soak"
+    },
+    {
+      "id": 54,
+      "case": {
+        "name": "soak-idle-resume",
+        "size": 2048,
+        "pattern": 0,
+        "seed": 3235835970,
+        "chunks": [
+          1,
+          17,
+          127
+        ],
+        "gaps_ms": [
+          20.0
+        ],
+        "random_chunks": false,
+        "quiet_ms": 300,
+        "mutation": ""
+      },
+      "submitted": 2048,
+      "blocks": 44,
+      "send_seconds": 0.9850000000005821,
+      "host_crc": "83477DE9",
+      "board": {
+        "id": "54",
+        "status": "PASS",
+        "expected": "2048",
+        "received": "2048",
+        "mismatch": "0",
+        "crc": "83477DE9",
+        "first_valid": "0",
+        "first": "0",
+        "want": "0",
+        "got": "0",
+        "elapsed_ms": "1288"
+      },
+      "passed": true,
+      "phase": "soak"
+    },
+    {
+      "id": 55,
+      "case": {
+        "name": "soak-dense",
+        "size": 1048576,
+        "pattern": 0,
+        "seed": 3235835971,
+        "chunks": [],
+        "gaps_ms": [
+          0.0
+        ],
+        "random_chunks": false,
+        "quiet_ms": 300,
+        "mutation": ""
+      },
+      "submitted": 1048576,
+      "blocks": 1,
+      "send_seconds": 90.14100000000326,
+      "host_crc": "540A09DD",
+      "board": {
+        "id": "55",
+        "status": "PASS",
+        "expected": "1048576",
+        "received": "1048576",
+        "mismatch": "0",
+        "crc": "540A09DD",
+        "first_valid": "0",
+        "first": "0",
+        "want": "0",
+        "got": "0",
+        "elapsed_ms": "90465"
+      },
+      "passed": true,
+      "phase": "soak"
+    },
+    {
+      "id": 56,
+      "case": {
+        "name": "soak-mixed",
+        "size": 65536,
+        "pattern": 8,
+        "seed": 3235835972,
+        "chunks": [],
+        "gaps_ms": [
+          0,
+          1,
+          10,
+          30
+        ],
+        "random_chunks": true,
+        "quiet_ms": 300,
+        "mutation": ""
+      },
+      "submitted": 65536,
+      "blocks": 32,
+      "send_seconds": 5.8439999999973224,
+      "host_crc": "0C98FA58",
+      "board": {
+        "id": "56",
+        "status": "PASS",
+        "expected": "65536",
+        "received": "65536",
+        "mismatch": "0",
+        "crc": "0C98FA58",
+        "first_valid": "0",
+        "first": "0",
+        "want": "0",
+        "got": "0",
+        "elapsed_ms": "6167"
+      },
+      "passed": true,
+      "phase": "soak"
+    },
+    {
+      "id": 57,
+      "case": {
+        "name": "soak-idle-resume",
+        "size": 2048,
+        "pattern": 0,
+        "seed": 3235835973,
+        "chunks": [
+          1,
+          17,
+          127
+        ],
+        "gaps_ms": [
+          20.0
+        ],
+        "random_chunks": false,
+        "quiet_ms": 300,
+        "mutation": ""
+      },
+      "submitted": 2048,
+      "blocks": 44,
+      "send_seconds": 0.9850000000005821,
+      "host_crc": "B308A4C2",
+      "board": {
+        "id": "57",
+        "status": "PASS",
+        "expected": "2048",
+        "received": "2048",
+        "mismatch": "0",
+        "crc": "B308A4C2",
+        "first_valid": "0",
+        "first": "0",
+        "want": "0",
+        "got": "0",
+        "elapsed_ms": "1290"
+      },
+      "passed": true,
+      "phase": "soak"
+    },
+    {
+      "id": 58,
+      "case": {
+        "name": "soak-dense",
+        "size": 1048576,
+        "pattern": 0,
+        "seed": 3235835974,
+        "chunks": [],
+        "gaps_ms": [
+          0.0
+        ],
+        "random_chunks": false,
+        "quiet_ms": 300,
+        "mutation": ""
+      },
+      "submitted": 1048576,
+      "blocks": 1,
+      "send_seconds": 90.13999999999942,
+      "host_crc": "3C377438",
+      "board": {
+        "id": "58",
+        "status": "PASS",
+        "expected": "1048576",
+        "received": "1048576",
+        "mismatch": "0",
+        "crc": "3C377438",
+        "first_valid": "0",
+        "first": "0",
+        "want": "0",
+        "got": "0",
+        "elapsed_ms": "90456"
+      },
+      "passed": true,
+      "phase": "soak"
+    },
+    {
+      "id": 59,
+      "case": {
+        "name": "soak-mixed",
+        "size": 65536,
+        "pattern": 8,
+        "seed": 3235835975,
+        "chunks": [],
+        "gaps_ms": [
+          0,
+          1,
+          10,
+          30
+        ],
+        "random_chunks": true,
+        "quiet_ms": 300,
+        "mutation": ""
+      },
+      "submitted": 65536,
+      "blocks": 31,
+      "send_seconds": 5.9060000000026776,
+      "host_crc": "8C105F67",
+      "board": {
+        "id": "59",
+        "status": "PASS",
+        "expected": "65536",
+        "received": "65536",
+        "mismatch": "0",
+        "crc": "8C105F67",
+        "first_valid": "0",
+        "first": "0",
+        "want": "0",
+        "got": "0",
+        "elapsed_ms": "6222"
+      },
+      "passed": true,
+      "phase": "soak"
+    },
+    {
+      "id": 60,
+      "case": {
+        "name": "soak-idle-resume",
+        "size": 2048,
+        "pattern": 0,
+        "seed": 3235835976,
+        "chunks": [
+          1,
+          17,
+          127
+        ],
+        "gaps_ms": [
+          20.0
+        ],
+        "random_chunks": false,
+        "quiet_ms": 300,
+        "mutation": ""
+      },
+      "submitted": 2048,
+      "blocks": 44,
+      "send_seconds": 0.9689999999973224,
+      "host_crc": "9CAE8BB6",
+      "board": {
+        "id": "60",
+        "status": "PASS",
+        "expected": "2048",
+        "received": "2048",
+        "mismatch": "0",
+        "crc": "9CAE8BB6",
+        "first_valid": "0",
+        "first": "0",
+        "want": "0",
+        "got": "0",
+        "elapsed_ms": "1288"
+      },
+      "passed": true,
+      "phase": "soak"
+    },
+    {
+      "id": 61,
+      "case": {
+        "name": "soak-dense",
+        "size": 1048576,
+        "pattern": 0,
+        "seed": 3235835977,
+        "chunks": [],
+        "gaps_ms": [
+          0.0
+        ],
+        "random_chunks": false,
+        "quiet_ms": 300,
+        "mutation": ""
+      },
+      "submitted": 1048576,
+      "blocks": 1,
+      "send_seconds": 90.125,
+      "host_crc": "9A34516A",
+      "board": {
+        "id": "61",
+        "status": "PASS",
+        "expected": "1048576",
+        "received": "1048576",
+        "mismatch": "0",
+        "crc": "9A34516A",
+        "first_valid": "0",
+        "first": "0",
+        "want": "0",
+        "got": "0",
+        "elapsed_ms": "90444"
+      },
+      "passed": true,
+      "phase": "soak"
+    },
+    {
+      "id": 62,
+      "case": {
+        "name": "soak-mixed",
+        "size": 65536,
+        "pattern": 8,
+        "seed": 3235835978,
+        "chunks": [],
+        "gaps_ms": [
+          0,
+          1,
+          10,
+          30
+        ],
+        "random_chunks": true,
+        "quiet_ms": 300,
+        "mutation": ""
+      },
+      "submitted": 65536,
+      "blocks": 31,
+      "send_seconds": 5.85899999999674,
+      "host_crc": "1483230E",
+      "board": {
+        "id": "62",
+        "status": "PASS",
+        "expected": "65536",
+        "received": "65536",
+        "mismatch": "0",
+        "crc": "1483230E",
+        "first_valid": "0",
+        "first": "0",
+        "want": "0",
+        "got": "0",
+        "elapsed_ms": "6164"
+      },
+      "passed": true,
+      "phase": "soak"
+    },
+    {
+      "id": 63,
+      "case": {
+        "name": "soak-idle-resume",
+        "size": 2048,
+        "pattern": 0,
+        "seed": 3235835979,
+        "chunks": [
+          1,
+          17,
+          127
+        ],
+        "gaps_ms": [
+          20.0
+        ],
+        "random_chunks": false,
+        "quiet_ms": 300,
+        "mutation": ""
+      },
+      "submitted": 2048,
+      "blocks": 44,
+      "send_seconds": 0.9689999999973224,
+      "host_crc": "021AD586",
+      "board": {
+        "id": "63",
+        "status": "PASS",
+        "expected": "2048",
+        "received": "2048",
+        "mismatch": "0",
+        "crc": "021AD586",
+        "first_valid": "0",
+        "first": "0",
+        "want": "0",
+        "got": "0",
+        "elapsed_ms": "1286"
+      },
+      "passed": true,
+      "phase": "soak"
+    },
+    {
+      "id": 64,
+      "case": {
+        "name": "soak-dense",
+        "size": 1048576,
+        "pattern": 0,
+        "seed": 3235835980,
+        "chunks": [],
+        "gaps_ms": [
+          0.0
+        ],
+        "random_chunks": false,
+        "quiet_ms": 300,
+        "mutation": ""
+      },
+      "submitted": 1048576,
+      "blocks": 1,
+      "send_seconds": 90.125,
+      "host_crc": "F2092C8F",
+      "board": {
+        "id": "64",
+        "status": "PASS",
+        "expected": "1048576",
+        "received": "1048576",
+        "mismatch": "0",
+        "crc": "F2092C8F",
+        "first_valid": "0",
+        "first": "0",
+        "want": "0",
+        "got": "0",
+        "elapsed_ms": "90452"
+      },
+      "passed": true,
+      "phase": "soak"
+    },
+    {
+      "id": 65,
+      "case": {
+        "name": "soak-mixed",
+        "size": 65536,
+        "pattern": 8,
+        "seed": 3235835981,
+        "chunks": [],
+        "gaps_ms": [
+          0,
+          1,
+          10,
+          30
+        ],
+        "random_chunks": true,
+        "quiet_ms": 300,
+        "mutation": ""
+      },
+      "submitted": 65536,
+      "blocks": 27,
+      "send_seconds": 5.827999999994063,
+      "host_crc": "C50C63D6",
+      "board": {
+        "id": "65",
+        "status": "PASS",
+        "expected": "65536",
+        "received": "65536",
+        "mismatch": "0",
+        "crc": "C50C63D6",
+        "first_valid": "0",
+        "first": "0",
+        "want": "0",
+        "got": "0",
+        "elapsed_ms": "6137"
+      },
+      "passed": true,
+      "phase": "soak"
+    },
+    {
+      "id": 66,
+      "case": {
+        "name": "soak-idle-resume",
+        "size": 2048,
+        "pattern": 0,
+        "seed": 3235835982,
+        "chunks": [
+          1,
+          17,
+          127
+        ],
+        "gaps_ms": [
+          20.0
+        ],
+        "random_chunks": false,
+        "quiet_ms": 300,
+        "mutation": ""
+      },
+      "submitted": 2048,
+      "blocks": 44,
+      "send_seconds": 0.9839999999967404,
+      "host_crc": "6C984262",
+      "board": {
+        "id": "66",
+        "status": "PASS",
+        "expected": "2048",
+        "received": "2048",
+        "mismatch": "0",
+        "crc": "6C984262",
+        "first_valid": "0",
+        "first": "0",
+        "want": "0",
+        "got": "0",
+        "elapsed_ms": "1292"
+      },
+      "passed": true,
+      "phase": "soak"
+    },
+    {
+      "id": 67,
+      "case": {
+        "name": "soak-dense",
+        "size": 1048576,
+        "pattern": 0,
+        "seed": 3235835983,
+        "chunks": [],
+        "gaps_ms": [
+          0.0
+        ],
+        "random_chunks": false,
+        "quiet_ms": 300,
+        "mutation": ""
+      },
+      "submitted": 1048576,
+      "blocks": 1,
+      "send_seconds": 90.14099999998871,
+      "host_crc": "1DFF62B9",
+      "board": {
+        "id": "67",
+        "status": "PASS",
+        "expected": "1048576",
+        "received": "1048576",
+        "mismatch": "0",
+        "crc": "1DFF62B9",
+        "first_valid": "0",
+        "first": "0",
+        "want": "0",
+        "got": "0",
+        "elapsed_ms": "90465"
+      },
+      "passed": true,
+      "phase": "soak"
+    },
+    {
+      "id": 68,
+      "case": {
+        "name": "soak-mixed",
+        "size": 65536,
+        "pattern": 8,
+        "seed": 3235835984,
+        "chunks": [],
+        "gaps_ms": [
+          0,
+          1,
+          10,
+          30
+        ],
+        "random_chunks": true,
+        "quiet_ms": 300,
+        "mutation": ""
+      },
+      "submitted": 65536,
+      "blocks": 28,
+      "send_seconds": 5.85899999999674,
+      "host_crc": "BEDE6421",
+      "board": {
+        "id": "68",
+        "status": "PASS",
+        "expected": "65536",
+        "received": "65536",
+        "mismatch": "0",
+        "crc": "BEDE6421",
+        "first_valid": "0",
+        "first": "0",
+        "want": "0",
+        "got": "0",
+        "elapsed_ms": "6164"
+      },
+      "passed": true,
+      "phase": "soak"
+    },
+    {
+      "id": 69,
+      "case": {
+        "name": "soak-idle-resume",
+        "size": 2048,
+        "pattern": 0,
+        "seed": 3235835985,
+        "chunks": [
+          1,
+          17,
+          127
+        ],
+        "gaps_ms": [
+          20.0
+        ],
+        "random_chunks": false,
+        "quiet_ms": 300,
+        "mutation": ""
+      },
+      "submitted": 2048,
+      "blocks": 44,
+      "send_seconds": 0.9839999999967404,
+      "host_crc": "8C605918",
+      "board": {
+        "id": "69",
+        "status": "PASS",
+        "expected": "2048",
+        "received": "2048",
+        "mismatch": "0",
+        "crc": "8C605918",
+        "first_valid": "0",
+        "first": "0",
+        "want": "0",
+        "got": "0",
+        "elapsed_ms": "1288"
+      },
+      "passed": true,
+      "phase": "soak"
+    },
+    {
+      "id": 70,
+      "case": {
+        "name": "soak-dense",
+        "size": 1048576,
+        "pattern": 0,
+        "seed": 3235835986,
+        "chunks": [],
+        "gaps_ms": [
+          0.0
+        ],
+        "random_chunks": false,
+        "quiet_ms": 300,
+        "mutation": ""
+      },
+      "submitted": 1048576,
+      "blocks": 1,
+      "send_seconds": 90.14100000000326,
+      "host_crc": "1BAD45CA",
+      "board": {
+        "id": "70",
+        "status": "PASS",
+        "expected": "1048576",
+        "received": "1048576",
+        "mismatch": "0",
+        "crc": "1BAD45CA",
+        "first_valid": "0",
+        "first": "0",
+        "want": "0",
+        "got": "0",
+        "elapsed_ms": "90462"
+      },
+      "passed": true,
+      "phase": "soak"
+    },
+    {
+      "id": 71,
+      "case": {
+        "name": "soak-mixed",
+        "size": 65536,
+        "pattern": 8,
+        "seed": 3235835987,
+        "chunks": [],
+        "gaps_ms": [
+          0,
+          1,
+          10,
+          30
+        ],
+        "random_chunks": true,
+        "quiet_ms": 300,
+        "mutation": ""
+      },
+      "submitted": 65536,
+      "blocks": 27,
+      "send_seconds": 5.843000000008033,
+      "host_crc": "3E56C11E",
+      "board": {
+        "id": "71",
+        "status": "PASS",
+        "expected": "65536",
+        "received": "65536",
+        "mismatch": "0",
+        "crc": "3E56C11E",
+        "first_valid": "0",
+        "first": "0",
+        "want": "0",
+        "got": "0",
+        "elapsed_ms": "6158"
+      },
+      "passed": true,
+      "phase": "soak"
+    },
+    {
+      "id": 72,
+      "case": {
+        "name": "soak-idle-resume",
+        "size": 2048,
+        "pattern": 0,
+        "seed": 3235835988,
+        "chunks": [
+          1,
+          17,
+          127
+        ],
+        "gaps_ms": [
+          20.0
+        ],
+        "random_chunks": false,
+        "quiet_ms": 300,
+        "mutation": ""
+      },
+      "submitted": 2048,
+      "blocks": 44,
+      "send_seconds": 0.9689999999973224,
+      "host_crc": "E2E2CEFC",
+      "board": {
+        "id": "72",
+        "status": "PASS",
+        "expected": "2048",
+        "received": "2048",
+        "mismatch": "0",
+        "crc": "E2E2CEFC",
+        "first_valid": "0",
+        "first": "0",
+        "want": "0",
+        "got": "0",
+        "elapsed_ms": "1287"
+      },
+      "passed": true,
+      "phase": "soak"
+    },
+    {
+      "id": 73,
+      "case": {
+        "name": "soak-dense",
+        "size": 1048576,
+        "pattern": 0,
+        "seed": 3235835989,
+        "chunks": [],
+        "gaps_ms": [
+          0.0
+        ],
+        "random_chunks": false,
+        "quiet_ms": 300,
+        "mutation": ""
+      },
+      "submitted": 1048576,
+      "blocks": 1,
+      "send_seconds": 90.14100000000326,
+      "host_crc": "4D385F5B",
+      "board": {
+        "id": "73",
+        "status": "PASS",
+        "expected": "1048576",
+        "received": "1048576",
+        "mismatch": "0",
+        "crc": "4D385F5B",
+        "first_valid": "0",
+        "first": "0",
+        "want": "0",
+        "got": "0",
+        "elapsed_ms": "90457"
+      },
+      "passed": true,
+      "phase": "soak"
+    },
+    {
+      "id": 74,
+      "case": {
+        "name": "soak-mixed",
+        "size": 65536,
+        "pattern": 8,
+        "seed": 3235835990,
+        "chunks": [],
+        "gaps_ms": [
+          0,
+          1,
+          10,
+          30
+        ],
+        "random_chunks": true,
+        "quiet_ms": 300,
+        "mutation": ""
+      },
+      "submitted": 65536,
+      "blocks": 30,
+      "send_seconds": 5.875,
+      "host_crc": "A8F12554",
+      "board": {
+        "id": "74",
+        "status": "PASS",
+        "expected": "65536",
+        "received": "65536",
+        "mismatch": "0",
+        "crc": "A8F12554",
+        "first_valid": "0",
+        "first": "0",
+        "want": "0",
+        "got": "0",
+        "elapsed_ms": "6193"
+      },
+      "passed": true,
+      "phase": "soak"
+    },
+    {
+      "id": 75,
+      "case": {
+        "name": "soak-idle-resume",
+        "size": 2048,
+        "pattern": 0,
+        "seed": 3235835991,
+        "chunks": [
+          1,
+          17,
+          127
+        ],
+        "gaps_ms": [
+          20.0
+        ],
+        "random_chunks": false,
+        "quiet_ms": 300,
+        "mutation": ""
+      },
+      "submitted": 2048,
+      "blocks": 44,
+      "send_seconds": 0.9689999999973224,
+      "host_crc": "7C5690CC",
+      "board": {
+        "id": "75",
+        "status": "PASS",
+        "expected": "2048",
+        "received": "2048",
+        "mismatch": "0",
+        "crc": "7C5690CC",
+        "first_valid": "0",
+        "first": "0",
+        "want": "0",
+        "got": "0",
+        "elapsed_ms": "1289"
+      },
+      "passed": true,
+      "phase": "soak"
+    },
+    {
+      "id": 76,
+      "case": {
+        "name": "soak-dense",
+        "size": 1048576,
+        "pattern": 0,
+        "seed": 3235835992,
+        "chunks": [],
+        "gaps_ms": [
+          0.0
+        ],
+        "random_chunks": false,
+        "quiet_ms": 300,
+        "mutation": ""
+      },
+      "submitted": 1048576,
+      "blocks": 1,
+      "send_seconds": 90.14100000000326,
+      "host_crc": "D5931D7D",
+      "board": {
+        "id": "76",
+        "status": "PASS",
+        "expected": "1048576",
+        "received": "1048576",
+        "mismatch": "0",
+        "crc": "D5931D7D",
+        "first_valid": "0",
+        "first": "0",
+        "want": "0",
+        "got": "0",
+        "elapsed_ms": "90457"
+      },
+      "passed": true,
+      "phase": "soak"
+    },
+    {
+      "id": 77,
+      "case": {
+        "name": "soak-mixed",
+        "size": 65536,
+        "pattern": 8,
+        "seed": 3235835993,
+        "chunks": [],
+        "gaps_ms": [
+          0,
+          1,
+          10,
+          30
+        ],
+        "random_chunks": true,
+        "quiet_ms": 300,
+        "mutation": ""
+      },
+      "submitted": 65536,
+      "blocks": 34,
+      "send_seconds": 5.906999999991967,
+      "host_crc": "774AFDAF",
+      "board": {
+        "id": "77",
+        "status": "PASS",
+        "expected": "65536",
+        "received": "65536",
+        "mismatch": "0",
+        "crc": "774AFDAF",
+        "first_valid": "0",
+        "first": "0",
+        "want": "0",
+        "got": "0",
+        "elapsed_ms": "6213"
+      },
+      "passed": true,
+      "phase": "soak"
+    },
+    {
+      "id": 78,
+      "case": {
+        "name": "soak-idle-resume",
+        "size": 2048,
+        "pattern": 0,
+        "seed": 3235835994,
+        "chunks": [
+          1,
+          17,
+          127
+        ],
+        "gaps_ms": [
+          20.0
+        ],
+        "random_chunks": false,
+        "quiet_ms": 300,
+        "mutation": ""
+      },
+      "submitted": 2048,
+      "blocks": 44,
+      "send_seconds": 0.9850000000005821,
+      "host_crc": "53F0BFB8",
+      "board": {
+        "id": "78",
+        "status": "PASS",
+        "expected": "2048",
+        "received": "2048",
+        "mismatch": "0",
+        "crc": "53F0BFB8",
+        "first_valid": "0",
+        "first": "0",
+        "want": "0",
+        "got": "0",
+        "elapsed_ms": "1288"
+      },
+      "passed": true,
+      "phase": "soak"
+    },
+    {
+      "id": 79,
+      "case": {
+        "name": "soak-dense",
+        "size": 1048576,
+        "pattern": 0,
+        "seed": 3235835995,
+        "chunks": [],
+        "gaps_ms": [
+          0.0
+        ],
+        "random_chunks": false,
+        "quiet_ms": 300,
+        "mutation": ""
+      },
+      "submitted": 1048576,
+      "blocks": 1,
+      "send_seconds": 90.125,
+      "host_crc": "3A65534B",
+      "board": {
+        "id": "79",
+        "status": "PASS",
+        "expected": "1048576",
+        "received": "1048576",
+        "mismatch": "0",
+        "crc": "3A65534B",
+        "first_valid": "0",
+        "first": "0",
+        "want": "0",
+        "got": "0",
+        "elapsed_ms": "90450"
+      },
+      "passed": true,
+      "phase": "soak"
+    },
+    {
+      "id": 80,
+      "case": {
+        "name": "soak-mixed",
+        "size": 65536,
+        "pattern": 8,
+        "seed": 3235835996,
+        "chunks": [],
+        "gaps_ms": [
+          0,
+          1,
+          10,
+          30
+        ],
+        "random_chunks": true,
+        "quiet_ms": 300,
+        "mutation": ""
+      },
+      "submitted": 65536,
+      "blocks": 34,
+      "send_seconds": 5.906999999991967,
+      "host_crc": "E1ED19E5",
+      "board": {
+        "id": "80",
+        "status": "PASS",
+        "expected": "65536",
+        "received": "65536",
+        "mismatch": "0",
+        "crc": "E1ED19E5",
+        "first_valid": "0",
+        "first": "0",
+        "want": "0",
+        "got": "0",
+        "elapsed_ms": "6229"
+      },
+      "passed": true,
+      "phase": "soak"
+    },
+    {
+      "id": 81,
+      "case": {
+        "name": "soak-idle-resume",
+        "size": 2048,
+        "pattern": 0,
+        "seed": 3235835997,
+        "chunks": [
+          1,
+          17,
+          127
+        ],
+        "gaps_ms": [
+          20.0
+        ],
+        "random_chunks": false,
+        "quiet_ms": 300,
+        "mutation": ""
+      },
+      "submitted": 2048,
+      "blocks": 44,
+      "send_seconds": 0.9839999999967404,
+      "host_crc": "63BF6693",
+      "board": {
+        "id": "81",
+        "status": "PASS",
+        "expected": "2048",
+        "received": "2048",
+        "mismatch": "0",
+        "crc": "63BF6693",
+        "first_valid": "0",
+        "first": "0",
+        "want": "0",
+        "got": "0",
+        "elapsed_ms": "1291"
+      },
+      "passed": true,
+      "phase": "soak"
+    },
+    {
+      "id": 82,
+      "case": {
+        "name": "soak-dense",
+        "size": 1048576,
+        "pattern": 0,
+        "seed": 3235835998,
+        "chunks": [],
+        "gaps_ms": [
+          0.0
+        ],
+        "random_chunks": false,
+        "quiet_ms": 300,
+        "mutation": ""
+      },
+      "submitted": 1048576,
+      "blocks": 1,
+      "send_seconds": 90.14100000000326,
+      "host_crc": "52582EAE",
+      "board": {
+        "id": "82",
+        "status": "PASS",
+        "expected": "1048576",
+        "received": "1048576",
+        "mismatch": "0",
+        "crc": "52582EAE",
+        "first_valid": "0",
+        "first": "0",
+        "want": "0",
+        "got": "0",
+        "elapsed_ms": "90457"
+      },
+      "passed": true,
+      "phase": "soak"
+    },
+    {
+      "id": 83,
+      "case": {
+        "name": "soak-mixed",
+        "size": 65536,
+        "pattern": 8,
+        "seed": 3235835999,
+        "chunks": [],
+        "gaps_ms": [
+          0,
+          1,
+          10,
+          30
+        ],
+        "random_chunks": true,
+        "quiet_ms": 300,
+        "mutation": ""
+      },
+      "submitted": 65536,
+      "blocks": 35,
+      "send_seconds": 5.984000000011292,
+      "host_crc": "6165BCDA",
+      "board": {
+        "id": "83",
+        "status": "PASS",
+        "expected": "65536",
+        "received": "65536",
+        "mismatch": "0",
+        "crc": "6165BCDA",
+        "first_valid": "0",
+        "first": "0",
+        "want": "0",
+        "got": "0",
+        "elapsed_ms": "6307"
+      },
+      "passed": true,
+      "phase": "soak"
+    },
+    {
+      "id": 84,
+      "case": {
+        "name": "soak-idle-resume",
+        "size": 2048,
+        "pattern": 0,
+        "seed": 3235836000,
+        "chunks": [
+          1,
+          17,
+          127
+        ],
+        "gaps_ms": [
+          20.0
+        ],
+        "random_chunks": false,
+        "quiet_ms": 300,
+        "mutation": ""
+      },
+      "submitted": 2048,
+      "blocks": 44,
+      "send_seconds": 0.9850000000005821,
+      "host_crc": "C20B9D70",
+      "board": {
+        "id": "84",
+        "status": "PASS",
+        "expected": "2048",
+        "received": "2048",
+        "mismatch": "0",
+        "crc": "C20B9D70",
+        "first_valid": "0",
+        "first": "0",
+        "want": "0",
+        "got": "0",
+        "elapsed_ms": "1286"
+      },
+      "passed": true,
+      "phase": "soak"
+    },
+    {
+      "id": 85,
+      "case": {
+        "name": "soak-dense",
+        "size": 1048576,
+        "pattern": 0,
+        "seed": 3235836001,
+        "chunks": [],
+        "gaps_ms": [
+          0.0
+        ],
+        "random_chunks": false,
+        "quiet_ms": 300,
+        "mutation": ""
+      },
+      "submitted": 1048576,
+      "blocks": 1,
+      "send_seconds": 90.13999999999942,
+      "host_crc": "965668FE",
+      "board": {
+        "id": "85",
+        "status": "PASS",
+        "expected": "1048576",
+        "received": "1048576",
+        "mismatch": "0",
+        "crc": "965668FE",
+        "first_valid": "0",
+        "first": "0",
+        "want": "0",
+        "got": "0",
+        "elapsed_ms": "90464"
+      },
+      "passed": true,
+      "phase": "soak"
+    },
+    {
+      "id": 86,
+      "case": {
+        "name": "soak-mixed",
+        "size": 65536,
+        "pattern": 8,
+        "seed": 3235836002,
+        "chunks": [],
+        "gaps_ms": [
+          0,
+          1,
+          10,
+          30
+        ],
+        "random_chunks": true,
+        "quiet_ms": 300,
+        "mutation": ""
+      },
+      "submitted": 65536,
+      "blocks": 33,
+      "send_seconds": 5.812999999994645,
+      "host_crc": "627213E9",
+      "board": {
+        "id": "86",
+        "status": "PASS",
+        "expected": "65536",
+        "received": "65536",
+        "mismatch": "0",
+        "crc": "627213E9",
+        "first_valid": "0",
+        "first": "0",
+        "want": "0",
+        "got": "0",
+        "elapsed_ms": "6131"
+      },
+      "passed": true,
+      "phase": "soak"
+    },
+    {
+      "id": 87,
+      "case": {
+        "name": "soak-idle-resume",
+        "size": 2048,
+        "pattern": 0,
+        "seed": 3235836003,
+        "chunks": [
+          1,
+          17,
+          127
+        ],
+        "gaps_ms": [
+          20.0
+        ],
+        "random_chunks": false,
+        "quiet_ms": 300,
+        "mutation": ""
+      },
+      "submitted": 2048,
+      "blocks": 44,
+      "send_seconds": 0.9839999999967404,
+      "host_crc": "5CBFC340",
+      "board": {
+        "id": "87",
+        "status": "PASS",
+        "expected": "2048",
+        "received": "2048",
+        "mismatch": "0",
+        "crc": "5CBFC340",
+        "first_valid": "0",
+        "first": "0",
+        "want": "0",
+        "got": "0",
+        "elapsed_ms": "1289"
+      },
+      "passed": true,
+      "phase": "soak"
+    },
+    {
+      "id": 88,
+      "case": {
+        "name": "soak-dense",
+        "size": 1048576,
+        "pattern": 0,
+        "seed": 3235836004,
+        "chunks": [],
+        "gaps_ms": [
+          0.0
+        ],
+        "random_chunks": false,
+        "quiet_ms": 300,
+        "mutation": ""
+      },
+      "submitted": 1048576,
+      "blocks": 1,
+      "send_seconds": 90.15600000000268,
+      "host_crc": "FE6B151B",
+      "board": {
+        "id": "88",
+        "status": "PASS",
+        "expected": "1048576",
+        "received": "1048576",
+        "mismatch": "0",
+        "crc": "FE6B151B",
+        "first_valid": "0",
+        "first": "0",
+        "want": "0",
+        "got": "0",
+        "elapsed_ms": "90477"
+      },
+      "passed": true,
+      "phase": "soak"
+    },
+    {
+      "id": 89,
+      "case": {
+        "name": "soak-mixed",
+        "size": 65536,
+        "pattern": 8,
+        "seed": 3235836005,
+        "chunks": [],
+        "gaps_ms": [
+          0,
+          1,
+          10,
+          30
+        ],
+        "random_chunks": true,
+        "quiet_ms": 300,
+        "mutation": ""
+      },
+      "submitted": 65536,
+      "blocks": 35,
+      "send_seconds": 6.0,
+      "host_crc": "B3FD5331",
+      "board": {
+        "id": "89",
+        "status": "PASS",
+        "expected": "65536",
+        "received": "65536",
+        "mismatch": "0",
+        "crc": "B3FD5331",
+        "first_valid": "0",
+        "first": "0",
+        "want": "0",
+        "got": "0",
+        "elapsed_ms": "6329"
+      },
+      "passed": true,
+      "phase": "soak"
+    },
+    {
+      "id": 90,
+      "case": {
+        "name": "soak-idle-resume",
+        "size": 2048,
+        "pattern": 0,
+        "seed": 3235836006,
+        "chunks": [
+          1,
+          17,
+          127
+        ],
+        "gaps_ms": [
+          20.0
+        ],
+        "random_chunks": false,
+        "quiet_ms": 300,
+        "mutation": ""
+      },
+      "submitted": 2048,
+      "blocks": 44,
+      "send_seconds": 0.9840000000112923,
+      "host_crc": "323D54A4",
+      "board": {
+        "id": "90",
+        "status": "PASS",
+        "expected": "2048",
+        "received": "2048",
+        "mismatch": "0",
+        "crc": "323D54A4",
+        "first_valid": "0",
+        "first": "0",
+        "want": "0",
+        "got": "0",
+        "elapsed_ms": "1292"
+      },
+      "passed": true,
+      "phase": "soak"
+    },
+    {
+      "id": 91,
+      "case": {
+        "name": "soak-dense",
+        "size": 1048576,
+        "pattern": 0,
+        "seed": 3235836007,
+        "chunks": [],
+        "gaps_ms": [
+          0.0
+        ],
+        "random_chunks": false,
+        "quiet_ms": 300,
+        "mutation": ""
+      },
+      "submitted": 1048576,
+      "blocks": 1,
+      "send_seconds": 90.13999999999942,
+      "host_crc": "119D5B2D",
+      "board": {
+        "id": "91",
+        "status": "PASS",
+        "expected": "1048576",
+        "received": "1048576",
+        "mismatch": "0",
+        "crc": "119D5B2D",
+        "first_valid": "0",
+        "first": "0",
+        "want": "0",
+        "got": "0",
+        "elapsed_ms": "90463"
+      },
+      "passed": true,
+      "phase": "soak"
+    },
+    {
+      "id": 92,
+      "case": {
+        "name": "soak-mixed",
+        "size": 65536,
+        "pattern": 8,
+        "seed": 3235836008,
+        "chunks": [],
+        "gaps_ms": [
+          0,
+          1,
+          10,
+          30
+        ],
+        "random_chunks": true,
+        "quiet_ms": 300,
+        "mutation": ""
+      },
+      "submitted": 65536,
+      "blocks": 34,
+      "send_seconds": 5.85899999999674,
+      "host_crc": "2B6E2F58",
+      "board": {
+        "id": "92",
+        "status": "PASS",
+        "expected": "65536",
+        "received": "65536",
+        "mismatch": "0",
+        "crc": "2B6E2F58",
+        "first_valid": "0",
+        "first": "0",
+        "want": "0",
+        "got": "0",
+        "elapsed_ms": "6182"
+      },
+      "passed": true,
+      "phase": "soak"
+    },
+    {
+      "id": 93,
+      "case": {
+        "name": "soak-idle-resume",
+        "size": 2048,
+        "pattern": 0,
+        "seed": 3235836009,
+        "chunks": [
+          1,
+          17,
+          127
+        ],
+        "gaps_ms": [
+          20.0
+        ],
+        "random_chunks": false,
+        "quiet_ms": 300,
+        "mutation": ""
+      },
+      "submitted": 2048,
+      "blocks": 44,
+      "send_seconds": 0.9839999999967404,
+      "host_crc": "4356351F",
+      "board": {
+        "id": "93",
+        "status": "PASS",
+        "expected": "2048",
+        "received": "2048",
+        "mismatch": "0",
+        "crc": "4356351F",
+        "first_valid": "0",
+        "first": "0",
+        "want": "0",
+        "got": "0",
+        "elapsed_ms": "1287"
+      },
+      "passed": true,
+      "phase": "soak"
+    },
+    {
+      "id": 94,
+      "case": {
+        "name": "soak-dense",
+        "size": 1048576,
+        "pattern": 0,
+        "seed": 3235836010,
+        "chunks": [],
+        "gaps_ms": [
+          0.0
+        ],
+        "random_chunks": false,
+        "quiet_ms": 300,
+        "mutation": ""
+      },
+      "submitted": 1048576,
+      "blocks": 1,
+      "send_seconds": 90.14099999998871,
+      "host_crc": "8936190B",
+      "board": {
+        "id": "94",
+        "status": "PASS",
+        "expected": "1048576",
+        "received": "1048576",
+        "mismatch": "0",
+        "crc": "8936190B",
+        "first_valid": "0",
+        "first": "0",
+        "want": "0",
+        "got": "0",
+        "elapsed_ms": "90458"
+      },
+      "passed": true,
+      "phase": "soak"
+    },
+    {
+      "id": 95,
+      "case": {
+        "name": "soak-mixed",
+        "size": 65536,
+        "pattern": 8,
+        "seed": 3235836011,
+        "chunks": [],
+        "gaps_ms": [
+          0,
+          1,
+          10,
+          30
+        ],
+        "random_chunks": true,
+        "quiet_ms": 300,
+        "mutation": ""
+      },
+      "submitted": 65536,
+      "blocks": 37,
+      "send_seconds": 5.860000000000582,
+      "host_crc": "ABE68A67",
+      "board": {
+        "id": "95",
+        "status": "PASS",
+        "expected": "65536",
+        "received": "65536",
+        "mismatch": "0",
+        "crc": "ABE68A67",
+        "first_valid": "0",
+        "first": "0",
+        "want": "0",
+        "got": "0",
+        "elapsed_ms": "6160"
+      },
+      "passed": true,
+      "phase": "soak"
+    },
+    {
+      "id": 96,
+      "case": {
+        "name": "soak-idle-resume",
+        "size": 2048,
+        "pattern": 0,
+        "seed": 3235836012,
+        "chunks": [
+          1,
+          17,
+          127
+        ],
+        "gaps_ms": [
+          20.0
+        ],
+        "random_chunks": false,
+        "quiet_ms": 300,
+        "mutation": ""
+      },
+      "submitted": 2048,
+      "blocks": 44,
+      "send_seconds": 0.9689999999973224,
+      "host_crc": "2DD4A2FB",
+      "board": {
+        "id": "96",
+        "status": "PASS",
+        "expected": "2048",
+        "received": "2048",
+        "mismatch": "0",
+        "crc": "2DD4A2FB",
+        "first_valid": "0",
+        "first": "0",
+        "want": "0",
+        "got": "0",
+        "elapsed_ms": "1294"
+      },
+      "passed": true,
+      "phase": "soak"
+    },
+    {
+      "id": 97,
+      "case": {
+        "name": "soak-dense",
+        "size": 1048576,
+        "pattern": 0,
+        "seed": 3235836013,
+        "chunks": [],
+        "gaps_ms": [
+          0.0
+        ],
+        "random_chunks": false,
+        "quiet_ms": 300,
+        "mutation": ""
+      },
+      "submitted": 1048576,
+      "blocks": 1,
+      "send_seconds": 90.14100000000326,
+      "host_crc": "DFA3039A",
+      "board": {
+        "id": "97",
+        "status": "PASS",
+        "expected": "1048576",
+        "received": "1048576",
+        "mismatch": "0",
+        "crc": "DFA3039A",
+        "first_valid": "0",
+        "first": "0",
+        "want": "0",
+        "got": "0",
+        "elapsed_ms": "90462"
+      },
+      "passed": true,
+      "phase": "soak"
+    },
+    {
+      "id": 98,
+      "case": {
+        "name": "soak-mixed",
+        "size": 65536,
+        "pattern": 8,
+        "seed": 3235836014,
+        "chunks": [],
+        "gaps_ms": [
+          0,
+          1,
+          10,
+          30
+        ],
+        "random_chunks": true,
+        "quiet_ms": 300,
+        "mutation": ""
+      },
+      "submitted": 65536,
+      "blocks": 32,
+      "send_seconds": 5.9689999999973224,
+      "host_crc": "3D416E2D",
+      "board": {
+        "id": "98",
+        "status": "PASS",
+        "expected": "65536",
+        "received": "65536",
+        "mismatch": "0",
+        "crc": "3D416E2D",
+        "first_valid": "0",
+        "first": "0",
+        "want": "0",
+        "got": "0",
+        "elapsed_ms": "6277"
+      },
+      "passed": true,
+      "phase": "soak"
+    },
+    {
+      "id": 99,
+      "case": {
+        "name": "soak-idle-resume",
+        "size": 2048,
+        "pattern": 0,
+        "seed": 3235836015,
+        "chunks": [
+          1,
+          17,
+          127
+        ],
+        "gaps_ms": [
+          20.0
+        ],
+        "random_chunks": false,
+        "quiet_ms": 300,
+        "mutation": ""
+      },
+      "submitted": 2048,
+      "blocks": 44,
+      "send_seconds": 0.9850000000005821,
+      "host_crc": "B360FCCB",
+      "board": {
+        "id": "99",
+        "status": "PASS",
+        "expected": "2048",
+        "received": "2048",
+        "mismatch": "0",
+        "crc": "B360FCCB",
+        "first_valid": "0",
+        "first": "0",
+        "want": "0",
+        "got": "0",
+        "elapsed_ms": "1290"
+      },
+      "passed": true,
+      "phase": "soak"
+    },
+    {
+      "id": 100,
+      "case": {
+        "name": "soak-dense",
+        "size": 1048576,
+        "pattern": 0,
+        "seed": 3235836016,
+        "chunks": [],
+        "gaps_ms": [
+          0.0
+        ],
+        "random_chunks": false,
+        "quiet_ms": 300,
+        "mutation": ""
+      },
+      "submitted": 1048576,
+      "blocks": 1,
+      "send_seconds": 90.125,
+      "host_crc": "D9F124E9",
+      "board": {
+        "id": "100",
+        "status": "PASS",
+        "expected": "1048576",
+        "received": "1048576",
+        "mismatch": "0",
+        "crc": "D9F124E9",
+        "first_valid": "0",
+        "first": "0",
+        "want": "0",
+        "got": "0",
+        "elapsed_ms": "90445"
+      },
+      "passed": true,
+      "phase": "soak"
+    },
+    {
+      "id": 101,
+      "case": {
+        "name": "soak-mixed",
+        "size": 65536,
+        "pattern": 8,
+        "seed": 3235836017,
+        "chunks": [],
+        "gaps_ms": [
+          0,
+          1,
+          10,
+          30
+        ],
+        "random_chunks": true,
+        "quiet_ms": 300,
+        "mutation": ""
+      },
+      "submitted": 65536,
+      "blocks": 42,
+      "send_seconds": 5.797000000005937,
+      "host_crc": "01BBCD48",
+      "board": {
+        "id": "101",
+        "status": "PASS",
+        "expected": "65536",
+        "received": "65536",
+        "mismatch": "0",
+        "crc": "01BBCD48",
+        "first_valid": "0",
+        "first": "0",
+        "want": "0",
+        "got": "0",
+        "elapsed_ms": "6102"
+      },
+      "passed": true,
+      "phase": "soak"
+    },
+    {
+      "id": 102,
+      "case": {
+        "name": "soak-idle-resume",
+        "size": 2048,
+        "pattern": 0,
+        "seed": 3235836018,
+        "chunks": [
+          1,
+          17,
+          127
+        ],
+        "gaps_ms": [
+          20.0
+        ],
+        "random_chunks": false,
+        "quiet_ms": 300,
+        "mutation": ""
+      },
+      "submitted": 2048,
+      "blocks": 44,
+      "send_seconds": 0.9850000000005821,
+      "host_crc": "0D55A97E",
+      "board": {
+        "id": "102",
+        "status": "PASS",
+        "expected": "2048",
+        "received": "2048",
+        "mismatch": "0",
+        "crc": "0D55A97E",
+        "first_valid": "0",
+        "first": "0",
+        "want": "0",
+        "got": "0",
+        "elapsed_ms": "1294"
+      },
+      "passed": true,
+      "phase": "soak"
+    },
+    {
+      "id": 103,
+      "case": {
+        "name": "soak-dense",
+        "size": 1048576,
+        "pattern": 0,
+        "seed": 3235836019,
+        "chunks": [],
+        "gaps_ms": [
+          0.0
+        ],
+        "random_chunks": false,
+        "quiet_ms": 300,
+        "mutation": ""
+      },
+      "submitted": 1048576,
+      "blocks": 1,
+      "send_seconds": 90.11000000000058,
+      "host_crc": "36076ADF",
+      "board": {
+        "id": "103",
+        "status": "PASS",
+        "expected": "1048576",
+        "received": "1048576",
+        "mismatch": "0",
+        "crc": "36076ADF",
+        "first_valid": "0",
+        "first": "0",
+        "want": "0",
+        "got": "0",
+        "elapsed_ms": "90444"
+      },
+      "passed": true,
+      "phase": "soak"
+    },
+    {
+      "id": 104,
+      "case": {
+        "name": "soak-mixed",
+        "size": 65536,
+        "pattern": 8,
+        "seed": 3235836020,
+        "chunks": [],
+        "gaps_ms": [
+          0,
+          1,
+          10,
+          30
+        ],
+        "random_chunks": true,
+        "quiet_ms": 300,
+        "mutation": ""
+      },
+      "submitted": 65536,
+      "blocks": 39,
+      "send_seconds": 5.985000000000582,
+      "host_crc": "971C2902",
+      "board": {
+        "id": "104",
+        "status": "PASS",
+        "expected": "65536",
+        "received": "65536",
+        "mismatch": "0",
+        "crc": "971C2902",
+        "first_valid": "0",
+        "first": "0",
+        "want": "0",
+        "got": "0",
+        "elapsed_ms": "6294"
+      },
+      "passed": true,
+      "phase": "soak"
+    },
+    {
+      "id": 105,
+      "case": {
+        "name": "soak-idle-resume",
+        "size": 2048,
+        "pattern": 0,
+        "seed": 3235836021,
+        "chunks": [
+          1,
+          17,
+          127
+        ],
+        "gaps_ms": [
+          20.0
+        ],
+        "random_chunks": false,
+        "quiet_ms": 300,
+        "mutation": ""
+      },
+      "submitted": 2048,
+      "blocks": 44,
+      "send_seconds": 0.9689999999973224,
+      "host_crc": "3D1A7055",
+      "board": {
+        "id": "105",
+        "status": "PASS",
+        "expected": "2048",
+        "received": "2048",
+        "mismatch": "0",
+        "crc": "3D1A7055",
+        "first_valid": "0",
+        "first": "0",
+        "want": "0",
+        "got": "0",
+        "elapsed_ms": "1297"
+      },
+      "passed": true,
+      "phase": "soak"
+    },
+    {
+      "id": 106,
+      "case": {
+        "name": "soak-dense",
+        "size": 1048576,
+        "pattern": 0,
+        "seed": 3235836022,
+        "chunks": [],
+        "gaps_ms": [
+          0.0
+        ],
+        "random_chunks": false,
+        "quiet_ms": 300,
+        "mutation": ""
+      },
+      "submitted": 1048576,
+      "blocks": 1,
+      "send_seconds": 90.13999999999942,
+      "host_crc": "5E3A173A",
+      "board": {
+        "id": "106",
+        "status": "PASS",
+        "expected": "1048576",
+        "received": "1048576",
+        "mismatch": "0",
+        "crc": "5E3A173A",
+        "first_valid": "0",
+        "first": "0",
+        "want": "0",
+        "got": "0",
+        "elapsed_ms": "90449"
+      },
+      "passed": true,
+      "phase": "soak"
+    }
+  ],
+  "fixed_remaining_completed": true,
+  "soak_started_utc": "2026-12-11T09:33:28.931650+00:00",
+  "soak_completed": true,
+  "finished_utc": "2026-12-11T10:11:35.340405+00:00"
+}

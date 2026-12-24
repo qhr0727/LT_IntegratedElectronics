@@ -1,0 +1,19 @@
+0x00000000 in ?? ()
+pc             0x0                 0x0
+sp             0x0                 0x0
+xpsr           0x0                 0
+#0  0x00000000 in ?? ()
+$1 = {BaudRate = 0, TxBuff = 0x0, RxBuff = 0x0, TxSize = 0, RxSize = 0, IsTxBusy = false, IsRxBusy = false, TransmitStatus = LPUART_UART_IP_STATUS_SUCCESS, ReceiveStatus = LPUART_UART_IP_STATUS_SUCCESS}
+$2 = false
+$3 = 0
+$4 = UART_RX_UNINITIALIZED
+$5 = {buffer = 0x0, size = 0, read_idx = 0, write_idx = 0}
+$6 = {checker = {expected_state = 0, reset_count = 0, total_bytes = 0, session_bytes = 0, mismatch_count = 0, first_error_offset = 0, first_error_session_offset = 0, last_error_offset = 0, first_error_session = 0, first_expected = 0 '\000', first_actual = 0 '\000', first_error_valid = false, pattern = STREAM_CHECK_PRNG, initial_seed = 0}, caseId = 0, expectedBytes = 0, quietMs = 0, lastDataMs = 0, startedMs = 0, crc = 0, commandLength = 0, active = false, commandOverflow = false, replyPending = false, command = '\000' <repeats 95 times>, reply = '\000' <repeats 255 times>}
+$7 = 0x0
+$8 = 0x0
+$9 = 0x0
+$10 = 0x0
+$11 = 0x0
+0x4020c000:	0x00000000	0x00000000	0x00000000	0x00000000
+0x40280000:	0x00
+[Inferior 1 (Remote target) detached]

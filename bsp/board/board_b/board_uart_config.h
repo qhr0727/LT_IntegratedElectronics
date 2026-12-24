@@ -1,0 +1,40 @@
+/**
+ * @file
+ * @brief Board B 的 UART 资源表示例。
+ * @note 引脚和通信参数仅用于演示，使用前需按实际板卡核对。
+ */
+#ifndef BSP_BOARD_B_UART_CONFIG_H
+#define BSP_BOARD_B_UART_CONFIG_H
+
+#include "board_uart.h"
+
+/**
+ * @brief 按逻辑通道号排列的 UART 配置表，下标从 0 开始。
+ * @note 调整表项顺序会改变逻辑通道与物理实例的对应关系。
+ *       仅在读取此表的驱动源文件中包含本头文件，避免生成多份静态副本。
+ */
+static const board_uart_config_t board_uart_configs[] =
+{
+    /* 逻辑通道 0 */
+    {
+        .instance        = 3U,
+        .tx_pin          = { .port = 1U, .pin = 0U },
+        .rx_pin          = { .port = 1U, .pin = 1U },
+        .rts_pin         = BOARD_PIN_UNUSED,
+        .cts_pin         = BOARD_PIN_UNUSED,
+        .tx_dma_channel  = 4,
+        .rx_dma_channel  = 5,
+        .irq_priority    = 7U,
+
+        .baudrate        = BOARD_UART_BAUD_115200,
+        .data_bits       = BOARD_UART_DATA_BITS_8,
+        .stop_bits       = BOARD_UART_STOP_BITS_1,
+        .parity          = BOARD_UART_PARITY_NONE,
+        .flow_control    = BOARD_UART_FLOW_NONE,
+    }
+};
+
+/** @brief 本板已配置的 UART 逻辑通道数，用于检查表下标是否越界。 */
+#define BOARD_UART_COUNT (sizeof(board_uart_configs) / sizeof(board_uart_configs[0]))
+
+#endif /* BSP_BOARD_B_UART_CONFIG_H */

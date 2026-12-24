@@ -1,0 +1,27 @@
+{
+  "case": 68,
+  "host_replay_only": true,
+  "actual_segments": 25,
+  "start_offset_segment_7": 15217,
+  "observed_error_lines": 107,
+  "uninterrupted": [
+    "READY id=68 size=65536 pattern=8 seed=3235835984 quiet_ms=300",
+    "RESULT id=68 status=PASS expected=65536 received=65536 mismatch=0 crc=BEDE6421 first_valid=0 first=0 want=0 got=0 elapsed_ms=6541"
+  ],
+  "omit_segment_4_only": [
+    "READY id=68 size=65536 pattern=8 seed=3235835984 quiet_ms=300",
+    "RESULT id=68 status=SHORT expected=65536 received=62500 mismatch=55107 crc=2EF23634 first_valid=1 first=7339 want=171 got=219 elapsed_ms=6541"
+  ],
+  "forced_quiet_prefix": [
+    "READY id=68 size=65536 pattern=8 seed=3235835984 quiet_ms=300",
+    "RESULT id=68 status=SHORT expected=65536 received=15217 mismatch=0 crc=02315130 first_valid=0 first=0 want=0 got=0 elapsed_ms=1760"
+  ],
+  "forced_quiet_subsequent_errors": 107,
+  "fresh_protocol_on_tail_errors": 107,
+  "fresh_matches_observed_tail": true,
+  "last_19_segments_estimated_offset_range_ms": [
+    3.02,
+    4.071
+  ],
+  "note": "Comparison of mechanisms only. Missing RESULT or unexpected active changes cannot prove hardware reset."
+}

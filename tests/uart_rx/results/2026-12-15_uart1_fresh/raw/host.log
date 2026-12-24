@@ -1,0 +1,213 @@
+UART RX fresh offline checks | Python 3.12.1 | 2026-12-15T16:43:19+08:00
+Only the host-side test process output is included. No physical UART access.
+
+2026-12-15T16:43:19+08:00 python -B tests/uart_rx/run_instance_tests.py
+PASS: unregistered
+PASS: sparse-ports-independent
+PASS: duplicate-uart-rejected
+PASS: duplicate-ring-rejected
+PASS: duplicate-wake-rejected
+PASS: unsupported-port-not-registered
+PASS: async-start-stop-restart
+PASS: start-requires-confirmed-cleanup
+PASS: coalesced-binary-wake
+PASS: ring-wrap-without-new-wake
+PASS: stop-inside-parser
+PASS: producer-during-parser
+PASS: data-and-stop-wake-blocked-task
+PASS: 13 cases using real registration, backend and ring code
+Boundary: frontend and FreeRTOS are mocked; no hardware timing coverage.
+EXIT 0 2026-12-15T16:43:22+08:00
+
+2026-12-15T16:43:22+08:00 python -B tests/uart_rx/run_frontend_current_tests.py
+PASS: hardware-idle-config-before-registration
+PASS: reordered-routes-two-uarts
+PASS: invalid-ambiguous-and-mismatched-routes
+PASS: half-full-continuous-stream
+PASS: idle-tail-notify-before-rearm
+PASS: full-then-idle-no-duplicate
+PASS: idle-then-stale-progress
+PASS: delayed-progress-crosses-wrap
+PASS: stop-suppresses-idle-rearm
+PASS: idle-waits-inflight-write
+PASS: tx-error-preserves-rx-and-other-events-filtered
+PASS: framing-error-stop-and-explicit-restart
+PASS: dma-error-before-pending-progress
+PASS: sticky-dma-error-blocks-stop-until-erq-clears
+PASS: start-late-dma-error
+PASS: idle-late-dma-error
+PASS: idle-status-recheck-failure
+PASS: receive-error-statuses
+PASS: idle-dma-still-active
+PASS: idle-rearm-failure
+PASS: idle-circular-restore-failure
+PASS: rx-error-before-running-is-published
+PASS: receiver-not-yet-disabled
+PASS: stop-after-tx-ctrl-writeback
+PASS: abort-callback-in-task-context
+PASS: framing-error-while-parsing
+PASS: 26 cases using the complete UART RX module and ring code
+Boundary: RTD/kernel/register semantics are mocked; no board timing coverage.
+EXIT 0 2026-12-15T16:43:26+08:00
+
+2026-12-15T16:43:26+08:00 python -B tests/uart_rx/tools/uart_rx_stream_test.py --self-test
+Host compiler: C:\Program Files (x86)\Microsoft Visual Studio\18\BuildTools\VC\Tools\MSVC\14.51.36231\bin\Hostx64\x64\cl.exe
+PASS empty: bytes=0 mismatches=0
+PASS golden16: bytes=16 mismatches=0
+PASS whole-feed: bytes=16384 mismatches=0
+PASS one-byte-feed: bytes=16384 mismatches=0
+PASS split-127-128-129-255-256-257-2048: bytes=16384 mismatches=0
+PASS loss-1: bytes=16383 mismatches=15321
+PASS loss-256: bytes=16128 mismatches=15050
+PASS duplicate-1: bytes=16385 mismatches=15323
+PASS duplicate-256: bytes=16640 mismatches=15558
+PASS corruption-one: bytes=16384 mismatches=1
+PASS reset-clean: bytes=16421 mismatches=0
+PASS reset-preserves-error: bytes=16385 mismatches=1
+PASS long-one-million: bytes=1000000 mismatches=0
+PASS actual C execution: 13 cases; split/loss/dup/corruption/reset/long sequence
+EXIT 0 2026-12-15T16:43:29+08:00
+
+2026-12-15T16:43:29+08:00 python -B tests/uart_rx/tools/uart_rx_suite.py --self-test
+test_all_planned_vectors_and_pacing (__main__.ProtocolTests.test_all_planned_vectors_and_pacing) ... ok
+test_extra_after_expected_count_is_not_early_pass (__main__.ProtocolTests.test_extra_after_expected_count_is_not_early_pass) ... ok
+test_gap_smaller_than_quiet_does_not_finish (__main__.ProtocolTests.test_gap_smaller_than_quiet_does_not_finish) ... ok
+test_golden_patterns (__main__.ProtocolTests.test_golden_patterns) ... ok
+test_host_handshake_segment_writes_and_actual_c_results (__main__.ProtocolTests.test_host_handshake_segment_writes_and_actual_c_results) ... ok
+test_host_missing_reply_is_a_failure (__main__.ProtocolTests.test_host_missing_reply_is_a_failure) ... ok
+test_host_rejects_false_pass_count_crc_and_id (__main__.ProtocolTests.test_host_rejects_false_pass_count_crc_and_id) ... ok
+test_host_report_parser_and_schedule (__main__.ProtocolTests.test_host_report_parser_and_schedule) ... ok
+test_invalid_commands_then_resynchronize (__main__.ProtocolTests.test_invalid_commands_then_resynchronize) ... ok
+test_millisecond_wrap (__main__.ProtocolTests.test_millisecond_wrap) ... ok
+test_partial_command_and_binary_payload (__main__.ProtocolTests.test_partial_command_and_binary_payload) ... ok
+test_same_uart_multiple_sessions_no_reset (__main__.ProtocolTests.test_same_uart_multiple_sessions_no_reset) ... ok
+test_segment_gap_limits (__main__.ProtocolTests.test_segment_gap_limits) ... ok
+test_short_tail_is_detected_even_without_mismatch (__main__.ProtocolTests.test_short_tail_is_detected_even_without_mismatch) ... ok
+test_short_write_aborts_segment_without_retry (__main__.ProtocolTests.test_short_write_aborts_segment_without_retry) ... ok
+test_unterminated_command_timeout (__main__.ProtocolTests.test_unterminated_command_timeout) ... ok
+
+----------------------------------------------------------------------
+Ran 16 tests in 6.376s
+
+OK
+EXIT 0 2026-12-15T16:43:36+08:00
+
+2026-12-15T16:43:36+08:00 python -B tests/uart_rx/tools/uart_rx_suite.py --list --suite standard --include-negative
+Wire limits: within segment <= 300 us, between segments >= 2 ms. One host write per segment. Wire timing requires separate measurement.
+ 1 boundary-1                            1 bytes prng         quiet=300ms gaps=-
+ 2 boundary-2                            2 bytes zero         quiet=300ms gaps=-
+ 3 boundary-3                            3 bytes ff           quiet=300ms gaps=-
+ 4 boundary-7                            7 bytes 55aa         quiet=300ms gaps=-
+ 5 boundary-15                          15 bytes increment    quiet=300ms gaps=-
+ 6 boundary-16                          16 bytes walking-one  quiet=300ms gaps=-
+ 7 boundary-17                          17 bytes walking-zero quiet=300ms gaps=-
+ 8 boundary-31                          31 bytes text         quiet=300ms gaps=-
+ 9 boundary-63                          63 bytes mixed        quiet=300ms gaps=-
+10 boundary-64                          64 bytes prng         quiet=300ms gaps=-
+11 boundary-65                          65 bytes zero         quiet=300ms gaps=-
+12 boundary-127                        127 bytes ff           quiet=300ms gaps=-
+13 boundary-128                        128 bytes 55aa         quiet=300ms gaps=-
+14 boundary-129                        129 bytes increment    quiet=300ms gaps=-
+15 boundary-255                        255 bytes walking-one  quiet=300ms gaps=-
+16 boundary-256                        256 bytes walking-zero quiet=300ms gaps=-
+17 boundary-257                        257 bytes text         quiet=300ms gaps=-
+18 boundary-511                        511 bytes mixed        quiet=300ms gaps=-
+19 boundary-512                        512 bytes prng         quiet=300ms gaps=-
+20 boundary-513                        513 bytes zero         quiet=300ms gaps=-
+21 boundary-2047                      2047 bytes ff           quiet=300ms gaps=-
+22 boundary-2048                      2048 bytes 55aa         quiet=300ms gaps=-
+23 boundary-2049                      2049 bytes increment    quiet=300ms gaps=-
+24 pattern-prng                       8192 bytes prng         quiet=300ms gaps=-
+25 pattern-zero                       8192 bytes zero         quiet=300ms gaps=-
+26 pattern-ff                         8192 bytes ff           quiet=300ms gaps=-
+27 pattern-55aa                       8192 bytes 55aa         quiet=300ms gaps=-
+28 pattern-increment                  8192 bytes increment    quiet=300ms gaps=-
+29 pattern-walking-one                8192 bytes walking-one  quiet=300ms gaps=-
+30 pattern-walking-zero               8192 bytes walking-zero quiet=300ms gaps=-
+31 pattern-text                       8192 bytes text         quiet=300ms gaps=-
+32 pattern-mixed                      8192 bytes mixed        quiet=300ms gaps=-
+33 zero-length                           0 bytes prng         quiet=300ms gaps=-
+34 idle-only-bytes                      32 bytes prng         quiet=300ms gaps=(20.0,)ms
+35 idle-resume-short                  1024 bytes mixed        quiet=300ms gaps=(20.0,)ms
+36 dma-boundaries-with-idle          32768 bytes prng         quiet=300ms gaps=(10.0,)ms
+37 ring-wrap-with-idle               65536 bytes mixed        quiet=300ms gaps=(5.0,)ms
+38 random-sizes-random-gaps         131072 bytes mixed        quiet=300ms gaps=(5, 10, 20, 50)ms
+39 short-segments                    16384 bytes increment    quiet=300ms gaps=(5, 10, 20)ms
+40 long-idle-then-resume              1024 bytes prng         quiet=2000ms gaps=(800.0,)ms
+41 burst-then-one-byte-tail           4097 bytes prng         quiet=300ms gaps=(100.0,)ms
+42 one-byte-then-long-burst           8193 bytes prng         quiet=300ms gaps=(100.0,)ms
+43 dense-64k-new-seed                65536 bytes prng         quiet=300ms gaps=-
+44 dense-1mib                      1048576 bytes prng         quiet=300ms gaps=-
+45 negative-flip                      4096 bytes prng         quiet=300ms gaps=-
+46 negative-drop-middle               4096 bytes prng         quiet=300ms gaps=-
+47 negative-drop-tail                 4096 bytes prng         quiet=300ms gaps=-
+48 negative-duplicate                 4096 bytes prng         quiet=300ms gaps=-
+49 negative-swap                      4096 bytes prng         quiet=300ms gaps=-
+50 negative-silence                   4096 bytes prng         quiet=300ms gaps=-
+51 after-negative-clean               4096 bytes prng         quiet=300ms gaps=-
+EXIT 0 2026-12-15T16:43:36+08:00
+
+2026-12-15T16:43:36+08:00 python -B tests/uart_rx/results/2026-12-15_uart1_fresh/scripts/retest.py.txt
+1 boundary-1 1 1 PASS 390CD9B2
+2 boundary-2 2 1 PASS 41D912FF
+3 boundary-3 3 1 PASS FFFFFF00
+4 boundary-7 7 1 PASS A3BD8F7F
+5 boundary-15 15 1 PASS A06C675E
+6 boundary-16 16 1 PASS 5ED097DD
+7 boundary-17 17 1 PASS 968B1AE4
+8 boundary-31 31 1 PASS 2E0DF91F
+9 boundary-63 63 1 PASS 3105E37A
+10 boundary-64 64 1 PASS 413A15F3
+11 boundary-65 65 1 PASS 1DCDF777
+12 boundary-127 127 1 PASS 92E7FA81
+13 boundary-128 128 1 PASS E3E3365E
+14 boundary-129 129 1 PASS CA91CDF7
+15 boundary-255 255 1 PASS B9D92EE5
+16 boundary-256 256 1 PASS 1C5D8E0D
+17 boundary-257 257 1 PASS 6C55549C
+18 boundary-511 511 1 PASS B2BA2BD6
+19 boundary-512 512 1 PASS 6302ADB7
+20 boundary-513 513 1 PASS 8C6EBCF6
+21 boundary-2047 2047 1 PASS EFBDD27F
+22 boundary-2048 2048 1 PASS 3140E0E4
+23 boundary-2049 2049 1 PASS B72D6896
+24 pattern-prng 8192 1 PASS 24CF2BF7
+25 pattern-zero 8192 1 PASS D8F49994
+26 pattern-ff 8192 1 PASS B4293435
+27 pattern-55aa 8192 1 PASS E3A1588C
+28 pattern-increment 8192 1 PASS B6675307
+29 pattern-walking-one 8192 1 PASS DAB70909
+30 pattern-walking-zero 8192 1 PASS B66AA4A8
+31 pattern-text 8192 1 PASS 09C5BCA0
+32 pattern-mixed 8192 1 PASS 698501DF
+33 zero-length 0 0 PASS 00000000
+34 idle-only-bytes 32 32 PASS C5348E88
+35 idle-resume-short 1024 25 PASS 70355DCF
+36 dma-boundaries-with-idle 32768 172 PASS 8C808A8A
+37 ring-wrap-with-idle 65536 33 PASS 91B91C2F
+38 random-sizes-random-gaps 131072 69 PASS A2F1BF35
+39 short-segments 16384 155 PASS E81722F0
+40 long-idle-then-resume 1024 8 PASS 58AFEF40
+41 burst-then-one-byte-tail 4097 2 PASS 3D40F34D
+42 one-byte-then-long-burst 8193 2 PASS 07466142
+43 dense-64k-new-seed 65536 1 PASS 0E1D8E82
+44 dense-1mib 1048576 1 PASS 54AE1963
+45 negative-flip 4096 1 DATA C87CA8B4
+46 negative-drop-middle 4095 1 SHORT 04511D3B
+47 negative-drop-tail 4079 1 SHORT 470A5A9C
+48 negative-duplicate 4097 1 EXTRA 4324874D
+49 negative-swap 4096 1 DATA 7CB02E4D
+50 negative-silence 0 0 SHORT 00000000
+51 after-negative-clean 4096 1 PASS 169E0B2A
+52 single-byte-512 512 512 PASS 6302ADB7
+53 all-dma-tails 32896 256 PASS DC3F4EC5
+54 reversed-dma-tails 32896 256 PASS 7179B0EE
+55 repeated-full-and-one 12352 128 PASS C14D3145
+56 multi-wrap-tail-one 262145 1 PASS 3C4B0D32
+57 resume-after-multiwrap 8193 3 PASS 895B6024
+58 soak-dense 1048576 1 PASS 54AE1963
+59 soak-mixed 65536 32 PASS 91B91C2F
+60 soak-idle-resume 2048 44 PASS 7AEF2900
+EXIT 0 2026-12-15T16:43:42+08:00
+
+Host checks passed: 13+26+13+16 = 68. Standard plan listed: 51. Offline protocol replays: 60/60 (51 standard, 6 extra, 3 unmodified soak templates), {'PASS': 54, 'DATA': 2, 'SHORT': 3, 'EXTRA': 1}. Board and wire timing not measured.

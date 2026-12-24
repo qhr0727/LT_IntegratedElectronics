@@ -1,0 +1,81 @@
+"""Audit completed 30-minute observation without a serial connection."""
+import csv, hashlib, json, runpy, sys, zlib
+from collections import Counter, defaultdict
+from dataclasses import replace
+from pathlib import Path
+from datetime import datetime
+
+sys.dont_write_bytecode=True
+p=Path(sys.argv[1])
+q=json.loads(p.read_text(encoding="utf-8"))
+runner=p.parent.parent/"scripts/observe.py.txt"
+s=runpy.run_path(str(runner),run_name="audit_input")["s"]
+assert hashlib.sha256(runner.read_bytes()).hexdigest()==q["script_sha256"]
+assert hashlib.sha256(Path(s.__file__).read_bytes()).hexdigest()==q["suite_sha256"]
+assert q["baud"]==115200 and "finished_utc" in q
+assert not q["completed"] or (q["soak_seconds"]>=1800 and q["passed"]== (not q["failures"]))
+assert all(h["reply"]=="HELLO version=1" for h in q["handshakes"])
+rows=sorted(q["cases"]+q["failures"],key=lambda r:r["id"])
+rx=defaultdict(list)
+with p.with_name(p.stem+"_rx.jsonl").open(encoding="ascii") as f:
+    for line in f:
+        reply=json.loads(line)
+        rx[reply["case_id"]].append(reply)
+with p.with_name(p.stem+"_writes.csv").open(encoding="ascii") as f:
+    tx=iter([list(map(int,line)) for line in list(csv.reader(f))[1:]])
+def take(i,n):
+    row=next(tx)
+    assert row[:2]==[i,n] and row[2]<=row[3]<=row[4],(i,n,row)
+    return row
+take(57,6)
+assert rx[57][0]["line"].strip()=="HELLO version=1"
+summary=defaultdict(Counter)
+anomalies=[]
+spaces=[]
+for i,r in enumerate(rows,58):
+    c=replace(s.SOAK_CASES[(i-58)%3],seed=((s.SEED+i-1)&s.MASK32) or 1)
+    assert r["id"]==i and r["case"]==json.loads(json.dumps(s.asdict(c)))
+    assert 0<=(datetime.fromisoformat(r["started_utc"])-datetime.fromisoformat(q["soak_started_utc"])).total_seconds()<1800.1
+    cmd=take(i,len(f"TEST {i} {c.size} {c.pattern} {c.seed} {c.quiet_ms}\n".encode()))
+    replies=rx[i]
+    lines=[j.get("line","").strip() for j in replies]
+    ok="error" not in r
+    ready=bool(lines and lines[0].startswith("READY "))
+    if ready:
+        assert s.parse_line(lines[0],"READY")==dict(id=str(i),size=str(c.size),pattern=str(c.pattern),seed=str(c.seed),quiet_ms=str(c.quiet_ms))
+    writes=[]
+    if ready:
+        for offset,size,gap in s.schedule(c,c.size):
+            writes.append(take(i,size))
+        assert sum(row[1] for row in writes)==c.size
+        spaces.extend((y[2]-x[4])/1e6 for x,y in zip(writes,writes[1:]))
+    if ok:
+        assert r["passed"] and ready and r["submitted"]==c.size and len(writes)==r["blocks"]
+        payload=s.payload(c.pattern,c.size,c.seed)
+        board=r["board"]
+        assert s.parse_line(lines[1],"RESULT")==board
+        assert board["status"]=="PASS" and int(board["mismatch"])==int(board["first_valid"])==0
+        assert int(board["id"])==i and int(board["received"])==int(board["expected"])==len(payload)
+        assert board["crc"]==r["host_crc"]=="%08X"%zlib.crc32(payload)
+        assert lines[2:]==(["HELLO version=1"] if i==rows[-1]["id"] and q["completed"] else [])
+    else:
+        for probe in r["probes"]:
+            take(i,6)
+        if "recovered_utc" in r:
+            assert r["probes"][-1]["reply"]=="HELLO version=1" and "HELLO version=1" in lines
+        bad=[j for j in replies if j.get("line","").startswith("ERROR")]
+        anomalies.append(dict(id=i,name=c.name,error=r["error"],seed=c.seed,ready=ready,
+            error_lines=len(bad),first_error_utc=bad[0]["utc"] if bad else None,
+            first_error_ms=(bad[0]["first_ns"]-writes[0][2])/1e6 if bad and writes else None,
+            result_lines=[line for line in lines if line.startswith("RESULT")],
+            probes=len(r["probes"]),recovery_seconds=r.get("recovery_seconds")))
+    for tag in ("total",c.name):
+        summary[tag].update(attempts=1,passed=int(ok),failed=int(not ok),submitted=sum(a[1] for a in writes),
+                            verified=c.size if ok else 0,verified_segments=len(writes) if ok else 0)
+if q["completed"]:
+    take(rows[-1]["id"],6)
+    assert rx[rows[-1]["id"]][-1]["line"].strip()=="HELLO version=1"
+assert next(tx,None) is None
+print(json.dumps(dict(completed=q["completed"],passed=q.get("passed",False),seconds=q.get("soak_seconds"),
+    totals=summary,failures=anomalies,rx_records=sum(len(v) for v in rx.values()),
+    min_host_gap_ms=min(spaces,default=None),wire_timing_measured=False),indent=2))

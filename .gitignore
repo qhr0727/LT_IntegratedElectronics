@@ -1,8 +1,2 @@
-SOC/SR5E1E3_code/
-SOC/S32K396_code/
-
-Toolchain/
-Debug_FLASH/
-build/
-log/
-tmp/
+SR5E1E3/
+S32K396/

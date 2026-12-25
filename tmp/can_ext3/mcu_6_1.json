@@ -1,0 +1,80 @@
+{
+  "utc": "2026-12-23T12:17:56.560706+00:00",
+  "adapter": "zlg",
+  "port": "COM51",
+  "wit_at": false,
+  "wit": null,
+  "count": 256,
+  "window": 1,
+  "seed": "0x403805cc",
+  "request": "0x1021105",
+  "reply": "0x105a102",
+  "elf": "C:\\Users\\wuzihao\\Desktop\\Empty_UART\\build\\Empty_UART_ram.elf",
+  "elf_sha256": "56cb43288a7c739c43c54d6639fd011672a95c4a3dfbaa10487ccf3cf74c3318",
+  "ok": false,
+  "diagnostics": {
+    "last": 2,
+    "used": 0,
+    "peak": 32,
+    "wm": 0
+  },
+  "last": {
+    "rx": 20490,
+    "tx": 20490,
+    "a": 20490,
+    "b": 20490,
+    "d": 20490,
+    "drop": 0,
+    "fail": 0,
+    "err": 1,
+    "off": 0
+  },
+  "diagnostics_before": {
+    "last": 0,
+    "used": 0,
+    "peak": 32,
+    "wm": 0
+  },
+  "before": {
+    "rx": 20480,
+    "tx": 20480,
+    "a": 20480,
+    "b": 20480,
+    "d": 20480,
+    "drop": 0,
+    "fail": 0,
+    "err": 0,
+    "off": 0
+  },
+  "exchange_seconds": 1.304634600004647,
+  "verified": 256,
+  "delta": {
+    "rx": 10,
+    "tx": 10,
+    "a": 10,
+    "b": 10,
+    "d": 10,
+    "drop": 0,
+    "fail": 0,
+    "err": 1,
+    "off": 0
+  },
+  "after_failure": {
+    "rx": 20736,
+    "tx": 20736,
+    "a": 20736,
+    "b": 20736,
+    "d": 20736,
+    "drop": 0,
+    "fail": 0,
+    "err": 4,
+    "off": 0
+  },
+  "diagnostics_after_failure": {
+    "last": 2,
+    "used": 0,
+    "peak": 32,
+    "wm": 0
+  },
+  "error": "ValueError: unexpected counter change: {'rx': 10, 'tx': 10, 'a': 10, 'b': 10, 'd': 10, 'drop': 0, 'fail': 0, 'err': 1, 'off': 0}"
+}

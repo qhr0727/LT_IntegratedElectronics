@@ -1,0 +1,62 @@
+{
+  "utc": "2026-12-23T12:13:47.162113+00:00",
+  "adapter": "wit",
+  "port": "COM51",
+  "wit_at": false,
+  "wit": "COM61",
+  "count": 1024,
+  "window": 1,
+  "seed": "0x23781040",
+  "request": "0x1021105",
+  "reply": "0x105a102",
+  "elf": "C:\\Users\\wuzihao\\Desktop\\Empty_UART\\build\\Empty_UART_ram.elf",
+  "elf_sha256": "5fa8f625e80a2743fe823db802b02b84ceef812b7ceb49f0615f1c1d1f102f4b",
+  "ok": true,
+  "last": {
+    "rx": 7322,
+    "tx": 7322,
+    "a": 7322,
+    "b": 7322,
+    "d": 7322,
+    "drop": 0,
+    "fail": 0,
+    "err": 0,
+    "off": 0
+  },
+  "before": {
+    "rx": 6298,
+    "tx": 6298,
+    "a": 6298,
+    "b": 6298,
+    "d": 6298,
+    "drop": 0,
+    "fail": 0,
+    "err": 0,
+    "off": 0
+  },
+  "exchange_seconds": 2.3893348000128753,
+  "verified": 1024,
+  "serial_written": 1024,
+  "delta": {
+    "rx": 1024,
+    "tx": 1024,
+    "a": 1024,
+    "b": 1024,
+    "d": 1024,
+    "drop": 0,
+    "fail": 0,
+    "err": 0,
+    "off": 0
+  },
+  "after": {
+    "rx": 7322,
+    "tx": 7322,
+    "a": 7322,
+    "b": 7322,
+    "d": 7322,
+    "drop": 0,
+    "fail": 0,
+    "err": 0,
+    "off": 0
+  }
+}

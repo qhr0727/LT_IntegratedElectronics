@@ -1,0 +1,67 @@
+
+P&E GDB Server for Arm(R) devices, Version 10.02.00.00
+Copyright 2025, P&E Microcomputer Systems Inc, All rights reserved
+
+Loading library D:\S32_Design_Studio\eclipse\plugins\com.pemicro.debug.gdbjtag.pne_6.1.8.202603121731\win32\gdi\unit_ngs_arm_internal.dll ... Done.
+
+Command line arguments: -startserver -device=NXP_S32K3xx_S32K396LS -interface=USBMULTILINK -port=PEM4F7FCF -usejtag -speed=4000 -corenum=1 -serverport=7234 -gdbmiport=6234 -singlesession -kernel=none 
+Device selected is NXP_S32K3xx_S32K396LS
+User Specified Hardware Selection : Interface=USBMULTILINK and Port=PEM4F7FCF
+Connecting to target.
+Unable to load libusb0.dll 
+PEmicro Interface detected - Flash Version 11.52 
+INFO: Detected IR Length = 8 
+INFO: Number of JTAG Devices = 1 
+INFO: DAP IDCODE = 0x0BA03477 
+INFO: DAP successfully powered up. DP CTRL/STAT = 0xF0000000 
+ 
+Starting reset script (D:\S32_Design_Studio\eclipse\plugins\com.pemicro.debug.gdbjtag.pne_6.1.8.202603121731\supportFiles_ARM\NXP\S32K3xx\S32K396LS.mac) ...  
+REM Disable Watchdog                                                                                                                                                                                     
+REM Enable clocks for selected cores in MC_ME module (the sequence below enables all clocks).                                                                                                            
+REM MC.ME Partition 0 configured, enabling clocks for Partition 1                                                                                                                                        
+Delaying for 50mS ... 
+Done. 
+Delaying for 50mS ... 
+Done. 
+Delaying for 50mS ... 
+Done. 
+REM Initialize RAM and DMA:                                                                                                                                                                              
+REM Initialize DMA TCD:                                                                                                                                                                                  
+REM Copy valid executable code to RAM for each core to be used.                                                                                                                                          
+REM Enable required cores in MC_ME:                                                                                                                                                                      
+Delaying for 1000mS ... 
+Done. 
+Delaying for 1000mS ... 
+Done. 
+ 
+Reset script (D:\S32_Design_Studio\eclipse\plugins\com.pemicro.debug.gdbjtag.pne_6.1.8.202603121731\supportFiles_ARM\NXP\S32K3xx\S32K396LS.mac) completed. 
+ 
+Device is NXP_S32K3xx_S32K396LS. 
+Mode is In-Circuit Debug. 
+
+(C)opyright 2012, P&E Microcomputer Systems, Inc. (www.pemicro.com)
+API version is 101
+
+TARGET XML PATH is D:\S32_Design_Studio\eclipse\plugins\com.pemicro.debug.gdbjtag.pne_6.1.8.202603121731\supportFiles_ARM\target_v7m_vfp.xml
+TARGET XML PATH is D:\S32_Design_Studio\eclipse\plugins\com.pemicro.debug.gdbjtag.pne_6.1.8.202603121731\supportFiles_ARM\target_v7m_vfp.xml
+OS awareness currently not supported for none
+Server 1 running on 127.0.0.1:7234
+Server 2 running on 127.0.0.1:7236
+Server 3 running on 127.0.0.1:7238
+Server 4 running on 127.0.0.1:7240
+Server 5 running on 127.0.0.1:7242
+Server 6 running on 127.0.0.1:7244
+Server 7 running on 127.0.0.1:7246
+Server 8 running on 127.0.0.1:7248
+Server 9 running on 127.0.0.1:7250
+Server 10 running on 127.0.0.1:7252
+Server 11 running on 127.0.0.1:6234
+All Servers Running
+Connection from "127.0.0.1" via 127.0.0.1. Connection from port "63633" to 7234
+Interrupt command received. Halting execution.
+No breakpoints currently set. 
+Disconnected from "127.0.0.1" via 127.0.0.1. Disconnection by port "63633" from 7234
+INFO: Detected IR Length = 8 
+INFO: Number of JTAG Devices = 1 
+INFO: DAP IDCODE = 0x0BA03477 
+Target Disconnected.

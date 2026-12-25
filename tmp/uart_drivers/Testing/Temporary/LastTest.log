@@ -1,0 +1,803 @@
+Start testing: Dec 23 18:55 中国标准时间
+----------------------------------------------------------
+1/50 Testing: board_a.rx_stream
+1/50 Test: board_a.rx_stream
+Command: "C:/Users/wuzihao/Desktop/Empty_UART/tmp/uart_drivers/uart_board_a.exe" "rx_stream"
+Directory: C:/Users/wuzihao/Desktop/Empty_UART/tmp/uart_drivers
+"board_a.rx_stream" start time: Dec 23 18:55 中国标准时间
+Output:
+----------------------------------------------------------
+PASS UART0 rx_stream (6865 checks)
+<end of output>
+Test time =   0.02 sec
+----------------------------------------------------------
+Test Passed.
+"board_a.rx_stream" end time: Dec 23 18:55 中国标准时间
+"board_a.rx_stream" time elapsed: 00:00:00
+----------------------------------------------------------
+
+2/50 Testing: board_a.rx_stop
+2/50 Test: board_a.rx_stop
+Command: "C:/Users/wuzihao/Desktop/Empty_UART/tmp/uart_drivers/uart_board_a.exe" "rx_stop"
+Directory: C:/Users/wuzihao/Desktop/Empty_UART/tmp/uart_drivers
+"board_a.rx_stop" start time: Dec 23 18:55 中国标准时间
+Output:
+----------------------------------------------------------
+PASS UART0 rx_stop (61 checks)
+<end of output>
+Test time =   0.01 sec
+----------------------------------------------------------
+Test Passed.
+"board_a.rx_stop" end time: Dec 23 18:55 中国标准时间
+"board_a.rx_stop" time elapsed: 00:00:00
+----------------------------------------------------------
+
+3/50 Testing: board_a.rx_error
+3/50 Test: board_a.rx_error
+Command: "C:/Users/wuzihao/Desktop/Empty_UART/tmp/uart_drivers/uart_board_a.exe" "rx_error"
+Directory: C:/Users/wuzihao/Desktop/Empty_UART/tmp/uart_drivers
+"board_a.rx_error" start time: Dec 23 18:55 中国标准时间
+Output:
+----------------------------------------------------------
+PASS UART0 rx_error (87 checks)
+<end of output>
+Test time =   0.01 sec
+----------------------------------------------------------
+Test Passed.
+"board_a.rx_error" end time: Dec 23 18:55 中国标准时间
+"board_a.rx_error" time elapsed: 00:00:00
+----------------------------------------------------------
+
+4/50 Testing: board_a.rx_rollback
+4/50 Test: board_a.rx_rollback
+Command: "C:/Users/wuzihao/Desktop/Empty_UART/tmp/uart_drivers/uart_board_a.exe" "rx_rollback"
+Directory: C:/Users/wuzihao/Desktop/Empty_UART/tmp/uart_drivers
+"board_a.rx_rollback" start time: Dec 23 18:55 中国标准时间
+Output:
+----------------------------------------------------------
+PASS UART0 rx_rollback (57 checks)
+<end of output>
+Test time =   0.01 sec
+----------------------------------------------------------
+Test Passed.
+"board_a.rx_rollback" end time: Dec 23 18:55 中国标准时间
+"board_a.rx_rollback" time elapsed: 00:00:00
+----------------------------------------------------------
+
+5/50 Testing: board_a.rx_probe_error
+5/50 Test: board_a.rx_probe_error
+Command: "C:/Users/wuzihao/Desktop/Empty_UART/tmp/uart_drivers/uart_board_a.exe" "rx_probe_error"
+Directory: C:/Users/wuzihao/Desktop/Empty_UART/tmp/uart_drivers
+"board_a.rx_probe_error" start time: Dec 23 18:55 中国标准时间
+Output:
+----------------------------------------------------------
+PASS UART0 rx_probe_error (50 checks)
+<end of output>
+Test time =   0.01 sec
+----------------------------------------------------------
+Test Passed.
+"board_a.rx_probe_error" end time: Dec 23 18:55 中国标准时间
+"board_a.rx_probe_error" time elapsed: 00:00:00
+----------------------------------------------------------
+
+6/50 Testing: board_a.rx_idle
+6/50 Test: board_a.rx_idle
+Command: "C:/Users/wuzihao/Desktop/Empty_UART/tmp/uart_drivers/uart_board_a.exe" "rx_idle"
+Directory: C:/Users/wuzihao/Desktop/Empty_UART/tmp/uart_drivers
+"board_a.rx_idle" start time: Dec 23 18:55 中国标准时间
+Output:
+----------------------------------------------------------
+PASS UART0 rx_idle (52 checks)
+<end of output>
+Test time =   0.01 sec
+----------------------------------------------------------
+Test Passed.
+"board_a.rx_idle" end time: Dec 23 18:55 中国标准时间
+"board_a.rx_idle" time elapsed: 00:00:00
+----------------------------------------------------------
+
+7/50 Testing: board_a.rx_active
+7/50 Test: board_a.rx_active
+Command: "C:/Users/wuzihao/Desktop/Empty_UART/tmp/uart_drivers/uart_board_a.exe" "rx_active"
+Directory: C:/Users/wuzihao/Desktop/Empty_UART/tmp/uart_drivers
+"board_a.rx_active" start time: Dec 23 18:55 中国标准时间
+Output:
+----------------------------------------------------------
+PASS UART0 rx_active (56 checks)
+<end of output>
+Test time =   0.02 sec
+----------------------------------------------------------
+Test Passed.
+"board_a.rx_active" end time: Dec 23 18:55 中国标准时间
+"board_a.rx_active" time elapsed: 00:00:00
+----------------------------------------------------------
+
+8/50 Testing: board_a.tx_queue
+8/50 Test: board_a.tx_queue
+Command: "C:/Users/wuzihao/Desktop/Empty_UART/tmp/uart_drivers/uart_board_a.exe" "tx_queue"
+Directory: C:/Users/wuzihao/Desktop/Empty_UART/tmp/uart_drivers
+"board_a.tx_queue" start time: Dec 23 18:55 中国标准时间
+Output:
+----------------------------------------------------------
+PASS UART0 tx_queue (83 checks)
+<end of output>
+Test time =   0.01 sec
+----------------------------------------------------------
+Test Passed.
+"board_a.tx_queue" end time: Dec 23 18:55 中国标准时间
+"board_a.tx_queue" time elapsed: 00:00:00
+----------------------------------------------------------
+
+9/50 Testing: board_a.tx_busy
+9/50 Test: board_a.tx_busy
+Command: "C:/Users/wuzihao/Desktop/Empty_UART/tmp/uart_drivers/uart_board_a.exe" "tx_busy"
+Directory: C:/Users/wuzihao/Desktop/Empty_UART/tmp/uart_drivers
+"board_a.tx_busy" start time: Dec 23 18:55 中国标准时间
+Output:
+----------------------------------------------------------
+PASS UART0 tx_busy (64 checks)
+<end of output>
+Test time =   0.01 sec
+----------------------------------------------------------
+Test Passed.
+"board_a.tx_busy" end time: Dec 23 18:55 中国标准时间
+"board_a.tx_busy" time elapsed: 00:00:00
+----------------------------------------------------------
+
+10/50 Testing: board_a.tx_not_ready
+10/50 Test: board_a.tx_not_ready
+Command: "C:/Users/wuzihao/Desktop/Empty_UART/tmp/uart_drivers/uart_board_a.exe" "tx_not_ready"
+Directory: C:/Users/wuzihao/Desktop/Empty_UART/tmp/uart_drivers
+"board_a.tx_not_ready" start time: Dec 23 18:55 中国标准时间
+Output:
+----------------------------------------------------------
+PASS UART0 tx_not_ready (64 checks)
+<end of output>
+Test time =   0.01 sec
+----------------------------------------------------------
+Test Passed.
+"board_a.tx_not_ready" end time: Dec 23 18:55 中国标准时间
+"board_a.tx_not_ready" time elapsed: 00:00:00
+----------------------------------------------------------
+
+11/50 Testing: board_a.tx_finish
+11/50 Test: board_a.tx_finish
+Command: "C:/Users/wuzihao/Desktop/Empty_UART/tmp/uart_drivers/uart_board_a.exe" "tx_finish"
+Directory: C:/Users/wuzihao/Desktop/Empty_UART/tmp/uart_drivers
+"board_a.tx_finish" start time: Dec 23 18:55 中国标准时间
+Output:
+----------------------------------------------------------
+PASS UART0 tx_finish (59 checks)
+<end of output>
+Test time =   0.01 sec
+----------------------------------------------------------
+Test Passed.
+"board_a.tx_finish" end time: Dec 23 18:55 中国标准时间
+"board_a.tx_finish" time elapsed: 00:00:00
+----------------------------------------------------------
+
+12/50 Testing: board_a.tx_abort
+12/50 Test: board_a.tx_abort
+Command: "C:/Users/wuzihao/Desktop/Empty_UART/tmp/uart_drivers/uart_board_a.exe" "tx_abort"
+Directory: C:/Users/wuzihao/Desktop/Empty_UART/tmp/uart_drivers
+"board_a.tx_abort" start time: Dec 23 18:55 中国标准时间
+Output:
+----------------------------------------------------------
+PASS UART0 tx_abort (59 checks)
+<end of output>
+Test time =   0.01 sec
+----------------------------------------------------------
+Test Passed.
+"board_a.tx_abort" end time: Dec 23 18:55 中国标准时间
+"board_a.tx_abort" time elapsed: 00:00:00
+----------------------------------------------------------
+
+13/50 Testing: board_a.tx_release
+13/50 Test: board_a.tx_release
+Command: "C:/Users/wuzihao/Desktop/Empty_UART/tmp/uart_drivers/uart_board_a.exe" "tx_release"
+Directory: C:/Users/wuzihao/Desktop/Empty_UART/tmp/uart_drivers
+"board_a.tx_release" start time: Dec 23 18:55 中国标准时间
+Output:
+----------------------------------------------------------
+PASS UART0 tx_release (47 checks)
+<end of output>
+Test time =   0.01 sec
+----------------------------------------------------------
+Test Passed.
+"board_a.tx_release" end time: Dec 23 18:55 中国标准时间
+"board_a.tx_release" time elapsed: 00:00:00
+----------------------------------------------------------
+
+14/50 Testing: board_a.tx_duplicate
+14/50 Test: board_a.tx_duplicate
+Command: "C:/Users/wuzihao/Desktop/Empty_UART/tmp/uart_drivers/uart_board_a.exe" "tx_duplicate"
+Directory: C:/Users/wuzihao/Desktop/Empty_UART/tmp/uart_drivers
+"board_a.tx_duplicate" start time: Dec 23 18:55 中国标准时间
+Output:
+----------------------------------------------------------
+PASS UART0 tx_duplicate (44 checks)
+<end of output>
+Test time =   0.01 sec
+----------------------------------------------------------
+Test Passed.
+"board_a.tx_duplicate" end time: Dec 23 18:55 中国标准时间
+"board_a.tx_duplicate" time elapsed: 00:00:00
+----------------------------------------------------------
+
+15/50 Testing: board_a.rx_irq
+15/50 Test: board_a.rx_irq
+Command: "C:/Users/wuzihao/Desktop/Empty_UART/tmp/uart_drivers/uart_board_a.exe" "rx_irq"
+Directory: C:/Users/wuzihao/Desktop/Empty_UART/tmp/uart_drivers
+"board_a.rx_irq" start time: Dec 23 18:55 中国标准时间
+Output:
+----------------------------------------------------------
+PASS UART0 rx_irq (52 checks)
+<end of output>
+Test time =   0.01 sec
+----------------------------------------------------------
+Test Passed.
+"board_a.rx_irq" end time: Dec 23 18:55 中国标准时间
+"board_a.rx_irq" time elapsed: 00:00:00
+----------------------------------------------------------
+
+16/50 Testing: board_a.tx_pool
+16/50 Test: board_a.tx_pool
+Command: "C:/Users/wuzihao/Desktop/Empty_UART/tmp/uart_drivers/uart_board_a.exe" "tx_pool"
+Directory: C:/Users/wuzihao/Desktop/Empty_UART/tmp/uart_drivers
+"board_a.tx_pool" start time: Dec 23 18:55 中国标准时间
+Output:
+----------------------------------------------------------
+PASS UART0 tx_pool (42 checks)
+<end of output>
+Test time =   0.01 sec
+----------------------------------------------------------
+Test Passed.
+"board_a.tx_pool" end time: Dec 23 18:55 中国标准时间
+"board_a.tx_pool" time elapsed: 00:00:00
+----------------------------------------------------------
+
+17/50 Testing: board_a.tx_queue_control
+17/50 Test: board_a.tx_queue_control
+Command: "C:/Users/wuzihao/Desktop/Empty_UART/tmp/uart_drivers/uart_board_a.exe" "tx_queue_control"
+Directory: C:/Users/wuzihao/Desktop/Empty_UART/tmp/uart_drivers
+"board_a.tx_queue_control" start time: Dec 23 18:55 中国标准时间
+Output:
+----------------------------------------------------------
+PASS UART0 tx_queue_control (43 checks)
+<end of output>
+Test time =   0.01 sec
+----------------------------------------------------------
+Test Passed.
+"board_a.tx_queue_control" end time: Dec 23 18:55 中国标准时间
+"board_a.tx_queue_control" time elapsed: 00:00:00
+----------------------------------------------------------
+
+18/50 Testing: board_a.tx_queue_storage
+18/50 Test: board_a.tx_queue_storage
+Command: "C:/Users/wuzihao/Desktop/Empty_UART/tmp/uart_drivers/uart_board_a.exe" "tx_queue_storage"
+Directory: C:/Users/wuzihao/Desktop/Empty_UART/tmp/uart_drivers
+"board_a.tx_queue_storage" start time: Dec 23 18:55 中国标准时间
+Output:
+----------------------------------------------------------
+PASS UART0 tx_queue_storage (43 checks)
+<end of output>
+Test time =   0.02 sec
+----------------------------------------------------------
+Test Passed.
+"board_a.tx_queue_storage" end time: Dec 23 18:55 中国标准时间
+"board_a.tx_queue_storage" time elapsed: 00:00:00
+----------------------------------------------------------
+
+19/50 Testing: board_b.rx_stream
+19/50 Test: board_b.rx_stream
+Command: "C:/Users/wuzihao/Desktop/Empty_UART/tmp/uart_drivers/uart_board_b.exe" "rx_stream"
+Directory: C:/Users/wuzihao/Desktop/Empty_UART/tmp/uart_drivers
+"board_b.rx_stream" start time: Dec 23 18:55 中国标准时间
+Output:
+----------------------------------------------------------
+PASS UART3 rx_stream (6852 checks)
+<end of output>
+Test time =   0.02 sec
+----------------------------------------------------------
+Test Passed.
+"board_b.rx_stream" end time: Dec 23 18:55 中国标准时间
+"board_b.rx_stream" time elapsed: 00:00:00
+----------------------------------------------------------
+
+20/50 Testing: board_b.rx_stop
+20/50 Test: board_b.rx_stop
+Command: "C:/Users/wuzihao/Desktop/Empty_UART/tmp/uart_drivers/uart_board_b.exe" "rx_stop"
+Directory: C:/Users/wuzihao/Desktop/Empty_UART/tmp/uart_drivers
+"board_b.rx_stop" start time: Dec 23 18:55 中国标准时间
+Output:
+----------------------------------------------------------
+PASS UART3 rx_stop (48 checks)
+<end of output>
+Test time =   0.01 sec
+----------------------------------------------------------
+Test Passed.
+"board_b.rx_stop" end time: Dec 23 18:55 中国标准时间
+"board_b.rx_stop" time elapsed: 00:00:00
+----------------------------------------------------------
+
+21/50 Testing: board_b.rx_error
+21/50 Test: board_b.rx_error
+Command: "C:/Users/wuzihao/Desktop/Empty_UART/tmp/uart_drivers/uart_board_b.exe" "rx_error"
+Directory: C:/Users/wuzihao/Desktop/Empty_UART/tmp/uart_drivers
+"board_b.rx_error" start time: Dec 23 18:55 中国标准时间
+Output:
+----------------------------------------------------------
+PASS UART3 rx_error (74 checks)
+<end of output>
+Test time =   0.01 sec
+----------------------------------------------------------
+Test Passed.
+"board_b.rx_error" end time: Dec 23 18:55 中国标准时间
+"board_b.rx_error" time elapsed: 00:00:00
+----------------------------------------------------------
+
+22/50 Testing: board_b.rx_rollback
+22/50 Test: board_b.rx_rollback
+Command: "C:/Users/wuzihao/Desktop/Empty_UART/tmp/uart_drivers/uart_board_b.exe" "rx_rollback"
+Directory: C:/Users/wuzihao/Desktop/Empty_UART/tmp/uart_drivers
+"board_b.rx_rollback" start time: Dec 23 18:55 中国标准时间
+Output:
+----------------------------------------------------------
+PASS UART3 rx_rollback (44 checks)
+<end of output>
+Test time =   0.01 sec
+----------------------------------------------------------
+Test Passed.
+"board_b.rx_rollback" end time: Dec 23 18:55 中国标准时间
+"board_b.rx_rollback" time elapsed: 00:00:00
+----------------------------------------------------------
+
+23/50 Testing: board_b.rx_probe_error
+23/50 Test: board_b.rx_probe_error
+Command: "C:/Users/wuzihao/Desktop/Empty_UART/tmp/uart_drivers/uart_board_b.exe" "rx_probe_error"
+Directory: C:/Users/wuzihao/Desktop/Empty_UART/tmp/uart_drivers
+"board_b.rx_probe_error" start time: Dec 23 18:55 中国标准时间
+Output:
+----------------------------------------------------------
+PASS UART3 rx_probe_error (37 checks)
+<end of output>
+Test time =   0.01 sec
+----------------------------------------------------------
+Test Passed.
+"board_b.rx_probe_error" end time: Dec 23 18:55 中国标准时间
+"board_b.rx_probe_error" time elapsed: 00:00:00
+----------------------------------------------------------
+
+24/50 Testing: board_b.rx_idle
+24/50 Test: board_b.rx_idle
+Command: "C:/Users/wuzihao/Desktop/Empty_UART/tmp/uart_drivers/uart_board_b.exe" "rx_idle"
+Directory: C:/Users/wuzihao/Desktop/Empty_UART/tmp/uart_drivers
+"board_b.rx_idle" start time: Dec 23 18:55 中国标准时间
+Output:
+----------------------------------------------------------
+PASS UART3 rx_idle (39 checks)
+<end of output>
+Test time =   0.01 sec
+----------------------------------------------------------
+Test Passed.
+"board_b.rx_idle" end time: Dec 23 18:55 中国标准时间
+"board_b.rx_idle" time elapsed: 00:00:00
+----------------------------------------------------------
+
+25/50 Testing: board_b.rx_active
+25/50 Test: board_b.rx_active
+Command: "C:/Users/wuzihao/Desktop/Empty_UART/tmp/uart_drivers/uart_board_b.exe" "rx_active"
+Directory: C:/Users/wuzihao/Desktop/Empty_UART/tmp/uart_drivers
+"board_b.rx_active" start time: Dec 23 18:55 中国标准时间
+Output:
+----------------------------------------------------------
+PASS UART3 rx_active (43 checks)
+<end of output>
+Test time =   0.01 sec
+----------------------------------------------------------
+Test Passed.
+"board_b.rx_active" end time: Dec 23 18:55 中国标准时间
+"board_b.rx_active" time elapsed: 00:00:00
+----------------------------------------------------------
+
+26/50 Testing: board_b.tx_queue
+26/50 Test: board_b.tx_queue
+Command: "C:/Users/wuzihao/Desktop/Empty_UART/tmp/uart_drivers/uart_board_b.exe" "tx_queue"
+Directory: C:/Users/wuzihao/Desktop/Empty_UART/tmp/uart_drivers
+"board_b.tx_queue" start time: Dec 23 18:55 中国标准时间
+Output:
+----------------------------------------------------------
+PASS UART3 tx_queue (70 checks)
+<end of output>
+Test time =   0.01 sec
+----------------------------------------------------------
+Test Passed.
+"board_b.tx_queue" end time: Dec 23 18:55 中国标准时间
+"board_b.tx_queue" time elapsed: 00:00:00
+----------------------------------------------------------
+
+27/50 Testing: board_b.tx_busy
+27/50 Test: board_b.tx_busy
+Command: "C:/Users/wuzihao/Desktop/Empty_UART/tmp/uart_drivers/uart_board_b.exe" "tx_busy"
+Directory: C:/Users/wuzihao/Desktop/Empty_UART/tmp/uart_drivers
+"board_b.tx_busy" start time: Dec 23 18:55 中国标准时间
+Output:
+----------------------------------------------------------
+PASS UART3 tx_busy (51 checks)
+<end of output>
+Test time =   0.02 sec
+----------------------------------------------------------
+Test Passed.
+"board_b.tx_busy" end time: Dec 23 18:55 中国标准时间
+"board_b.tx_busy" time elapsed: 00:00:00
+----------------------------------------------------------
+
+28/50 Testing: board_b.tx_not_ready
+28/50 Test: board_b.tx_not_ready
+Command: "C:/Users/wuzihao/Desktop/Empty_UART/tmp/uart_drivers/uart_board_b.exe" "tx_not_ready"
+Directory: C:/Users/wuzihao/Desktop/Empty_UART/tmp/uart_drivers
+"board_b.tx_not_ready" start time: Dec 23 18:55 中国标准时间
+Output:
+----------------------------------------------------------
+PASS UART3 tx_not_ready (51 checks)
+<end of output>
+Test time =   0.01 sec
+----------------------------------------------------------
+Test Passed.
+"board_b.tx_not_ready" end time: Dec 23 18:55 中国标准时间
+"board_b.tx_not_ready" time elapsed: 00:00:00
+----------------------------------------------------------
+
+29/50 Testing: board_b.tx_finish
+29/50 Test: board_b.tx_finish
+Command: "C:/Users/wuzihao/Desktop/Empty_UART/tmp/uart_drivers/uart_board_b.exe" "tx_finish"
+Directory: C:/Users/wuzihao/Desktop/Empty_UART/tmp/uart_drivers
+"board_b.tx_finish" start time: Dec 23 18:55 中国标准时间
+Output:
+----------------------------------------------------------
+PASS UART3 tx_finish (46 checks)
+<end of output>
+Test time =   0.01 sec
+----------------------------------------------------------
+Test Passed.
+"board_b.tx_finish" end time: Dec 23 18:55 中国标准时间
+"board_b.tx_finish" time elapsed: 00:00:00
+----------------------------------------------------------
+
+30/50 Testing: board_b.tx_abort
+30/50 Test: board_b.tx_abort
+Command: "C:/Users/wuzihao/Desktop/Empty_UART/tmp/uart_drivers/uart_board_b.exe" "tx_abort"
+Directory: C:/Users/wuzihao/Desktop/Empty_UART/tmp/uart_drivers
+"board_b.tx_abort" start time: Dec 23 18:55 中国标准时间
+Output:
+----------------------------------------------------------
+PASS UART3 tx_abort (46 checks)
+<end of output>
+Test time =   0.01 sec
+----------------------------------------------------------
+Test Passed.
+"board_b.tx_abort" end time: Dec 23 18:55 中国标准时间
+"board_b.tx_abort" time elapsed: 00:00:00
+----------------------------------------------------------
+
+31/50 Testing: board_b.tx_release
+31/50 Test: board_b.tx_release
+Command: "C:/Users/wuzihao/Desktop/Empty_UART/tmp/uart_drivers/uart_board_b.exe" "tx_release"
+Directory: C:/Users/wuzihao/Desktop/Empty_UART/tmp/uart_drivers
+"board_b.tx_release" start time: Dec 23 18:55 中国标准时间
+Output:
+----------------------------------------------------------
+PASS UART3 tx_release (34 checks)
+<end of output>
+Test time =   0.01 sec
+----------------------------------------------------------
+Test Passed.
+"board_b.tx_release" end time: Dec 23 18:55 中国标准时间
+"board_b.tx_release" time elapsed: 00:00:00
+----------------------------------------------------------
+
+32/50 Testing: board_b.tx_duplicate
+32/50 Test: board_b.tx_duplicate
+Command: "C:/Users/wuzihao/Desktop/Empty_UART/tmp/uart_drivers/uart_board_b.exe" "tx_duplicate"
+Directory: C:/Users/wuzihao/Desktop/Empty_UART/tmp/uart_drivers
+"board_b.tx_duplicate" start time: Dec 23 18:55 中国标准时间
+Output:
+----------------------------------------------------------
+PASS UART3 tx_duplicate (31 checks)
+<end of output>
+Test time =   0.01 sec
+----------------------------------------------------------
+Test Passed.
+"board_b.tx_duplicate" end time: Dec 23 18:55 中国标准时间
+"board_b.tx_duplicate" time elapsed: 00:00:00
+----------------------------------------------------------
+
+33/50 Testing: seven.rx_stream
+33/50 Test: seven.rx_stream
+Command: "C:/Users/wuzihao/Desktop/Empty_UART/tmp/uart_drivers/uart_seven.exe" "rx_stream"
+Directory: C:/Users/wuzihao/Desktop/Empty_UART/tmp/uart_drivers
+"seven.rx_stream" start time: Dec 23 18:55 中国标准时间
+Output:
+----------------------------------------------------------
+PASS UART0 rx_stream (6865 checks)
+<end of output>
+Test time =   0.02 sec
+----------------------------------------------------------
+Test Passed.
+"seven.rx_stream" end time: Dec 23 18:55 中国标准时间
+"seven.rx_stream" time elapsed: 00:00:00
+----------------------------------------------------------
+
+34/50 Testing: seven.rx_stop
+34/50 Test: seven.rx_stop
+Command: "C:/Users/wuzihao/Desktop/Empty_UART/tmp/uart_drivers/uart_seven.exe" "rx_stop"
+Directory: C:/Users/wuzihao/Desktop/Empty_UART/tmp/uart_drivers
+"seven.rx_stop" start time: Dec 23 18:55 中国标准时间
+Output:
+----------------------------------------------------------
+PASS UART0 rx_stop (61 checks)
+<end of output>
+Test time =   0.01 sec
+----------------------------------------------------------
+Test Passed.
+"seven.rx_stop" end time: Dec 23 18:55 中国标准时间
+"seven.rx_stop" time elapsed: 00:00:00
+----------------------------------------------------------
+
+35/50 Testing: seven.rx_error
+35/50 Test: seven.rx_error
+Command: "C:/Users/wuzihao/Desktop/Empty_UART/tmp/uart_drivers/uart_seven.exe" "rx_error"
+Directory: C:/Users/wuzihao/Desktop/Empty_UART/tmp/uart_drivers
+"seven.rx_error" start time: Dec 23 18:55 中国标准时间
+Output:
+----------------------------------------------------------
+PASS UART0 rx_error (87 checks)
+<end of output>
+Test time =   0.01 sec
+----------------------------------------------------------
+Test Passed.
+"seven.rx_error" end time: Dec 23 18:55 中国标准时间
+"seven.rx_error" time elapsed: 00:00:00
+----------------------------------------------------------
+
+36/50 Testing: seven.rx_rollback
+36/50 Test: seven.rx_rollback
+Command: "C:/Users/wuzihao/Desktop/Empty_UART/tmp/uart_drivers/uart_seven.exe" "rx_rollback"
+Directory: C:/Users/wuzihao/Desktop/Empty_UART/tmp/uart_drivers
+"seven.rx_rollback" start time: Dec 23 18:55 中国标准时间
+Output:
+----------------------------------------------------------
+PASS UART0 rx_rollback (57 checks)
+<end of output>
+Test time =   0.02 sec
+----------------------------------------------------------
+Test Passed.
+"seven.rx_rollback" end time: Dec 23 18:55 中国标准时间
+"seven.rx_rollback" time elapsed: 00:00:00
+----------------------------------------------------------
+
+37/50 Testing: seven.rx_probe_error
+37/50 Test: seven.rx_probe_error
+Command: "C:/Users/wuzihao/Desktop/Empty_UART/tmp/uart_drivers/uart_seven.exe" "rx_probe_error"
+Directory: C:/Users/wuzihao/Desktop/Empty_UART/tmp/uart_drivers
+"seven.rx_probe_error" start time: Dec 23 18:55 中国标准时间
+Output:
+----------------------------------------------------------
+PASS UART0 rx_probe_error (50 checks)
+<end of output>
+Test time =   0.01 sec
+----------------------------------------------------------
+Test Passed.
+"seven.rx_probe_error" end time: Dec 23 18:55 中国标准时间
+"seven.rx_probe_error" time elapsed: 00:00:00
+----------------------------------------------------------
+
+38/50 Testing: seven.rx_idle
+38/50 Test: seven.rx_idle
+Command: "C:/Users/wuzihao/Desktop/Empty_UART/tmp/uart_drivers/uart_seven.exe" "rx_idle"
+Directory: C:/Users/wuzihao/Desktop/Empty_UART/tmp/uart_drivers
+"seven.rx_idle" start time: Dec 23 18:55 中国标准时间
+Output:
+----------------------------------------------------------
+PASS UART0 rx_idle (52 checks)
+<end of output>
+Test time =   0.01 sec
+----------------------------------------------------------
+Test Passed.
+"seven.rx_idle" end time: Dec 23 18:55 中国标准时间
+"seven.rx_idle" time elapsed: 00:00:00
+----------------------------------------------------------
+
+39/50 Testing: seven.rx_active
+39/50 Test: seven.rx_active
+Command: "C:/Users/wuzihao/Desktop/Empty_UART/tmp/uart_drivers/uart_seven.exe" "rx_active"
+Directory: C:/Users/wuzihao/Desktop/Empty_UART/tmp/uart_drivers
+"seven.rx_active" start time: Dec 23 18:55 中国标准时间
+Output:
+----------------------------------------------------------
+PASS UART0 rx_active (56 checks)
+<end of output>
+Test time =   0.01 sec
+----------------------------------------------------------
+Test Passed.
+"seven.rx_active" end time: Dec 23 18:55 中国标准时间
+"seven.rx_active" time elapsed: 00:00:00
+----------------------------------------------------------
+
+40/50 Testing: seven.tx_queue
+40/50 Test: seven.tx_queue
+Command: "C:/Users/wuzihao/Desktop/Empty_UART/tmp/uart_drivers/uart_seven.exe" "tx_queue"
+Directory: C:/Users/wuzihao/Desktop/Empty_UART/tmp/uart_drivers
+"seven.tx_queue" start time: Dec 23 18:55 中国标准时间
+Output:
+----------------------------------------------------------
+PASS UART0 tx_queue (83 checks)
+<end of output>
+Test time =   0.01 sec
+----------------------------------------------------------
+Test Passed.
+"seven.tx_queue" end time: Dec 23 18:55 中国标准时间
+"seven.tx_queue" time elapsed: 00:00:00
+----------------------------------------------------------
+
+41/50 Testing: seven.tx_busy
+41/50 Test: seven.tx_busy
+Command: "C:/Users/wuzihao/Desktop/Empty_UART/tmp/uart_drivers/uart_seven.exe" "tx_busy"
+Directory: C:/Users/wuzihao/Desktop/Empty_UART/tmp/uart_drivers
+"seven.tx_busy" start time: Dec 23 18:55 中国标准时间
+Output:
+----------------------------------------------------------
+PASS UART0 tx_busy (64 checks)
+<end of output>
+Test time =   0.01 sec
+----------------------------------------------------------
+Test Passed.
+"seven.tx_busy" end time: Dec 23 18:55 中国标准时间
+"seven.tx_busy" time elapsed: 00:00:00
+----------------------------------------------------------
+
+42/50 Testing: seven.tx_not_ready
+42/50 Test: seven.tx_not_ready
+Command: "C:/Users/wuzihao/Desktop/Empty_UART/tmp/uart_drivers/uart_seven.exe" "tx_not_ready"
+Directory: C:/Users/wuzihao/Desktop/Empty_UART/tmp/uart_drivers
+"seven.tx_not_ready" start time: Dec 23 18:55 中国标准时间
+Output:
+----------------------------------------------------------
+PASS UART0 tx_not_ready (64 checks)
+<end of output>
+Test time =   0.01 sec
+----------------------------------------------------------
+Test Passed.
+"seven.tx_not_ready" end time: Dec 23 18:55 中国标准时间
+"seven.tx_not_ready" time elapsed: 00:00:00
+----------------------------------------------------------
+
+43/50 Testing: seven.tx_finish
+43/50 Test: seven.tx_finish
+Command: "C:/Users/wuzihao/Desktop/Empty_UART/tmp/uart_drivers/uart_seven.exe" "tx_finish"
+Directory: C:/Users/wuzihao/Desktop/Empty_UART/tmp/uart_drivers
+"seven.tx_finish" start time: Dec 23 18:55 中国标准时间
+Output:
+----------------------------------------------------------
+PASS UART0 tx_finish (59 checks)
+<end of output>
+Test time =   0.01 sec
+----------------------------------------------------------
+Test Passed.
+"seven.tx_finish" end time: Dec 23 18:55 中国标准时间
+"seven.tx_finish" time elapsed: 00:00:00
+----------------------------------------------------------
+
+44/50 Testing: seven.tx_abort
+44/50 Test: seven.tx_abort
+Command: "C:/Users/wuzihao/Desktop/Empty_UART/tmp/uart_drivers/uart_seven.exe" "tx_abort"
+Directory: C:/Users/wuzihao/Desktop/Empty_UART/tmp/uart_drivers
+"seven.tx_abort" start time: Dec 23 18:55 中国标准时间
+Output:
+----------------------------------------------------------
+PASS UART0 tx_abort (59 checks)
+<end of output>
+Test time =   0.01 sec
+----------------------------------------------------------
+Test Passed.
+"seven.tx_abort" end time: Dec 23 18:55 中国标准时间
+"seven.tx_abort" time elapsed: 00:00:00
+----------------------------------------------------------
+
+45/50 Testing: seven.tx_release
+45/50 Test: seven.tx_release
+Command: "C:/Users/wuzihao/Desktop/Empty_UART/tmp/uart_drivers/uart_seven.exe" "tx_release"
+Directory: C:/Users/wuzihao/Desktop/Empty_UART/tmp/uart_drivers
+"seven.tx_release" start time: Dec 23 18:55 中国标准时间
+Output:
+----------------------------------------------------------
+PASS UART0 tx_release (47 checks)
+<end of output>
+Test time =   0.01 sec
+----------------------------------------------------------
+Test Passed.
+"seven.tx_release" end time: Dec 23 18:55 中国标准时间
+"seven.tx_release" time elapsed: 00:00:00
+----------------------------------------------------------
+
+46/50 Testing: seven.tx_duplicate
+46/50 Test: seven.tx_duplicate
+Command: "C:/Users/wuzihao/Desktop/Empty_UART/tmp/uart_drivers/uart_seven.exe" "tx_duplicate"
+Directory: C:/Users/wuzihao/Desktop/Empty_UART/tmp/uart_drivers
+"seven.tx_duplicate" start time: Dec 23 18:55 中国标准时间
+Output:
+----------------------------------------------------------
+PASS UART0 tx_duplicate (44 checks)
+<end of output>
+Test time =   0.02 sec
+----------------------------------------------------------
+Test Passed.
+"seven.tx_duplicate" end time: Dec 23 18:55 中国标准时间
+"seven.tx_duplicate" time elapsed: 00:00:00
+----------------------------------------------------------
+
+47/50 Testing: seven.rx_irq
+47/50 Test: seven.rx_irq
+Command: "C:/Users/wuzihao/Desktop/Empty_UART/tmp/uart_drivers/uart_seven.exe" "rx_irq"
+Directory: C:/Users/wuzihao/Desktop/Empty_UART/tmp/uart_drivers
+"seven.rx_irq" start time: Dec 23 18:55 中国标准时间
+Output:
+----------------------------------------------------------
+PASS UART0 rx_irq (55 checks)
+<end of output>
+Test time =   0.01 sec
+----------------------------------------------------------
+Test Passed.
+"seven.rx_irq" end time: Dec 23 18:55 中国标准时间
+"seven.rx_irq" time elapsed: 00:00:00
+----------------------------------------------------------
+
+48/50 Testing: seven.tx_pool
+48/50 Test: seven.tx_pool
+Command: "C:/Users/wuzihao/Desktop/Empty_UART/tmp/uart_drivers/uart_seven.exe" "tx_pool"
+Directory: C:/Users/wuzihao/Desktop/Empty_UART/tmp/uart_drivers
+"seven.tx_pool" start time: Dec 23 18:55 中国标准时间
+Output:
+----------------------------------------------------------
+PASS UART0 tx_pool (42 checks)
+<end of output>
+Test time =   0.01 sec
+----------------------------------------------------------
+Test Passed.
+"seven.tx_pool" end time: Dec 23 18:55 中国标准时间
+"seven.tx_pool" time elapsed: 00:00:00
+----------------------------------------------------------
+
+49/50 Testing: seven.tx_queue_control
+49/50 Test: seven.tx_queue_control
+Command: "C:/Users/wuzihao/Desktop/Empty_UART/tmp/uart_drivers/uart_seven.exe" "tx_queue_control"
+Directory: C:/Users/wuzihao/Desktop/Empty_UART/tmp/uart_drivers
+"seven.tx_queue_control" start time: Dec 23 18:55 中国标准时间
+Output:
+----------------------------------------------------------
+PASS UART0 tx_queue_control (43 checks)
+<end of output>
+Test time =   0.01 sec
+----------------------------------------------------------
+Test Passed.
+"seven.tx_queue_control" end time: Dec 23 18:55 中国标准时间
+"seven.tx_queue_control" time elapsed: 00:00:00
+----------------------------------------------------------
+
+50/50 Testing: seven.tx_queue_storage
+50/50 Test: seven.tx_queue_storage
+Command: "C:/Users/wuzihao/Desktop/Empty_UART/tmp/uart_drivers/uart_seven.exe" "tx_queue_storage"
+Directory: C:/Users/wuzihao/Desktop/Empty_UART/tmp/uart_drivers
+"seven.tx_queue_storage" start time: Dec 23 18:55 中国标准时间
+Output:
+----------------------------------------------------------
+PASS UART0 tx_queue_storage (43 checks)
+<end of output>
+Test time =   0.01 sec
+----------------------------------------------------------
+Test Passed.
+"seven.tx_queue_storage" end time: Dec 23 18:55 中国标准时间
+"seven.tx_queue_storage" time elapsed: 00:00:00
+----------------------------------------------------------
+
+End testing: Dec 23 18:55 中国标准时间

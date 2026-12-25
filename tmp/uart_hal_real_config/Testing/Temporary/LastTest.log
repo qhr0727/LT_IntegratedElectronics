@@ -1,0 +1,47 @@
+Start testing: Dec 23 18:55 中国标准时间
+----------------------------------------------------------
+1/2 Testing: s32k396_uart_registers
+1/2 Test: s32k396_uart_registers
+Command: "D:/pythom_312/python.exe" "-B" "C:/Users/wuzihao/Desktop/Empty_UART/test/s32k396_uart/run.py" "D:/CubeCLT/STM32CubeCLT_1.19.0/GNU-tools-for-STM32/bin/arm-none-eabi-objcopy.exe" "D:/CubeCLT/STM32CubeCLT_1.19.0/GNU-tools-for-STM32/bin/arm-none-eabi-nm.exe" "C:/Users/wuzihao/Desktop/Empty_UART/tmp/uart_hal_real_config/tests/uart_probe" "smoke.py"
+Directory: C:/Users/wuzihao/Desktop/Empty_UART/tmp/uart_hal_real_config/tests
+"s32k396_uart_registers" start time: Dec 23 18:55 中国标准时间
+Output:
+----------------------------------------------------------
+UART0: 9600 Bd, OSR=13, SBR=641, pinmux and IRQ OK
+UART1: 115440 Bd, OSR=21, SBR=33, pinmux and IRQ OK
+UART3: 100000 Bd, OSR=25, SBR=16, pinmux and IRQ OK
+Full duplex, shared IRQs, circular half/reload, TX DMA then line TC OK
+UART idle/framing, simultaneous DMA error and INT, recovery and abort OK
+ACTIVE, changing CITER, stable snapshot and two-stage DMA stop OK
+ACTIVE + ERROR blocked requests, retained buffers and allowed cleanup OK
+Lost DMA/UART IRQ, timeout completion, error priority and subsequent TX OK
+Pinmux, priorities and vectors restored; interrupt TX OK
+PASS: 422 register/API comparisons, S32K396 M7_0 simulation
+<end of output>
+Test time =   0.27 sec
+----------------------------------------------------------
+Test Passed.
+"s32k396_uart_registers" end time: Dec 23 18:55 中国标准时间
+"s32k396_uart_registers" time elapsed: 00:00:00
+----------------------------------------------------------
+
+2/2 Testing: s32k396_uart_freertos
+2/2 Test: s32k396_uart_freertos
+Command: "D:/pythom_312/python.exe" "-B" "C:/Users/wuzihao/Desktop/Empty_UART/test/s32k396_uart/run.py" "D:/CubeCLT/STM32CubeCLT_1.19.0/GNU-tools-for-STM32/bin/arm-none-eabi-objcopy.exe" "D:/CubeCLT/STM32CubeCLT_1.19.0/GNU-tools-for-STM32/bin/arm-none-eabi-nm.exe" "C:/Users/wuzihao/Desktop/Empty_UART/tmp/uart_hal_real_config/tests/uart_integration" "check_init.py"
+Directory: C:/Users/wuzihao/Desktop/Empty_UART/tmp/uart_hal_real_config/tests
+"s32k396_uart_freertos" start time: Dec 23 18:55 中国标准时间
+Output:
+----------------------------------------------------------
+PASS: FreeRTOS 6 tasks, 3 UARTs, RX/TX storage isolation, DMA sections and 7 IRQ vectors
+PASS: RX task consumed 128 bytes and the late 129th byte after IDLE + HALF
+PASS: immediate stop, task cleanup, restart and ACTIVE DMA fault shutdown
+PASS: TX task recovered a lost IRQ, retried a busy abort and returned both blocks
+<end of output>
+Test time =   0.25 sec
+----------------------------------------------------------
+Test Passed.
+"s32k396_uart_freertos" end time: Dec 23 18:55 中国标准时间
+"s32k396_uart_freertos" time elapsed: 00:00:00
+----------------------------------------------------------
+
+End testing: Dec 23 18:55 中国标准时间

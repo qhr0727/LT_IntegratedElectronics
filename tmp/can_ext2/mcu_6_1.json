@@ -1,0 +1,51 @@
+{
+  "utc": "2026-12-23T12:15:50.402769+00:00",
+  "adapter": "zlg",
+  "port": "COM51",
+  "wit_at": false,
+  "wit": null,
+  "count": 256,
+  "window": 1,
+  "seed": "0x403805cc",
+  "request": "0x1021105",
+  "reply": "0x105a102",
+  "elf": "C:\\Users\\wuzihao\\Desktop\\Empty_UART\\build\\Empty_UART_ram.elf",
+  "elf_sha256": "5fa8f625e80a2743fe823db802b02b84ceef812b7ceb49f0615f1c1d1f102f4b",
+  "ok": false,
+  "last": {
+    "rx": 28367,
+    "tx": 28363,
+    "a": 28365,
+    "b": 28365,
+    "d": 28367,
+    "drop": 0,
+    "fail": 0,
+    "err": 1,
+    "off": 0
+  },
+  "before": {
+    "rx": 28120,
+    "tx": 28116,
+    "a": 28118,
+    "b": 28118,
+    "d": 28120,
+    "drop": 0,
+    "fail": 0,
+    "err": 0,
+    "off": 0
+  },
+  "exchange_seconds": 1.3005829000030644,
+  "verified": 256,
+  "delta": {
+    "rx": 247,
+    "tx": 247,
+    "a": 247,
+    "b": 247,
+    "d": 247,
+    "drop": 0,
+    "fail": 0,
+    "err": 1,
+    "off": 0
+  },
+  "error": "ValueError: unexpected counter change: {'rx': 247, 'tx': 247, 'a': 247, 'b': 247, 'd': 247, 'drop': 0, 'fail': 0, 'err': 1, 'off': 0}"
+}

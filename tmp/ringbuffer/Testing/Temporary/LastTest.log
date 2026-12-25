@@ -1,0 +1,20 @@
+Start testing: Dec 23 18:55 中国标准时间
+----------------------------------------------------------
+1/1 Testing: ring_buffer
+1/1 Test: ring_buffer
+Command: "C:/Users/wuzihao/Desktop/Empty_UART/tmp/ringbuffer/ring_buffer_test.exe"
+Directory: C:/Users/wuzihao/Desktop/Empty_UART/tmp/ringbuffer
+"ring_buffer" start time: Dec 23 18:55 中国标准时间
+Output:
+----------------------------------------------------------
+PASS ring_buffer: boundaries, borrowed data and 160000 FIFO model operations
+PASS ring_buffer: 4 MiB SPSC transfer across two threads
+<end of output>
+Test time =   0.04 sec
+----------------------------------------------------------
+Test Passed.
+"ring_buffer" end time: Dec 23 18:55 中国标准时间
+"ring_buffer" time elapsed: 00:00:00
+----------------------------------------------------------
+
+End testing: Dec 23 18:55 中国标准时间

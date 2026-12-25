@@ -1,0 +1,14 @@
+{
+  "utc": "2026-12-23T12:10:30.005914+00:00",
+  "port": "COM51",
+  "baud": 115200,
+  "elf": "build/loopback/Empty_UART_ram.elf",
+  "elf_sha256": "624ceafa8f1ab5288d0e788d5b083d8f4a5e59f0955a82101b0b395dd473ccd8",
+  "debugger_detached": true,
+  "lines": [
+    "CAN0 LOOP ready=1 rx=128 tx=129 a=64 b=64 d=128 drop=0 fail=0 err=0 off=0",
+    "CAN0 LOOP ready=1 rx=128 tx=129 a=64 b=64 d=128 drop=0 fail=0 err=0 off=0",
+    "CAN0 LOOP ready=1 rx=128 tx=129 a=64 b=64 d=128 drop=0 fail=0 err=0 off=0"
+  ],
+  "ok": true
+}

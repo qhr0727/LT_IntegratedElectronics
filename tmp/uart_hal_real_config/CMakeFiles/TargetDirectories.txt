@@ -1,0 +1,12 @@
+C:/Users/wuzihao/Desktop/Empty_UART/tmp/uart_hal_real_config/CMakeFiles/s32k396_hal.dir
+C:/Users/wuzihao/Desktop/Empty_UART/tmp/uart_hal_real_config/CMakeFiles/s32k396_freertos.dir
+C:/Users/wuzihao/Desktop/Empty_UART/tmp/uart_hal_real_config/CMakeFiles/s32k396_ringbuffer.dir
+C:/Users/wuzihao/Desktop/Empty_UART/tmp/uart_hal_real_config/CMakeFiles/s32k396_uart.dir
+C:/Users/wuzihao/Desktop/Empty_UART/tmp/uart_hal_real_config/CMakeFiles/test.dir
+C:/Users/wuzihao/Desktop/Empty_UART/tmp/uart_hal_real_config/CMakeFiles/edit_cache.dir
+C:/Users/wuzihao/Desktop/Empty_UART/tmp/uart_hal_real_config/CMakeFiles/rebuild_cache.dir
+C:/Users/wuzihao/Desktop/Empty_UART/tmp/uart_hal_real_config/tests/CMakeFiles/uart_probe.dir
+C:/Users/wuzihao/Desktop/Empty_UART/tmp/uart_hal_real_config/tests/CMakeFiles/uart_integration.dir
+C:/Users/wuzihao/Desktop/Empty_UART/tmp/uart_hal_real_config/tests/CMakeFiles/test.dir
+C:/Users/wuzihao/Desktop/Empty_UART/tmp/uart_hal_real_config/tests/CMakeFiles/edit_cache.dir
+C:/Users/wuzihao/Desktop/Empty_UART/tmp/uart_hal_real_config/tests/CMakeFiles/rebuild_cache.dir

@@ -1,0 +1,14 @@
+{
+  "utc": "2026-12-23T12:11:30.549088+00:00",
+  "port": "COM51",
+  "baud": 115200,
+  "elf": "build/Empty_UART_ram.elf",
+  "elf_sha256": "5fa8f625e80a2743fe823db802b02b84ceef812b7ceb49f0615f1c1d1f102f4b",
+  "debugger_detached": true,
+  "lines": [
+    "CAN0 EXT ready=1 rx=0 tx=0 a=0 b=0 d=0 drop=0 fail=0 err=0 off=0",
+    "CAN0 EXT ready=1 rx=0 tx=0 a=0 b=0 d=0 drop=0 fail=0 err=0 off=0",
+    "CAN0 EXT ready=1 rx=0 tx=0 a=0 b=0 d=0 drop=0 fail=0 err=0 off=0"
+  ],
+  "ok": true
+}

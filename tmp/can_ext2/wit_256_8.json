@@ -1,0 +1,37 @@
+{
+  "utc": "2026-12-23T12:12:25.370548+00:00",
+  "adapter": "wit",
+  "port": "COM51",
+  "wit": "COM61",
+  "count": 256,
+  "window": 8,
+  "seed": "0x2396511",
+  "request": "0x1021105",
+  "reply": "0x105a102",
+  "elf": "C:\\Users\\wuzihao\\Desktop\\Empty_UART\\build\\Empty_UART_ram.elf",
+  "elf_sha256": "5fa8f625e80a2743fe823db802b02b84ceef812b7ceb49f0615f1c1d1f102f4b",
+  "ok": false,
+  "last": {
+    "rx": 3,
+    "tx": 3,
+    "a": 3,
+    "b": 3,
+    "d": 3,
+    "drop": 0,
+    "fail": 0,
+    "err": 0,
+    "off": 0
+  },
+  "before": {
+    "rx": 3,
+    "tx": 3,
+    "a": 3,
+    "b": 3,
+    "d": 3,
+    "drop": 0,
+    "fail": 0,
+    "err": 0,
+    "off": 0
+  },
+  "error": "ValueError: WIT invalid or duplicate at #124: 4154082d081408007dd04101662cb90d0a"
+}

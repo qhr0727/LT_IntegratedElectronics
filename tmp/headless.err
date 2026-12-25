@@ -1,0 +1,77 @@
+SLF4J: No SLF4J providers were found.
+SLF4J: Defaulting to no-operation (NOP) logger implementation
+SLF4J: See https://www.slf4j.org/codes.html#noProviders for further details.
+Managed Build system manifest file error: Duplicate identifier gnu.c.compiler.option.debugging.sanitaddress for element type Option.
+
+Managed Build system manifest file error: Duplicate identifier gnu.c.compiler.option.debugging.sanitpointers for element type Option.
+
+Managed Build system manifest file error: Duplicate identifier gnu.c.compiler.option.debugging.sanitaddress for element type Option.
+
+Managed Build system manifest file error: Duplicate identifier gnu.c.compiler.option.debugging.sanitpointers for element type Option.
+
+Managed Build system manifest file error: Duplicate identifier gnu.c.compiler.option.debugging.sanitaddress for element type Option.
+
+Managed Build system manifest file error: Duplicate identifier gnu.c.compiler.option.debugging.sanitpointers for element type Option.
+
+Managed Build system manifest file error: Duplicate identifier gnu.c.compiler.option.debugging.sanitthread for element type Option.
+
+Managed Build system manifest file error: Duplicate identifier gnu.c.compiler.option.debugging.sanitleak for element type Option.
+
+Managed Build system manifest file error: Duplicate identifier gnu.c.compiler.option.debugging.sanitaddress for element type Option.
+
+Managed Build system manifest file error: Duplicate identifier gnu.c.compiler.option.debugging.sanitpointers for element type Option.
+
+Managed Build system manifest file error: Duplicate identifier gnu.c.compiler.option.debugging.sanitthread for element type Option.
+
+Managed Build system manifest file error: Duplicate identifier gnu.c.compiler.option.debugging.sanitleak for element type Option.
+
+Managed Build system manifest file error: Duplicate identifier gnu.cpp.compiler.option.debugging.sanitaddress for element type Option.
+
+Managed Build system manifest file error: Duplicate identifier gnu.cpp.compiler.option.debugging.sanitpointers for element type Option.
+
+Managed Build system manifest file error: Duplicate identifier gnu.cpp.compiler.option.debugging.sanitthread for element type Option.
+
+Managed Build system manifest file error: Duplicate identifier gnu.cpp.compiler.option.debugging.sanitleak for element type Option.
+
+Managed Build system manifest file error: Unable to resolve the category identifier gnu.c.compiler.category.debug in the option gnu.c.compiler.option.debugging.sanitaddress.
+
+Managed Build system manifest file error: Unable to resolve the category identifier gnu.c.compiler.category.debug in the option gnu.c.compiler.option.debugging.sanitpointers.
+
+Managed Build system manifest file error: Unable to resolve the superClass identifier ghs.managedmake.arm64.executable.toolchain in the toolChain com.nxp.s32ds.cle.arm.mbs.arm64.ghs.toolchain.debug.
+
+Managed Build system manifest file error: Unable to resolve the superClass identifier ghs.managedmake.arm64.executable.toolchain in the toolChain com.nxp.s32ds.cle.arm.mbs.arm64.ghs.toolchain.release.
+
+Managed Build system manifest file error: Unable to resolve the superClass identifier ghs.managedmake.arm64.executable.toolchain in the toolChain com.nxp.s32ds.cle.arm.mbs.arm64.ghs.toolchain.debug.ram.
+
+Managed Build system manifest file error: Unable to resolve the superClass identifier ghs.managedmake.arm64.executable.toolchain in the toolChain com.nxp.s32ds.cle.arm.mbs.arm64.ghs.toolchain.release.ram.
+
+Managed Build system manifest file error: Unable to resolve the superClass identifier ghs.managedmake.arm64.static_library.toolchain in the toolChain com.nxp.s32ds.cle.arm.mbs.arm64.ghs.toolchain.debug.lib.
+
+Managed Build system manifest file error: Unable to resolve the superClass identifier ghs.managedmake.arm64.static_library.toolchain in the toolChain com.nxp.s32ds.cle.arm.mbs.arm64.ghs.toolchain.release.lib.
+
+Managed Build system manifest file error: Unable to resolve the superClass identifier ghs.managedmake.arm.executable.toolchain in the toolChain com.nxp.s32ds.cle.arm.mbs.ghs.toolchain.debug.
+
+Managed Build system manifest file error: Unable to resolve the superClass identifier ghs.managedmake.arm.executable.toolchain in the toolChain com.nxp.s32ds.cle.arm.mbs.ghs.toolchain.release.
+
+Managed Build system manifest file error: Unable to resolve the superClass identifier ghs.managedmake.arm.executable.toolchain in the toolChain com.nxp.s32ds.cle.arm.mbs.ghs.toolchain.debug.ram.
+
+Managed Build system manifest file error: Unable to resolve the superClass identifier ghs.managedmake.arm.executable.toolchain in the toolChain com.nxp.s32ds.cle.arm.mbs.ghs.toolchain.release.ram.
+
+Managed Build system manifest file error: Unable to resolve the superClass identifier ghs.managedmake.arm.static_library.toolchain in the toolChain com.nxp.s32ds.cle.arm.mbs.ghs.toolchain.debug.lib.
+
+Managed Build system manifest file error: Unable to resolve the superClass identifier ghs.managedmake.arm.static_library.toolchain in the toolChain com.nxp.s32ds.cle.arm.mbs.ghs.toolchain.release.lib.
+
+Managed Build system manifest file error: Unable to resolve the category identifier gnu.c.compiler.category.debug in the option gnu.c.compiler.option.debugging.sanitaddress.
+
+Managed Build system manifest file error: Unable to resolve the category identifier gnu.c.compiler.category.debug in the option gnu.c.compiler.option.debugging.sanitpointers.
+
+Managed Build system manifest file error: Unable to resolve the category identifier gnu.c.compiler.category.debug in the option gnu.c.compiler.option.debugging.sanitthread.
+
+Managed Build system manifest file error: Unable to resolve the category identifier gnu.c.compiler.category.debug in the option gnu.c.compiler.option.debugging.sanitleak.
+
+Marker [on: /Empty_UART, id: 0, type: org.eclipse.cdt.core.problem, attributes: [charEnd: -1, charStart: -1, lineNumber: 0, location:  , message: Ld error: undefined reference to `Dma_Mux_Ip_Init', problem.variable: C:\Users\wuzihao\Desktop\Empty_UART\Debug_FLASH/../RTD/src/CDD_Rm_Ipw.c:754, severity: 2], created: 2026/12/23 下午6:24]
+Marker [on: /Empty_UART, id: 1, type: org.eclipse.cdt.core.problem, attributes: [charEnd: -1, charStart: -1, lineNumber: 0, location:  , message: Ld error: undefined reference to `Dma_Ip_ConvertLogicChToHwCh', problem.variable: C:\Users\wuzihao\Desktop\Empty_UART\Debug_FLASH/../RTD/include/Dma_Ip_Hwv3_AccessInline.h:594, severity: 2], created: 2026/12/23 下午6:24]
+Marker [on: /Empty_UART, id: 5, type: org.eclipse.cdt.core.problem, attributes: [charEnd: -1, charStart: -1, lineNumber: 0, location:  , message: Ld error: undefined reference to `Dma_Ip_SetLogicChannelTransferList', problem.variable: C:\Users\wuzihao\Desktop\Empty_UART\Debug_FLASH/../RTD/src/Lpspi_Ip.c:1305, severity: 2], created: 2026/12/23 下午6:24]
+Marker [on: /Empty_UART, id: 8, type: org.eclipse.cdt.core.problem, attributes: [charEnd: -1, charStart: -1, lineNumber: 0, location:  , message: Ld error: undefined reference to `Dma_Ip_SetLogicChannelCommand', problem.variable: c:/users/wuzihao/desktop/empty_uart/toolchain/nxp/gcc-10.2-arm32-eabi-b1728/bin/../lib/gcc/arm-none-eabi/10.2.0/../../../../arm-none-eabi/bin/real-ld.exe: C:\Users\wuzihao\Desktop\Empty_UART\Debug_FLASH/../RTD/src/Lpspi_Ip.c:1551, severity: 2], created: 2026/12/23 下午6:24]
+Marker [on: /Empty_UART, id: 17, type: org.eclipse.cdt.core.problem, attributes: [charEnd: -1, charStart: -1, lineNumber: 0, location:  , message: Ld error: undefined reference to `Dma_Ip_GetLogicChannelStatus', problem.variable: C:\Users\wuzihao\Desktop\Empty_UART\Debug_FLASH/../RTD/src/Lpspi_Ip.c:3790, severity: 2], created: 2026/12/23 下午6:24]
+Marker [on: /Empty_UART, id: 25, type: org.eclipse.cdt.core.problem, attributes: [charEnd: -1, charStart: -1, lineNumber: 0, location:  , message: make: *** [makefile:61: Empty_UART.elf] Error 1, problem.variable: , severity: 2], created: 2026/12/23 下午6:24]

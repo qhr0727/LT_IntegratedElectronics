@@ -1,0 +1,19 @@
+
+P&E GDB Server for Arm(R) devices, Version 10.02.00.00
+Copyright 2025, P&E Microcomputer Systems Inc, All rights reserved
+
+Loading library D:\S32_Design_Studio\eclipse\plugins\com.pemicro.debug.gdbjtag.pne_6.1.8.202603121731\win32\gdi\unit_ngs_arm_internal.dll ... Done.
+
+Command line arguments: -startserver -device=NXP_S32K3xx_S32K396LS -interface=USBMULTILINK -port=PEM4F7FCF -usejtag -speed=1000 -corenum=1 -serverport=7254 -gdbmiport=6254 -singlesession -kernel=none 
+Device selected is NXP_S32K3xx_S32K396LS
+User Specified Hardware Selection : Interface=USBMULTILINK and Port=PEM4F7FCF
+Connecting to target.
+Unable to load libusb0.dll 
+Error opening selected communication interface 
+Error - Port not found. 
+ 
+Unable to initialize PEDebug. 
+
+PEmicro GDB Launch Failure : The GDB Server was not able to establish a connection to the target processor. Please check your connections and power. Verify that the launch settings in the Debug Configuration are accurate. (E54431355)
+
+Target Disconnected.

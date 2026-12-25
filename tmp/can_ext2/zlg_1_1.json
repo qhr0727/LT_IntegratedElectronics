@@ -1,0 +1,60 @@
+{
+  "utc": "2026-12-23T12:11:43.349582+00:00",
+  "adapter": "zlg",
+  "port": "COM51",
+  "wit": null,
+  "count": 1,
+  "window": 1,
+  "seed": "0x3220151",
+  "request": "0x1021105",
+  "reply": "0x105a102",
+  "elf": "C:\\Users\\wuzihao\\Desktop\\Empty_UART\\build\\Empty_UART_ram.elf",
+  "elf_sha256": "5fa8f625e80a2743fe823db802b02b84ceef812b7ceb49f0615f1c1d1f102f4b",
+  "ok": true,
+  "last": {
+    "rx": 1,
+    "tx": 1,
+    "a": 1,
+    "b": 1,
+    "d": 1,
+    "drop": 0,
+    "fail": 0,
+    "err": 0,
+    "off": 0
+  },
+  "before": {
+    "rx": 0,
+    "tx": 0,
+    "a": 0,
+    "b": 0,
+    "d": 0,
+    "drop": 0,
+    "fail": 0,
+    "err": 0,
+    "off": 0
+  },
+  "exchange_seconds": 0.004465300007723272,
+  "verified": 1,
+  "delta": {
+    "rx": 1,
+    "tx": 1,
+    "a": 1,
+    "b": 1,
+    "d": 1,
+    "drop": 0,
+    "fail": 0,
+    "err": 0,
+    "off": 0
+  },
+  "after": {
+    "rx": 1,
+    "tx": 1,
+    "a": 1,
+    "b": 1,
+    "d": 1,
+    "drop": 0,
+    "fail": 0,
+    "err": 0,
+    "off": 0
+  }
+}

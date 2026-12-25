@@ -1,0 +1,1118 @@
+Cleaning All Projects...
+18:25:05 **** Clean-only build of configuration Debug_FLASH for project Empty_UART ****
+make -j16 clean 
+rm -rf ./*
+ 
+
+18:25:05 Build Finished. 0 errors, 0 warnings. (took 437ms)
+
+Building All Projects...
+18:25:07 **** Build of configuration Debug_FLASH for project Empty_UART ****
+make -j16 all 
+Building file: ../src/main.c
+Building file: ../generate/src/Axbs_Ip_PBcfg.c
+Building file: ../generate/src/Bist_Cfg.c
+Invoking: Standard S32DS C Compiler
+arm-none-eabi-gcc "@src/main.args" -MMD -MP -MF"src/main.d" -MT"src/main.o" -o "src/main.o" "../src/main.c"
+Invoking: Standard S32DS C Compiler
+arm-none-eabi-gcc "@generate/src/Axbs_Ip_PBcfg.args" -MMD -MP -MF"generate/src/Bist_Cfg.d" -MT"generate/src/Bist_Cfg.o" -o "generate/src/Bist_Cfg.o" "../generate/src/Bist_Cfg.c"
+Invoking: Standard S32DS C Compiler
+arm-none-eabi-gcc "@generate/src/Axbs_Ip_PBcfg.args" -MMD -MP -MF"generate/src/Axbs_Ip_PBcfg.d" -MT"generate/src/Axbs_Ip_PBcfg.o" -o "generate/src/Axbs_Ip_PBcfg.o" "../generate/src/Axbs_Ip_PBcfg.c"
+Building file: ../generate/src/C40_Ip_Cfg.c
+Invoking: Standard S32DS C Compiler
+arm-none-eabi-gcc "@generate/src/Axbs_Ip_PBcfg.args" -MMD -MP -MF"generate/src/C40_Ip_Cfg.d" -MT"generate/src/C40_Ip_Cfg.o" -o "generate/src/C40_Ip_Cfg.o" "../generate/src/C40_Ip_Cfg.c"
+Building file: ../generate/src/CDD_Rm_Cfg.c
+Invoking: Standard S32DS C Compiler
+arm-none-eabi-gcc "@generate/src/Axbs_Ip_PBcfg.args" -MMD -MP -MF"generate/src/CDD_Rm_Cfg.d" -MT"generate/src/CDD_Rm_Cfg.o" -o "generate/src/CDD_Rm_Cfg.o" "../generate/src/CDD_Rm_Cfg.c"
+Building file: ../generate/src/CDD_Rm_Ipw_PBcfg.c
+Finished building: ../generate/src/Bist_Cfg.c
+Invoking: Standard S32DS C Compiler
+arm-none-eabi-gcc "@generate/src/Axbs_Ip_PBcfg.args" -MMD -MP -MF"generate/src/CDD_Rm_Ipw_PBcfg.d" -MT"generate/src/CDD_Rm_Ipw_PBcfg.o" -o "generate/src/CDD_Rm_Ipw_PBcfg.o" "../generate/src/CDD_Rm_Ipw_PBcfg.c"
+Finished building: ../generate/src/Axbs_Ip_PBcfg.c
+ 
+ 
+Building file: ../generate/src/CDD_Rm_PBcfg.c
+Building file: ../generate/src/Clock_Ip_Cfg.c
+Finished building: ../src/main.c
+Invoking: Standard S32DS C Compiler
+arm-none-eabi-gcc "@generate/src/Axbs_Ip_PBcfg.args" -MMD -MP -MF"generate/src/Clock_Ip_Cfg.d" -MT"generate/src/Clock_Ip_Cfg.o" -o "generate/src/Clock_Ip_Cfg.o" "../generate/src/Clock_Ip_Cfg.c"
+ 
+Finished building: ../generate/src/CDD_Rm_Cfg.c
+Invoking: Standard S32DS C Compiler
+arm-none-eabi-gcc "@generate/src/Axbs_Ip_PBcfg.args" -MMD -MP -MF"generate/src/CDD_Rm_PBcfg.d" -MT"generate/src/CDD_Rm_PBcfg.o" -o "generate/src/CDD_Rm_PBcfg.o" "../generate/src/CDD_Rm_PBcfg.c"
+ 
+Finished building: ../generate/src/C40_Ip_Cfg.c
+Finished building: ../generate/src/CDD_Rm_Ipw_PBcfg.c
+ 
+ 
+Building file: ../generate/src/Dma_Ip_Cfg.c
+Building file: ../generate/src/Dma_Mux_Ip_PBcfg.c
+Invoking: Standard S32DS C Compiler
+arm-none-eabi-gcc "@generate/src/Axbs_Ip_PBcfg.args" -MMD -MP -MF"generate/src/Dma_Ip_Cfg.d" -MT"generate/src/Dma_Ip_Cfg.o" -o "generate/src/Dma_Ip_Cfg.o" "../generate/src/Dma_Ip_Cfg.c"
+Invoking: Standard S32DS C Compiler
+arm-none-eabi-gcc "@generate/src/Axbs_Ip_PBcfg.args" -MMD -MP -MF"generate/src/Dma_Mux_Ip_PBcfg.d" -MT"generate/src/Dma_Mux_Ip_PBcfg.o" -o "generate/src/Dma_Mux_Ip_PBcfg.o" "../generate/src/Dma_Mux_Ip_PBcfg.c"
+Building file: ../generate/src/FlexCAN_Ip_Sa_PBcfg.c
+Building file: ../generate/src/Igf_Port_Ip_Cfg.c
+Building file: ../generate/src/Lpspi_Ip_Sa_PBcfg.c
+Invoking: Standard S32DS C Compiler
+arm-none-eabi-gcc "@generate/src/Axbs_Ip_PBcfg.args" -MMD -MP -MF"generate/src/FlexCAN_Ip_Sa_PBcfg.d" -MT"generate/src/FlexCAN_Ip_Sa_PBcfg.o" -o "generate/src/FlexCAN_Ip_Sa_PBcfg.o" "../generate/src/FlexCAN_Ip_Sa_PBcfg.c"
+Finished building: ../generate/src/CDD_Rm_PBcfg.c
+Finished building: ../generate/src/Clock_Ip_Cfg.c
+ 
+ 
+Finished building: ../generate/src/Dma_Mux_Ip_PBcfg.c
+Invoking: Standard S32DS C Compiler
+arm-none-eabi-gcc "@generate/src/Axbs_Ip_PBcfg.args" -MMD -MP -MF"generate/src/Igf_Port_Ip_Cfg.d" -MT"generate/src/Igf_Port_Ip_Cfg.o" -o "generate/src/Igf_Port_Ip_Cfg.o" "../generate/src/Igf_Port_Ip_Cfg.c"
+ 
+Invoking: Standard S32DS C Compiler
+Building file: ../generate/src/Mscm_Ip_PBcfg.c
+Finished building: ../generate/src/FlexCAN_Ip_Sa_PBcfg.c
+Invoking: Standard S32DS C Compiler
+arm-none-eabi-gcc "@generate/src/Axbs_Ip_PBcfg.args" -MMD -MP -MF"generate/src/Mscm_Ip_PBcfg.d" -MT"generate/src/Mscm_Ip_PBcfg.o" -o "generate/src/Mscm_Ip_PBcfg.o" "../generate/src/Mscm_Ip_PBcfg.c"
+ 
+arm-none-eabi-gcc "@generate/src/Axbs_Ip_PBcfg.args" -MMD -MP -MF"generate/src/Lpspi_Ip_Sa_PBcfg.d" -MT"generate/src/Lpspi_Ip_Sa_PBcfg.o" -o "generate/src/Lpspi_Ip_Sa_PBcfg.o" "../generate/src/Lpspi_Ip_Sa_PBcfg.c"
+Building file: ../generate/src/OsIf_Cfg.c
+Building file: ../generate/src/Pflash_Ip_Cfg.c
+Invoking: Standard S32DS C Compiler
+arm-none-eabi-gcc "@generate/src/Axbs_Ip_PBcfg.args" -MMD -MP -MF"generate/src/OsIf_Cfg.d" -MT"generate/src/OsIf_Cfg.o" -o "generate/src/OsIf_Cfg.o" "../generate/src/OsIf_Cfg.c"
+Invoking: Standard S32DS C Compiler
+arm-none-eabi-gcc "@generate/src/Axbs_Ip_PBcfg.args" -MMD -MP -MF"generate/src/Pflash_Ip_Cfg.d" -MT"generate/src/Pflash_Ip_Cfg.o" -o "generate/src/Pflash_Ip_Cfg.o" "../generate/src/Pflash_Ip_Cfg.c"
+Finished building: ../generate/src/Dma_Ip_Cfg.c
+ 
+Finished building: ../generate/src/Igf_Port_Ip_Cfg.c
+Finished building: ../generate/src/Mscm_Ip_PBcfg.c
+Building file: ../generate/src/Pflash_Ip_PBcfg.c
+ 
+Invoking: Standard S32DS C Compiler
+arm-none-eabi-gcc "@generate/src/Axbs_Ip_PBcfg.args" -MMD -MP -MF"generate/src/Pflash_Ip_PBcfg.d" -MT"generate/src/Pflash_Ip_PBcfg.o" -o "generate/src/Pflash_Ip_PBcfg.o" "../generate/src/Pflash_Ip_PBcfg.c"
+ 
+Finished building: ../generate/src/Pflash_Ip_Cfg.c
+Building file: ../generate/src/Pit_Ip_SA_PBcfg.c
+ 
+Finished building: ../generate/src/OsIf_Cfg.c
+Invoking: Standard S32DS C Compiler
+Building file: ../generate/src/Power_Ip_Cfg.c
+ 
+Invoking: Standard S32DS C Compiler
+arm-none-eabi-gcc "@generate/src/Axbs_Ip_PBcfg.args" -MMD -MP -MF"generate/src/Power_Ip_Cfg.d" -MT"generate/src/Power_Ip_Cfg.o" -o "generate/src/Power_Ip_Cfg.o" "../generate/src/Power_Ip_Cfg.c"
+Finished building: ../generate/src/Pflash_Ip_PBcfg.c
+ 
+arm-none-eabi-gcc "@generate/src/Axbs_Ip_PBcfg.args" -MMD -MP -MF"generate/src/Pit_Ip_SA_PBcfg.d" -MT"generate/src/Pit_Ip_SA_PBcfg.o" -o "generate/src/Pit_Ip_SA_PBcfg.o" "../generate/src/Pit_Ip_SA_PBcfg.c"
+Finished building: ../generate/src/Lpspi_Ip_Sa_PBcfg.c
+ 
+Building file: ../generate/src/Power_Ip_PBcfg.c
+Building file: ../generate/src/Rtc_Ip_SA_PBcfg.c
+Invoking: Standard S32DS C Compiler
+arm-none-eabi-gcc "@generate/src/Axbs_Ip_PBcfg.args" -MMD -MP -MF"generate/src/Power_Ip_PBcfg.d" -MT"generate/src/Power_Ip_PBcfg.o" -o "generate/src/Power_Ip_PBcfg.o" "../generate/src/Power_Ip_PBcfg.c"
+Invoking: Standard S32DS C Compiler
+arm-none-eabi-gcc "@generate/src/Axbs_Ip_PBcfg.args" -MMD -MP -MF"generate/src/Rtc_Ip_SA_PBcfg.d" -MT"generate/src/Rtc_Ip_SA_PBcfg.o" -o "generate/src/Rtc_Ip_SA_PBcfg.o" "../generate/src/Rtc_Ip_SA_PBcfg.c"
+Building file: ../generate/src/SafetyBase_Cfg.c
+Finished building: ../generate/src/Power_Ip_Cfg.c
+Invoking: Standard S32DS C Compiler
+Finished building: ../generate/src/Pit_Ip_SA_PBcfg.c
+ 
+arm-none-eabi-gcc "@generate/src/Axbs_Ip_PBcfg.args" -MMD -MP -MF"generate/src/SafetyBase_Cfg.d" -MT"generate/src/SafetyBase_Cfg.o" -o "generate/src/SafetyBase_Cfg.o" "../generate/src/SafetyBase_Cfg.c"
+ 
+Building file: ../generate/src/Sdadc_Ip_PBcfg.c
+Building file: ../generate/src/Siul2_Icu_Ip_SA_PBcfg.c
+Finished building: ../generate/src/Rtc_Ip_SA_PBcfg.c
+Invoking: Standard S32DS C Compiler
+arm-none-eabi-gcc "@generate/src/Axbs_Ip_PBcfg.args" -MMD -MP -MF"generate/src/Siul2_Icu_Ip_SA_PBcfg.d" -MT"generate/src/Siul2_Icu_Ip_SA_PBcfg.o" -o "generate/src/Siul2_Icu_Ip_SA_PBcfg.o" "../generate/src/Siul2_Icu_Ip_SA_PBcfg.c"
+ 
+Invoking: Standard S32DS C Compiler
+arm-none-eabi-gcc "@generate/src/Axbs_Ip_PBcfg.args" -MMD -MP -MF"generate/src/Sdadc_Ip_PBcfg.d" -MT"generate/src/Sdadc_Ip_PBcfg.o" -o "generate/src/Sdadc_Ip_PBcfg.o" "../generate/src/Sdadc_Ip_PBcfg.c"
+Finished building: ../generate/src/Power_Ip_PBcfg.c
+ 
+Building file: ../generate/src/Stm_Ip_SA_PBcfg.c
+Building file: ../generate/src/Swt_Ip_PBcfg.c
+Invoking: Standard S32DS C Compiler
+arm-none-eabi-gcc "@generate/src/Axbs_Ip_PBcfg.args" -MMD -MP -MF"generate/src/Stm_Ip_SA_PBcfg.d" -MT"generate/src/Stm_Ip_SA_PBcfg.o" -o "generate/src/Stm_Ip_SA_PBcfg.o" "../generate/src/Stm_Ip_SA_PBcfg.c"
+Invoking: Standard S32DS C Compiler
+arm-none-eabi-gcc "@generate/src/Axbs_Ip_PBcfg.args" -MMD -MP -MF"generate/src/Swt_Ip_PBcfg.d" -MT"generate/src/Swt_Ip_PBcfg.o" -o "generate/src/Swt_Ip_PBcfg.o" "../generate/src/Swt_Ip_PBcfg.c"
+Building file: ../generate/src/Trgmux_Ip_Cfg.c
+Finished building: ../generate/src/Siul2_Icu_Ip_SA_PBcfg.c
+Invoking: Standard S32DS C Compiler
+arm-none-eabi-gcc "@generate/src/Axbs_Ip_PBcfg.args" -MMD -MP -MF"generate/src/Trgmux_Ip_Cfg.d" -MT"generate/src/Trgmux_Ip_Cfg.o" -o "generate/src/Trgmux_Ip_Cfg.o" "../generate/src/Trgmux_Ip_Cfg.c"
+ 
+Finished building: ../generate/src/Sdadc_Ip_PBcfg.c
+Building file: ../generate/src/Trgmux_Ip_Sa_PBcfg.c
+Building file: ../generate/src/Virt_Wrapper_Ip_PBcfg.c
+Finished building: ../generate/src/Stm_Ip_SA_PBcfg.c
+Finished building: ../generate/src/Swt_Ip_PBcfg.c
+ 
+ 
+Invoking: Standard S32DS C Compiler
+arm-none-eabi-gcc "@generate/src/Axbs_Ip_PBcfg.args" -MMD -MP -MF"generate/src/Virt_Wrapper_Ip_PBcfg.d" -MT"generate/src/Virt_Wrapper_Ip_PBcfg.o" -o "generate/src/Virt_Wrapper_Ip_PBcfg.o" "../generate/src/Virt_Wrapper_Ip_PBcfg.c"
+Invoking: Standard S32DS C Compiler
+arm-none-eabi-gcc "@generate/src/Axbs_Ip_PBcfg.args" -MMD -MP -MF"generate/src/Trgmux_Ip_Sa_PBcfg.d" -MT"generate/src/Trgmux_Ip_Sa_PBcfg.o" -o "generate/src/Trgmux_Ip_Sa_PBcfg.o" "../generate/src/Trgmux_Ip_Sa_PBcfg.c"
+Finished building: ../generate/src/Trgmux_Ip_Cfg.c
+ 
+Building file: ../generate/src/Xbic_Ip_PBcfg.c
+ 
+Invoking: Standard S32DS C Compiler
+arm-none-eabi-gcc "@generate/src/Axbs_Ip_PBcfg.args" -MMD -MP -MF"generate/src/Xbic_Ip_PBcfg.d" -MT"generate/src/Xbic_Ip_PBcfg.o" -o "generate/src/Xbic_Ip_PBcfg.o" "../generate/src/Xbic_Ip_PBcfg.c"
+Building file: ../generate/src/Xrdc_Ip_Cfg.c
+Finished building: ../generate/src/SafetyBase_Cfg.c
+Finished building: ../generate/src/Virt_Wrapper_Ip_PBcfg.c
+ 
+ 
+Finished building: ../generate/src/Trgmux_Ip_Sa_PBcfg.c
+Invoking: Standard S32DS C Compiler
+arm-none-eabi-gcc "@generate/src/Axbs_Ip_PBcfg.args" -MMD -MP -MF"generate/src/Xrdc_Ip_Cfg.d" -MT"generate/src/Xrdc_Ip_Cfg.o" -o "generate/src/Xrdc_Ip_Cfg.o" "../generate/src/Xrdc_Ip_Cfg.c"
+ 
+Building file: ../generate/src/Xrdc_Ip_PBcfg.c
+Finished building: ../generate/src/Xbic_Ip_PBcfg.c
+Invoking: Standard S32DS C Compiler
+arm-none-eabi-gcc "@generate/src/Axbs_Ip_PBcfg.args" -MMD -MP -MF"generate/src/Xrdc_Ip_PBcfg.d" -MT"generate/src/Xrdc_Ip_PBcfg.o" -o "generate/src/Xrdc_Ip_PBcfg.o" "../generate/src/Xrdc_Ip_PBcfg.c"
+ 
+Building file: ../generate/src/eMcem_Cfg.c
+Building file: ../drivers/uart/tx/uart_tx.c
+Invoking: Standard S32DS C Compiler
+Invoking: Standard S32DS C Compiler
+arm-none-eabi-gcc "@drivers/uart/tx/uart_tx.args" -MMD -MP -MF"drivers/uart/tx/uart_tx.d" -MT"drivers/uart/tx/uart_tx.o" -o "drivers/uart/tx/uart_tx.o" "../drivers/uart/tx/uart_tx.c"
+Finished building: ../generate/src/Xrdc_Ip_Cfg.c
+arm-none-eabi-gcc "@generate/src/Axbs_Ip_PBcfg.args" -MMD -MP -MF"generate/src/eMcem_Cfg.d" -MT"generate/src/eMcem_Cfg.o" -o "generate/src/eMcem_Cfg.o" "../generate/src/eMcem_Cfg.c"
+ 
+Building file: ../drivers/uart/rx/uart_rx.c
+Finished building: ../generate/src/Xrdc_Ip_PBcfg.c
+Invoking: Standard S32DS C Compiler
+arm-none-eabi-gcc "@drivers/uart/rx/uart_rx.args" -MMD -MP -MF"drivers/uart/rx/uart_rx.d" -MT"drivers/uart/rx/uart_rx.o" -o "drivers/uart/rx/uart_rx.o" "../drivers/uart/rx/uart_rx.c"
+ 
+Building file: ../drivers/uart/rx/uart_rx_backend.c
+Building file: ../drivers/uart/rx/uart_rx_frontend.c
+Invoking: Standard S32DS C Compiler
+Invoking: Standard S32DS C Compiler
+arm-none-eabi-gcc "@drivers/uart/rx/uart_rx.args" -MMD -MP -MF"drivers/uart/rx/uart_rx_frontend.d" -MT"drivers/uart/rx/uart_rx_frontend.o" -o "drivers/uart/rx/uart_rx_frontend.o" "../drivers/uart/rx/uart_rx_frontend.c"
+Finished building: ../drivers/uart/tx/uart_tx.c
+ 
+arm-none-eabi-gcc "@drivers/uart/rx/uart_rx.args" -MMD -MP -MF"drivers/uart/rx/uart_rx_backend.d" -MT"drivers/uart/rx/uart_rx_backend.o" -o "drivers/uart/rx/uart_rx_backend.o" "../drivers/uart/rx/uart_rx_backend.c"
+Finished building: ../generate/src/eMcem_Cfg.c
+ 
+Finished building: ../drivers/uart/rx/uart_rx.c
+Building file: ../drivers/uart/uart_callbacks.c
+ 
+Invoking: Standard S32DS C Compiler
+Building file: ../drivers/uart/uart_hw.c
+arm-none-eabi-gcc "@drivers/uart/uart_callbacks.args" -MMD -MP -MF"drivers/uart/uart_callbacks.d" -MT"drivers/uart/uart_callbacks.o" -o "drivers/uart/uart_callbacks.o" "../drivers/uart/uart_callbacks.c"
+Building file: ../drivers/uart/uart_registry.c
+Invoking: Standard S32DS C Compiler
+arm-none-eabi-gcc "@drivers/uart/uart_callbacks.args" -MMD -MP -MF"drivers/uart/uart_registry.d" -MT"drivers/uart/uart_registry.o" -o "drivers/uart/uart_registry.o" "../drivers/uart/uart_registry.c"
+Finished building: ../drivers/uart/rx/uart_rx_frontend.c
+ 
+Finished building: ../drivers/uart/rx/uart_rx_backend.c
+Invoking: Standard S32DS C Compiler
+arm-none-eabi-gcc "@drivers/uart/uart_callbacks.args" -MMD -MP -MF"drivers/uart/uart_hw.d" -MT"drivers/uart/uart_hw.o" -o "drivers/uart/uart_hw.o" "../drivers/uart/uart_hw.c"
+ 
+Building file: ../data_struct/ringbuffer/ring_buffer.c
+Finished building: ../drivers/uart/uart_callbacks.c
+Invoking: Standard S32DS C Compiler
+arm-none-eabi-gcc "@data_struct/ringbuffer/ring_buffer.args" -MMD -MP -MF"data_struct/ringbuffer/ring_buffer.d" -MT"data_struct/ringbuffer/ring_buffer.o" -o "data_struct/ringbuffer/ring_buffer.o" "../data_struct/ringbuffer/ring_buffer.c"
+ 
+Finished building: ../drivers/uart/uart_registry.c
+Building file: ../common/crc.c
+ 
+Invoking: Standard S32DS C Compiler
+Building file: ../common/filter.c
+arm-none-eabi-gcc "@common/crc.args" -MMD -MP -MF"common/crc.d" -MT"common/crc.o" -o "common/crc.o" "../common/crc.c"
+Finished building: ../drivers/uart/uart_hw.c
+Invoking: Standard S32DS C Compiler
+ 
+Building file: ../common/hex.c
+Finished building: ../data_struct/ringbuffer/ring_buffer.c
+arm-none-eabi-gcc "@common/crc.args" -MMD -MP -MF"common/filter.d" -MT"common/filter.o" -o "common/filter.o" "../common/filter.c"
+Invoking: Standard S32DS C Compiler
+arm-none-eabi-gcc "@common/crc.args" -MMD -MP -MF"common/hex.d" -MT"common/hex.o" -o "common/hex.o" "../common/hex.c"
+ 
+Building file: ../common/math_utils.c
+Finished building: ../common/crc.c
+Invoking: Standard S32DS C Compiler
+Building file: ../common/mem_utils.c
+ 
+Invoking: Standard S32DS C Compiler
+arm-none-eabi-gcc "@common/crc.args" -MMD -MP -MF"common/mem_utils.d" -MT"common/mem_utils.o" -o "common/mem_utils.o" "../common/mem_utils.c"
+Finished building: ../common/filter.c
+ 
+arm-none-eabi-gcc "@common/crc.args" -MMD -MP -MF"common/math_utils.d" -MT"common/math_utils.o" -o "common/math_utils.o" "../common/math_utils.c"
+Finished building: ../common/hex.c
+ 
+Building file: ../bsp/time/osif_custom_timer.c
+Building file: ../bsp/time/stm.c
+Invoking: Standard S32DS C Compiler
+Invoking: Standard S32DS C Compiler
+arm-none-eabi-gcc "@bsp/time/osif_custom_timer.args" -MMD -MP -MF"bsp/time/stm.d" -MT"bsp/time/stm.o" -o "bsp/time/stm.o" "../bsp/time/stm.c"
+Finished building: ../common/mem_utils.c
+arm-none-eabi-gcc "@bsp/time/osif_custom_timer.args" -MMD -MP -MF"bsp/time/osif_custom_timer.d" -MT"bsp/time/osif_custom_timer.o" -o "bsp/time/osif_custom_timer.o" "../bsp/time/osif_custom_timer.c"
+ 
+Finished building: ../common/math_utils.c
+Building file: ../bsp/time/system_time.c
+ 
+Invoking: Standard S32DS C Compiler
+arm-none-eabi-gcc "@bsp/time/osif_custom_timer.args" -MMD -MP -MF"bsp/time/system_time.d" -MT"bsp/time/system_time.o" -o "bsp/time/system_time.o" "../bsp/time/system_time.c"
+Building file: ../bsp/hal/s32k3/s32k396/hal_dma.c
+Invoking: Standard S32DS C Compiler
+arm-none-eabi-gcc "@bsp/hal/s32k3/s32k396/hal_dma.args" -MMD -MP -MF"bsp/hal/s32k3/s32k396/hal_dma.d" -MT"bsp/hal/s32k3/s32k396/hal_dma.o" -o "bsp/hal/s32k3/s32k396/hal_dma.o" "../bsp/hal/s32k3/s32k396/hal_dma.c"
+Building file: ../bsp/hal/s32k3/s32k396/hal_uart_config.c
+Invoking: Standard S32DS C Compiler
+arm-none-eabi-gcc "@bsp/hal/s32k3/s32k396/hal_dma.args" -MMD -MP -MF"bsp/hal/s32k3/s32k396/hal_uart_config.d" -MT"bsp/hal/s32k3/s32k396/hal_uart_config.o" -o "bsp/hal/s32k3/s32k396/hal_uart_config.o" "../bsp/hal/s32k3/s32k396/hal_uart_config.c"
+Building file: ../bsp/hal/s32k3/s32k396/hal_uart_manual.c
+Invoking: Standard S32DS C Compiler
+Building file: ../bsp/hal/s32k3/s32k396/hal_uart_poll.c
+Finished building: ../bsp/time/system_time.c
+arm-none-eabi-gcc "@bsp/hal/s32k3/s32k396/hal_dma.args" -MMD -MP -MF"bsp/hal/s32k3/s32k396/hal_uart_manual.d" -MT"bsp/hal/s32k3/s32k396/hal_uart_manual.o" -o "bsp/hal/s32k3/s32k396/hal_uart_manual.o" "../bsp/hal/s32k3/s32k396/hal_uart_manual.c"
+Invoking: Standard S32DS C Compiler
+Finished building: ../bsp/time/stm.c
+ 
+ 
+arm-none-eabi-gcc "@bsp/hal/s32k3/s32k396/hal_dma.args" -MMD -MP -MF"bsp/hal/s32k3/s32k396/hal_uart_poll.d" -MT"bsp/hal/s32k3/s32k396/hal_uart_poll.o" -o "bsp/hal/s32k3/s32k396/hal_uart_poll.o" "../bsp/hal/s32k3/s32k396/hal_uart_poll.c"
+Finished building: ../bsp/time/osif_custom_timer.c
+ 
+Building file: ../bsp/hal/s32k3/s32k396/hal_uart_transfer.c
+Finished building: ../bsp/hal/s32k3/s32k396/hal_dma.c
+Finished building: ../bsp/hal/s32k3/s32k396/hal_uart_config.c
+ 
+Finished building: ../bsp/hal/s32k3/s32k396/hal_uart_manual.c
+ 
+ 
+Invoking: Standard S32DS C Compiler
+Finished building: ../bsp/hal/s32k3/s32k396/hal_uart_poll.c
+arm-none-eabi-gcc "@bsp/hal/s32k3/s32k396/hal_dma.args" -MMD -MP -MF"bsp/hal/s32k3/s32k396/hal_uart_transfer.d" -MT"bsp/hal/s32k3/s32k396/hal_uart_transfer.o" -o "bsp/hal/s32k3/s32k396/hal_uart_transfer.o" "../bsp/hal/s32k3/s32k396/hal_uart_transfer.c"
+Building file: ../bsp/hal/s32k3/s32k396/s32k396_port.c
+Invoking: Standard S32DS C Compiler
+arm-none-eabi-gcc "@bsp/hal/s32k3/s32k396/hal_dma.args" -MMD -MP -MF"bsp/hal/s32k3/s32k396/s32k396_port.d" -MT"bsp/hal/s32k3/s32k396/s32k396_port.o" -o "bsp/hal/s32k3/s32k396/s32k396_port.o" "../bsp/hal/s32k3/s32k396/s32k396_port.c"
+ 
+Building file: ../bsp/can/can.c
+Building file: ../bsp/can/can_callbacks.c
+Building file: ../bsp/can/can_hw.c
+Building file: ../bsp/can/can_rx.c
+Invoking: Standard S32DS C Compiler
+arm-none-eabi-gcc "@bsp/can/can.args" -MMD -MP -MF"bsp/can/can.d" -MT"bsp/can/can.o" -o "bsp/can/can.o" "../bsp/can/can.c"
+Invoking: Standard S32DS C Compiler
+arm-none-eabi-gcc "@bsp/can/can.args" -MMD -MP -MF"bsp/can/can_rx.d" -MT"bsp/can/can_rx.o" -o "bsp/can/can_rx.o" "../bsp/can/can_rx.c"
+Finished building: ../bsp/hal/s32k3/s32k396/hal_uart_transfer.c
+Invoking: Standard S32DS C Compiler
+arm-none-eabi-gcc "@bsp/can/can.args" -MMD -MP -MF"bsp/can/can_callbacks.d" -MT"bsp/can/can_callbacks.o" -o "bsp/can/can_callbacks.o" "../bsp/can/can_callbacks.c"
+Finished building: ../bsp/hal/s32k3/s32k396/s32k396_port.c
+ 
+ 
+Invoking: Standard S32DS C Compiler
+arm-none-eabi-gcc "@bsp/can/can.args" -MMD -MP -MF"bsp/can/can_hw.d" -MT"bsp/can/can_hw.o" -o "bsp/can/can_hw.o" "../bsp/can/can_hw.c"
+Building file: ../bsp/can/can_tx.c
+Finished building: ../bsp/can/can.c
+Finished building: ../bsp/can/can_rx.c
+Invoking: Standard S32DS C Compiler
+arm-none-eabi-gcc "@bsp/can/can.args" -MMD -MP -MF"bsp/can/can_tx.d" -MT"bsp/can/can_tx.o" -o "bsp/can/can_tx.o" "../bsp/can/can_tx.c"
+ 
+ 
+Building file: ../board/Siul2_Port_Ip_Cfg.c
+Building file: ../board/Tspc_Port_Ip_Cfg.c
+Invoking: Standard S32DS C Compiler
+arm-none-eabi-gcc "@board/Siul2_Port_Ip_Cfg.args" -MMD -MP -MF"board/Siul2_Port_Ip_Cfg.d" -MT"board/Siul2_Port_Ip_Cfg.o" -o "board/Siul2_Port_Ip_Cfg.o" "../board/Siul2_Port_Ip_Cfg.c"
+Invoking: Standard S32DS C Compiler
+arm-none-eabi-gcc "@board/Siul2_Port_Ip_Cfg.args" -MMD -MP -MF"board/Tspc_Port_Ip_Cfg.d" -MT"board/Tspc_Port_Ip_Cfg.o" -o "board/Tspc_Port_Ip_Cfg.o" "../board/Tspc_Port_Ip_Cfg.c"
+Building file: ../board/dcf_config.c
+Invoking: Standard S32DS C Compiler
+arm-none-eabi-gcc "@board/Siul2_Port_Ip_Cfg.args" -MMD -MP -MF"board/dcf_config.d" -MT"board/dcf_config.o" -o "board/dcf_config.o" "../board/dcf_config.c"
+Building file: ../board/ivt_config.c
+Invoking: Standard S32DS C Compiler
+arm-none-eabi-gcc "@board/Siul2_Port_Ip_Cfg.args" -MMD -MP -MF"board/ivt_config.d" -MT"board/ivt_config.o" -o "board/ivt_config.o" "../board/ivt_config.c"
+Finished building: ../bsp/can/can_tx.c
+ 
+Building file: ../app/sbus/sbus.c
+Finished building: ../board/Tspc_Port_Ip_Cfg.c
+Invoking: Standard S32DS C Compiler
+arm-none-eabi-gcc "@app/sbus/sbus.args" -MMD -MP -MF"app/sbus/sbus.d" -MT"app/sbus/sbus.o" -o "app/sbus/sbus.o" "../app/sbus/sbus.c"
+ 
+Finished building: ../board/Siul2_Port_Ip_Cfg.c
+Finished building: ../board/dcf_config.c
+Finished building: ../board/ivt_config.c
+ 
+ 
+ 
+Building file: ../app/sbus/sbus_parse.c
+Building file: ../app/sbus/sbus_protocol.c
+Invoking: Standard S32DS C Compiler
+arm-none-eabi-gcc "@app/sbus/sbus.args" -MMD -MP -MF"app/sbus/sbus_parse.d" -MT"app/sbus/sbus_parse.o" -o "app/sbus/sbus_parse.o" "../app/sbus/sbus_parse.c"
+Invoking: Standard S32DS C Compiler
+arm-none-eabi-gcc "@app/sbus/sbus.args" -MMD -MP -MF"app/sbus/sbus_protocol.d" -MT"app/sbus/sbus_protocol.o" -o "app/sbus/sbus_protocol.o" "../app/sbus/sbus_protocol.c"
+Finished building: ../app/sbus/sbus.c
+Building file: ../app/protocol/board_can.c
+Finished building: ../bsp/can/can_callbacks.c
+Invoking: Standard S32DS C Compiler
+arm-none-eabi-gcc "@app/protocol/board_can.args" -MMD -MP -MF"app/protocol/board_can.d" -MT"app/protocol/board_can.o" -o "app/protocol/board_can.o" "../app/protocol/board_can.c"
+ 
+ 
+Building file: ../app/labs/can/bms_can.c
+Finished building: ../app/sbus/sbus_parse.c
+Invoking: Standard S32DS C Compiler
+Finished building: ../app/sbus/sbus_protocol.c
+Finished building: ../bsp/can/can_hw.c
+ 
+ 
+ 
+arm-none-eabi-gcc "@app/labs/can/bms_can.args" -MMD -MP -MF"app/labs/can/bms_can.d" -MT"app/labs/can/bms_can.o" -o "app/labs/can/bms_can.o" "../app/labs/can/bms_can.c"
+Finished building: ../app/protocol/board_can.c
+ 
+Building file: ../app/labs/can/can_monitor.c
+Building file: ../app/labs/can/debug_can.c
+Invoking: Standard S32DS C Compiler
+arm-none-eabi-gcc "@app/labs/can/bms_can.args" -MMD -MP -MF"app/labs/can/can_monitor.d" -MT"app/labs/can/can_monitor.o" -o "app/labs/can/can_monitor.o" "../app/labs/can/can_monitor.c"
+Invoking: Standard S32DS C Compiler
+arm-none-eabi-gcc "@app/labs/can/bms_can.args" -MMD -MP -MF"app/labs/can/debug_can.d" -MT"app/labs/can/debug_can.o" -o "app/labs/can/debug_can.o" "../app/labs/can/debug_can.c"
+Building file: ../app/labs/can/motor_can.c
+Building file: ../app/labs/can_stress.c
+Finished building: ../app/labs/can/bms_can.c
+Invoking: Standard S32DS C Compiler
+arm-none-eabi-gcc "@app/labs/can_stress.args" -MMD -MP -MF"app/labs/can_stress.d" -MT"app/labs/can_stress.o" -o "app/labs/can_stress.o" "../app/labs/can_stress.c"
+ 
+Invoking: Standard S32DS C Compiler
+arm-none-eabi-gcc "@app/labs/can/bms_can.args" -MMD -MP -MF"app/labs/can/motor_can.d" -MT"app/labs/can/motor_can.o" -o "app/labs/can/motor_can.o" "../app/labs/can/motor_can.c"
+Finished building: ../app/labs/can/can_monitor.c
+ 
+Finished building: ../app/labs/can/debug_can.c
+Building file: ../app/labs/lab_test.c
+ 
+Invoking: Standard S32DS C Compiler
+arm-none-eabi-gcc "@app/labs/can_stress.args" -MMD -MP -MF"app/labs/lab_test.d" -MT"app/labs/lab_test.o" -o "app/labs/lab_test.o" "../app/labs/lab_test.c"
+Finished building: ../app/labs/can_stress.c
+ 
+Building file: ../app/labs/uart_lab_protocol.c
+Finished building: ../app/labs/can/motor_can.c
+Invoking: Standard S32DS C Compiler
+arm-none-eabi-gcc "@app/labs/can_stress.args" -MMD -MP -MF"app/labs/uart_lab_protocol.d" -MT"app/labs/uart_lab_protocol.o" -o "app/labs/uart_lab_protocol.o" "../app/labs/uart_lab_protocol.c"
+ 
+Building file: ../app/jy901s/jy901s.c
+Building file: ../app/jy901s/jy901s_parse.c
+Invoking: Standard S32DS C Compiler
+arm-none-eabi-gcc "@app/jy901s/jy901s.args" -MMD -MP -MF"app/jy901s/jy901s.d" -MT"app/jy901s/jy901s.o" -o "app/jy901s/jy901s.o" "../app/jy901s/jy901s.c"
+Invoking: Standard S32DS C Compiler
+arm-none-eabi-gcc "@app/jy901s/jy901s.args" -MMD -MP -MF"app/jy901s/jy901s_parse.d" -MT"app/jy901s/jy901s_parse.o" -o "app/jy901s/jy901s_parse.o" "../app/jy901s/jy901s_parse.c"
+Building file: ../app/jy901s/jy901s_protocol.c
+Finished building: ../app/labs/lab_test.c
+Invoking: Standard S32DS C Compiler
+Finished building: ../app/labs/uart_lab_protocol.c
+ 
+arm-none-eabi-gcc "@app/jy901s/jy901s.args" -MMD -MP -MF"app/jy901s/jy901s_protocol.d" -MT"app/jy901s/jy901s_protocol.o" -o "app/jy901s/jy901s_protocol.o" "../app/jy901s/jy901s_protocol.c"
+ 
+Building file: ../app/cybergear/cybergear.c
+Building file: ../app/cybergear/cybergear_app.c
+Invoking: Standard S32DS C Compiler
+arm-none-eabi-gcc "@app/cybergear/cybergear.args" -MMD -MP -MF"app/cybergear/cybergear.d" -MT"app/cybergear/cybergear.o" -o "app/cybergear/cybergear.o" "../app/cybergear/cybergear.c"
+Invoking: Standard S32DS C Compiler
+arm-none-eabi-gcc "@app/cybergear/cybergear.args" -MMD -MP -MF"app/cybergear/cybergear_app.d" -MT"app/cybergear/cybergear_app.o" -o "app/cybergear/cybergear_app.o" "../app/cybergear/cybergear_app.c"
+Finished building: ../app/jy901s/jy901s_parse.c
+Finished building: ../app/jy901s/jy901s.c
+ 
+Finished building: ../app/jy901s/jy901s_protocol.c
+ 
+ 
+Building file: ../app/cybergear/cybergear_cli.c
+Building file: ../app/button/button.c
+Finished building: ../app/cybergear/cybergear_app.c
+Invoking: Standard S32DS C Compiler
+arm-none-eabi-gcc "@app/button/button.args" -MMD -MP -MF"app/button/button.d" -MT"app/button/button.o" -o "app/button/button.o" "../app/button/button.c"
+Finished building: ../app/cybergear/cybergear.c
+ 
+ 
+Invoking: Standard S32DS C Compiler
+arm-none-eabi-gcc "@app/cybergear/cybergear.args" -MMD -MP -MF"app/cybergear/cybergear_cli.d" -MT"app/cybergear/cybergear_cli.o" -o "app/cybergear/cybergear_cli.o" "../app/cybergear/cybergear_cli.c"
+Building file: ../app/app_freertos/app_freertos.c
+Invoking: Standard S32DS C Compiler
+arm-none-eabi-gcc "@app/app_freertos/app_freertos.args" -MMD -MP -MF"app/app_freertos/app_freertos.d" -MT"app/app_freertos/app_freertos.o" -o "app/app_freertos/app_freertos.o" "../app/app_freertos/app_freertos.c"
+Building file: ../SAF/eMcem/src/eMcem.c
+Finished building: ../app/button/button.c
+Invoking: Standard S32DS C Compiler
+arm-none-eabi-gcc "@SAF/eMcem/src/eMcem.args" -MMD -MP -MF"SAF/eMcem/src/eMcem.d" -MT"SAF/eMcem/src/eMcem.o" -o "SAF/eMcem/src/eMcem.o" "../SAF/eMcem/src/eMcem.c"
+ 
+Building file: ../SAF/eMcem/src/eMcem_Dcm.c
+Building file: ../SAF/eMcem/src/eMcem_DcmNcfList_S32K3E.c
+Finished building: ../app/cybergear/cybergear_cli.c
+Invoking: Standard S32DS C Compiler
+ 
+arm-none-eabi-gcc "@SAF/eMcem/src/eMcem.args" -MMD -MP -MF"SAF/eMcem/src/eMcem_DcmNcfList_S32K3E.d" -MT"SAF/eMcem/src/eMcem_DcmNcfList_S32K3E.o" -o "SAF/eMcem/src/eMcem_DcmNcfList_S32K3E.o" "../SAF/eMcem/src/eMcem_DcmNcfList_S32K3E.c"
+Finished building: ../app/app_freertos/app_freertos.c
+Invoking: Standard S32DS C Compiler
+Building file: ../SAF/eMcem/src/eMcem_DcmNcfList_S32K3XX.c
+ 
+arm-none-eabi-gcc "@SAF/eMcem/src/eMcem.args" -MMD -MP -MF"SAF/eMcem/src/eMcem_Dcm.d" -MT"SAF/eMcem/src/eMcem_Dcm.o" -o "SAF/eMcem/src/eMcem_Dcm.o" "../SAF/eMcem/src/eMcem_Dcm.c"
+Invoking: Standard S32DS C Compiler
+arm-none-eabi-gcc "@SAF/eMcem/src/eMcem.args" -MMD -MP -MF"SAF/eMcem/src/eMcem_DcmNcfList_S32K3XX.d" -MT"SAF/eMcem/src/eMcem_DcmNcfList_S32K3XX.o" -o "SAF/eMcem/src/eMcem_DcmNcfList_S32K3XX.o" "../SAF/eMcem/src/eMcem_DcmNcfList_S32K3XX.c"
+Building file: ../SAF/eMcem/src/eMcem_Eim.c
+Building file: ../SAF/eMcem/src/eMcem_EimChannels_S32K3E.c
+Finished building: ../SAF/eMcem/src/eMcem_DcmNcfList_S32K3E.c
+Invoking: Standard S32DS C Compiler
+ 
+arm-none-eabi-gcc "@SAF/eMcem/src/eMcem.args" -MMD -MP -MF"SAF/eMcem/src/eMcem_EimChannels_S32K3E.d" -MT"SAF/eMcem/src/eMcem_EimChannels_S32K3E.o" -o "SAF/eMcem/src/eMcem_EimChannels_S32K3E.o" "../SAF/eMcem/src/eMcem_EimChannels_S32K3E.c"
+Invoking: Standard S32DS C Compiler
+arm-none-eabi-gcc "@SAF/eMcem/src/eMcem.args" -MMD -MP -MF"SAF/eMcem/src/eMcem_Eim.d" -MT"SAF/eMcem/src/eMcem_Eim.o" -o "SAF/eMcem/src/eMcem_Eim.o" "../SAF/eMcem/src/eMcem_Eim.c"
+Finished building: ../SAF/eMcem/src/eMcem_DcmNcfList_S32K3XX.c
+Building file: ../SAF/eMcem/src/eMcem_EimChannels_S32K3XX.c
+ 
+Invoking: Standard S32DS C Compiler
+Building file: ../SAF/eMcem/src/eMcem_Erm.c
+Building file: ../SAF/eMcem/src/eMcem_ErmApi.c
+Invoking: Standard S32DS C Compiler
+arm-none-eabi-gcc "@SAF/eMcem/src/eMcem.args" -MMD -MP -MF"SAF/eMcem/src/eMcem_Erm.d" -MT"SAF/eMcem/src/eMcem_Erm.o" -o "SAF/eMcem/src/eMcem_Erm.o" "../SAF/eMcem/src/eMcem_Erm.c"
+Invoking: Standard S32DS C Compiler
+arm-none-eabi-gcc "@SAF/eMcem/src/eMcem.args" -MMD -MP -MF"SAF/eMcem/src/eMcem_ErmApi.d" -MT"SAF/eMcem/src/eMcem_ErmApi.o" -o "SAF/eMcem/src/eMcem_ErmApi.o" "../SAF/eMcem/src/eMcem_ErmApi.c"
+arm-none-eabi-gcc "@SAF/eMcem/src/eMcem.args" -MMD -MP -MF"SAF/eMcem/src/eMcem_EimChannels_S32K3XX.d" -MT"SAF/eMcem/src/eMcem_EimChannels_S32K3XX.o" -o "SAF/eMcem/src/eMcem_EimChannels_S32K3XX.o" "../SAF/eMcem/src/eMcem_EimChannels_S32K3XX.c"
+Building file: ../SAF/eMcem/src/eMcem_ErmChannels_S32K3E.c
+Building file: ../SAF/eMcem/src/eMcem_ErmChannels_S32K3XX.c
+Invoking: Standard S32DS C Compiler
+arm-none-eabi-gcc "@SAF/eMcem/src/eMcem.args" -MMD -MP -MF"SAF/eMcem/src/eMcem_ErmChannels_S32K3E.d" -MT"SAF/eMcem/src/eMcem_ErmChannels_S32K3E.o" -o "SAF/eMcem/src/eMcem_ErmChannels_S32K3E.o" "../SAF/eMcem/src/eMcem_ErmChannels_S32K3E.c"
+Invoking: Standard S32DS C Compiler
+arm-none-eabi-gcc "@SAF/eMcem/src/eMcem.args" -MMD -MP -MF"SAF/eMcem/src/eMcem_ErmChannels_S32K3XX.d" -MT"SAF/eMcem/src/eMcem_ErmChannels_S32K3XX.o" -o "SAF/eMcem/src/eMcem_ErmChannels_S32K3XX.o" "../SAF/eMcem/src/eMcem_ErmChannels_S32K3XX.c"
+Building file: ../SAF/eMcem/src/eMcem_Erm_Irq.c
+Building file: ../SAF/eMcem/src/eMcem_ExtDiagApi.c
+Invoking: Standard S32DS C Compiler
+arm-none-eabi-gcc "@SAF/eMcem/src/eMcem.args" -MMD -MP -MF"SAF/eMcem/src/eMcem_Erm_Irq.d" -MT"SAF/eMcem/src/eMcem_Erm_Irq.o" -o "SAF/eMcem/src/eMcem_Erm_Irq.o" "../SAF/eMcem/src/eMcem_Erm_Irq.c"
+Invoking: Standard S32DS C Compiler
+arm-none-eabi-gcc "@SAF/eMcem/src/eMcem.args" -MMD -MP -MF"SAF/eMcem/src/eMcem_ExtDiagApi.d" -MT"SAF/eMcem/src/eMcem_ExtDiagApi.o" -o "SAF/eMcem/src/eMcem_ExtDiagApi.o" "../SAF/eMcem/src/eMcem_ExtDiagApi.c"
+Finished building: ../SAF/eMcem/src/eMcem_ErmApi.c
+ 
+Finished building: ../SAF/eMcem/src/eMcem_ErmChannels_S32K3E.c
+Finished building: ../SAF/eMcem/src/eMcem.c
+ 
+ 
+Finished building: ../SAF/eMcem/src/eMcem_ErmChannels_S32K3XX.c
+Building file: ../SAF/eMcem/src/eMcem_Fccu.c
+ 
+Invoking: Standard S32DS C Compiler
+arm-none-eabi-gcc "@SAF/eMcem/src/eMcem.args" -MMD -MP -MF"SAF/eMcem/src/eMcem_Fccu.d" -MT"SAF/eMcem/src/eMcem_Fccu.o" -o "SAF/eMcem/src/eMcem_Fccu.o" "../SAF/eMcem/src/eMcem_Fccu.c"
+Building file: ../SAF/eMcem/src/eMcem_Fccu_Irq.c
+Finished building: ../SAF/eMcem/src/eMcem_Dcm.c
+Invoking: Standard S32DS C Compiler
+arm-none-eabi-gcc "@SAF/eMcem/src/eMcem.args" -MMD -MP -MF"SAF/eMcem/src/eMcem_Fccu_Irq.d" -MT"SAF/eMcem/src/eMcem_Fccu_Irq.o" -o "SAF/eMcem/src/eMcem_Fccu_Irq.o" "../SAF/eMcem/src/eMcem_Fccu_Irq.c"
+ 
+Finished building: ../SAF/eMcem/src/eMcem_ExtDiagApi.c
+Building file: ../SAF/eMcem/src/eMcem_Lib_S32K3XX.c
+Finished building: ../SAF/eMcem/src/eMcem_EimChannels_S32K3E.c
+Invoking: Standard S32DS C Compiler
+arm-none-eabi-gcc "@SAF/eMcem/src/eMcem.args" -MMD -MP -MF"SAF/eMcem/src/eMcem_Lib_S32K3XX.d" -MT"SAF/eMcem/src/eMcem_Lib_S32K3XX.o" -o "SAF/eMcem/src/eMcem_Lib_S32K3XX.o" "../SAF/eMcem/src/eMcem_Lib_S32K3XX.c"
+ 
+ 
+Building file: ../SAF/eMcem/src/eMcem_TestApi.c
+Building file: ../SAF/eMcem/src/eMcem_Xbic.c
+Finished building: ../SAF/eMcem/src/eMcem_Eim.c
+Invoking: Standard S32DS C Compiler
+arm-none-eabi-gcc "@SAF/eMcem/src/eMcem.args" -MMD -MP -MF"SAF/eMcem/src/eMcem_Xbic.d" -MT"SAF/eMcem/src/eMcem_Xbic.o" -o "SAF/eMcem/src/eMcem_Xbic.o" "../SAF/eMcem/src/eMcem_Xbic.c"
+ 
+Invoking: Standard S32DS C Compiler
+arm-none-eabi-gcc "@SAF/eMcem/src/eMcem.args" -MMD -MP -MF"SAF/eMcem/src/eMcem_TestApi.d" -MT"SAF/eMcem/src/eMcem_TestApi.o" -o "SAF/eMcem/src/eMcem_TestApi.o" "../SAF/eMcem/src/eMcem_TestApi.c"
+Building file: ../SAF/eMcem/src/eMcem_XbicApi.c
+Finished building: ../SAF/eMcem/src/eMcem_EimChannels_S32K3XX.c
+Invoking: Standard S32DS C Compiler
+arm-none-eabi-gcc "@SAF/eMcem/src/eMcem.args" -MMD -MP -MF"SAF/eMcem/src/eMcem_XbicApi.d" -MT"SAF/eMcem/src/eMcem_XbicApi.o" -o "SAF/eMcem/src/eMcem_XbicApi.o" "../SAF/eMcem/src/eMcem_XbicApi.c"
+Finished building: ../SAF/eMcem/src/eMcem_Lib_S32K3XX.c
+ 
+Finished building: ../SAF/eMcem/src/eMcem_Erm.c
+ 
+ 
+Building file: ../SAF/eMcem/src/eMcem_XbicInstanceList_S32K3XX.c
+Building file: ../SAF/Rte/src/SchM_eMcem.c
+Invoking: Standard S32DS C Compiler
+arm-none-eabi-gcc "@SAF/eMcem/src/eMcem.args" -MMD -MP -MF"SAF/eMcem/src/eMcem_XbicInstanceList_S32K3XX.d" -MT"SAF/eMcem/src/eMcem_XbicInstanceList_S32K3XX.o" -o "SAF/eMcem/src/eMcem_XbicInstanceList_S32K3XX.o" "../SAF/eMcem/src/eMcem_XbicInstanceList_S32K3XX.c"
+Invoking: Standard S32DS C Compiler
+arm-none-eabi-gcc "@SAF/Rte/src/SchM_eMcem.args" -MMD -MP -MF"SAF/Rte/src/SchM_eMcem.d" -MT"SAF/Rte/src/SchM_eMcem.o" -o "SAF/Rte/src/SchM_eMcem.o" "../SAF/Rte/src/SchM_eMcem.c"
+Building file: ../SAF/Rte/src/SchM_sCheck.c
+Building file: ../SAF/Rte/src/SchM_sReco.c
+Invoking: Standard S32DS C Compiler
+arm-none-eabi-gcc "@SAF/Rte/src/SchM_eMcem.args" -MMD -MP -MF"SAF/Rte/src/SchM_sCheck.d" -MT"SAF/Rte/src/SchM_sCheck.o" -o "SAF/Rte/src/SchM_sCheck.o" "../SAF/Rte/src/SchM_sCheck.c"
+Finished building: ../SAF/eMcem/src/eMcem_XbicApi.c
+ 
+Finished building: ../SAF/eMcem/src/eMcem_Erm_Irq.c
+Invoking: Standard S32DS C Compiler
+ 
+arm-none-eabi-gcc "@SAF/Rte/src/SchM_eMcem.args" -MMD -MP -MF"SAF/Rte/src/SchM_sReco.d" -MT"SAF/Rte/src/SchM_sReco.o" -o "SAF/Rte/src/SchM_sReco.o" "../SAF/Rte/src/SchM_sReco.c"
+Building file: ../SAF/Bist/src/Bist.c
+Invoking: Standard S32DS C Compiler
+arm-none-eabi-gcc "@SAF/Bist/src/Bist.args" -MMD -MP -MF"SAF/Bist/src/Bist.d" -MT"SAF/Bist/src/Bist.o" -o "SAF/Bist/src/Bist.o" "../SAF/Bist/src/Bist.c"
+Finished building: ../SAF/Rte/src/SchM_eMcem.c
+ 
+Building file: ../SAF/Bist/src/Bist_General_S32K3XX.c
+Building file: ../SAF/Bist/src/Bist_InternalApi.c
+Invoking: Standard S32DS C Compiler
+Invoking: Standard S32DS C Compiler
+Building file: ../SAF/Bist/src/Bist_SpecificCfg_S32K3XX.c
+Finished building: ../SAF/eMcem/src/eMcem_Fccu.c
+Invoking: Standard S32DS C Compiler
+arm-none-eabi-gcc "@SAF/Bist/src/Bist.args" -MMD -MP -MF"SAF/Bist/src/Bist_SpecificCfg_S32K3XX.d" -MT"SAF/Bist/src/Bist_SpecificCfg_S32K3XX.o" -o "SAF/Bist/src/Bist_SpecificCfg_S32K3XX.o" "../SAF/Bist/src/Bist_SpecificCfg_S32K3XX.c"
+ 
+arm-none-eabi-gcc "@SAF/Bist/src/Bist.args" -MMD -MP -MF"SAF/Bist/src/Bist_InternalApi.d" -MT"SAF/Bist/src/Bist_InternalApi.o" -o "SAF/Bist/src/Bist_InternalApi.o" "../SAF/Bist/src/Bist_InternalApi.c"
+Finished building: ../SAF/eMcem/src/eMcem_Fccu_Irq.c
+ 
+Finished building: ../SAF/Rte/src/SchM_sReco.c
+Finished building: ../SAF/Bist/src/Bist.c
+ 
+ 
+arm-none-eabi-gcc "@SAF/Bist/src/Bist.args" -MMD -MP -MF"SAF/Bist/src/Bist_General_S32K3XX.d" -MT"SAF/Bist/src/Bist_General_S32K3XX.o" -o "SAF/Bist/src/Bist_General_S32K3XX.o" "../SAF/Bist/src/Bist_General_S32K3XX.c"
+Finished building: ../SAF/eMcem/src/eMcem_TestApi.c
+ 
+Finished building: ../SAF/Bist/src/Bist_SpecificCfg_S32K3XX.c
+Building file: ../SAF/Bist/src/Bist_SpecificTables_S32K3XX.c
+ 
+Building file: ../RTD/src/Axbs_Ip.c
+Invoking: Standard S32DS C Compiler
+arm-none-eabi-gcc "@SAF/Bist/src/Bist.args" -MMD -MP -MF"SAF/Bist/src/Bist_SpecificTables_S32K3XX.d" -MT"SAF/Bist/src/Bist_SpecificTables_S32K3XX.o" -o "SAF/Bist/src/Bist_SpecificTables_S32K3XX.o" "../SAF/Bist/src/Bist_SpecificTables_S32K3XX.c"
+Invoking: Standard S32DS C Compiler
+arm-none-eabi-gcc "@RTD/src/Axbs_Ip.args" -MMD -MP -MF"RTD/src/Axbs_Ip.d" -MT"RTD/src/Axbs_Ip.o" -o "RTD/src/Axbs_Ip.o" "../RTD/src/Axbs_Ip.c"
+Finished building: ../SAF/eMcem/src/eMcem_Xbic.c
+Finished building: ../SAF/eMcem/src/eMcem_XbicInstanceList_S32K3XX.c
+ 
+ 
+Building file: ../RTD/src/C40_Ip.c
+Building file: ../RTD/src/C40_Ip_Ac.c
+Invoking: Standard S32DS C Compiler
+arm-none-eabi-gcc "@RTD/src/Axbs_Ip.args" -MMD -MP -MF"RTD/src/C40_Ip.d" -MT"RTD/src/C40_Ip.o" -o "RTD/src/C40_Ip.o" "../RTD/src/C40_Ip.c"
+Invoking: Standard S32DS C Compiler
+arm-none-eabi-gcc "@RTD/src/Axbs_Ip.args" -MMD -MP -MF"RTD/src/C40_Ip_Ac.d" -MT"RTD/src/C40_Ip_Ac.o" -o "RTD/src/C40_Ip_Ac.o" "../RTD/src/C40_Ip_Ac.c"
+Finished building: ../SAF/Bist/src/Bist_SpecificTables_S32K3XX.c
+Finished building: ../RTD/src/Axbs_Ip.c
+ 
+ 
+Building file: ../RTD/src/CDD_Rm.c
+Finished building: ../SAF/Rte/src/SchM_sCheck.c
+Invoking: Standard S32DS C Compiler
+arm-none-eabi-gcc "@RTD/src/Axbs_Ip.args" -MMD -MP -MF"RTD/src/CDD_Rm.d" -MT"RTD/src/CDD_Rm.o" -o "RTD/src/CDD_Rm.o" "../RTD/src/CDD_Rm.c"
+ 
+Building file: ../RTD/src/CDD_Rm_Ipw.c
+Building file: ../RTD/src/Cache_Ip.c
+Invoking: Standard S32DS C Compiler
+arm-none-eabi-gcc "@RTD/src/Axbs_Ip.args" -MMD -MP -MF"RTD/src/CDD_Rm_Ipw.d" -MT"RTD/src/CDD_Rm_Ipw.o" -o "RTD/src/CDD_Rm_Ipw.o" "../RTD/src/CDD_Rm_Ipw.c"
+Invoking: Standard S32DS C Compiler
+arm-none-eabi-gcc "@RTD/src/Axbs_Ip.args" -MMD -MP -MF"RTD/src/Cache_Ip.d" -MT"RTD/src/Cache_Ip.o" -o "RTD/src/Cache_Ip.o" "../RTD/src/Cache_Ip.c"
+Building file: ../RTD/src/Cache_Ip_HwAcc_ArmCoreMx.c
+Finished building: ../SAF/Bist/src/Bist_InternalApi.c
+Finished building: ../RTD/src/C40_Ip_Ac.c
+Invoking: Standard S32DS C Compiler
+arm-none-eabi-gcc "@RTD/src/Axbs_Ip.args" -MMD -MP -MF"RTD/src/Cache_Ip_HwAcc_ArmCoreMx.d" -MT"RTD/src/Cache_Ip_HwAcc_ArmCoreMx.o" -o "RTD/src/Cache_Ip_HwAcc_ArmCoreMx.o" "../RTD/src/Cache_Ip_HwAcc_ArmCoreMx.c"
+ 
+Finished building: ../RTD/src/C40_Ip.c
+ 
+ 
+Building file: ../RTD/src/Clock_Ip.c
+Finished building: ../SAF/Bist/src/Bist_General_S32K3XX.c
+Invoking: Standard S32DS C Compiler
+Building file: ../RTD/src/Clock_Ip_Data.c
+ 
+Invoking: Standard S32DS C Compiler
+arm-none-eabi-gcc "@RTD/src/Axbs_Ip.args" -MMD -MP -MF"RTD/src/Clock_Ip_Data.d" -MT"RTD/src/Clock_Ip_Data.o" -o "RTD/src/Clock_Ip_Data.o" "../RTD/src/Clock_Ip_Data.c"
+Finished building: ../RTD/src/Cache_Ip.c
+ 
+Finished building: ../RTD/src/CDD_Rm.c
+Finished building: ../RTD/src/Cache_Ip_HwAcc_ArmCoreMx.c
+ 
+ 
+arm-none-eabi-gcc "@RTD/src/Axbs_Ip.args" -MMD -MP -MF"RTD/src/Clock_Ip.d" -MT"RTD/src/Clock_Ip.o" -o "RTD/src/Clock_Ip.o" "../RTD/src/Clock_Ip.c"
+Finished building: ../RTD/src/CDD_Rm_Ipw.c
+ 
+Building file: ../RTD/src/Clock_Ip_Divider.c
+Building file: ../RTD/src/Clock_Ip_DividerTrigger.c
+Invoking: Standard S32DS C Compiler
+Building file: ../RTD/src/Clock_Ip_ExtOsc.c
+Invoking: Standard S32DS C Compiler
+arm-none-eabi-gcc "@RTD/src/Axbs_Ip.args" -MMD -MP -MF"RTD/src/Clock_Ip_DividerTrigger.d" -MT"RTD/src/Clock_Ip_DividerTrigger.o" -o "RTD/src/Clock_Ip_DividerTrigger.o" "../RTD/src/Clock_Ip_DividerTrigger.c"
+Invoking: Standard S32DS C Compiler
+arm-none-eabi-gcc "@RTD/src/Axbs_Ip.args" -MMD -MP -MF"RTD/src/Clock_Ip_ExtOsc.d" -MT"RTD/src/Clock_Ip_ExtOsc.o" -o "RTD/src/Clock_Ip_ExtOsc.o" "../RTD/src/Clock_Ip_ExtOsc.c"
+arm-none-eabi-gcc "@RTD/src/Axbs_Ip.args" -MMD -MP -MF"RTD/src/Clock_Ip_Divider.d" -MT"RTD/src/Clock_Ip_Divider.o" -o "RTD/src/Clock_Ip_Divider.o" "../RTD/src/Clock_Ip_Divider.c"
+Building file: ../RTD/src/Clock_Ip_FracDiv.c
+Building file: ../RTD/src/Clock_Ip_Frequency.c
+Invoking: Standard S32DS C Compiler
+arm-none-eabi-gcc "@RTD/src/Axbs_Ip.args" -MMD -MP -MF"RTD/src/Clock_Ip_FracDiv.d" -MT"RTD/src/Clock_Ip_FracDiv.o" -o "RTD/src/Clock_Ip_FracDiv.o" "../RTD/src/Clock_Ip_FracDiv.c"
+Invoking: Standard S32DS C Compiler
+arm-none-eabi-gcc "@RTD/src/Axbs_Ip.args" -MMD -MP -MF"RTD/src/Clock_Ip_Frequency.d" -MT"RTD/src/Clock_Ip_Frequency.o" -o "RTD/src/Clock_Ip_Frequency.o" "../RTD/src/Clock_Ip_Frequency.c"
+Building file: ../RTD/src/Clock_Ip_Gate.c
+Finished building: ../RTD/src/Clock_Ip_Data.c
+Invoking: Standard S32DS C Compiler
+arm-none-eabi-gcc "@RTD/src/Axbs_Ip.args" -MMD -MP -MF"RTD/src/Clock_Ip_Gate.d" -MT"RTD/src/Clock_Ip_Gate.o" -o "RTD/src/Clock_Ip_Gate.o" "../RTD/src/Clock_Ip_Gate.c"
+ 
+Building file: ../RTD/src/Clock_Ip_IntOsc.c
+Building file: ../RTD/src/Clock_Ip_Irq.c
+Invoking: Standard S32DS C Compiler
+arm-none-eabi-gcc "@RTD/src/Axbs_Ip.args" -MMD -MP -MF"RTD/src/Clock_Ip_IntOsc.d" -MT"RTD/src/Clock_Ip_IntOsc.o" -o "RTD/src/Clock_Ip_IntOsc.o" "../RTD/src/Clock_Ip_IntOsc.c"
+Invoking: Standard S32DS C Compiler
+arm-none-eabi-gcc "@RTD/src/Axbs_Ip.args" -MMD -MP -MF"RTD/src/Clock_Ip_Irq.d" -MT"RTD/src/Clock_Ip_Irq.o" -o "RTD/src/Clock_Ip_Irq.o" "../RTD/src/Clock_Ip_Irq.c"
+Building file: ../RTD/src/Clock_Ip_Monitor.c
+Building file: ../RTD/src/Clock_Ip_Pll.c
+Building file: ../RTD/src/Clock_Ip_ProgFreqSwitch.c
+Finished building: ../RTD/src/Clock_Ip.c
+Invoking: Standard S32DS C Compiler
+ 
+arm-none-eabi-gcc "@RTD/src/Axbs_Ip.args" -MMD -MP -MF"RTD/src/Clock_Ip_ProgFreqSwitch.d" -MT"RTD/src/Clock_Ip_ProgFreqSwitch.o" -o "RTD/src/Clock_Ip_ProgFreqSwitch.o" "../RTD/src/Clock_Ip_ProgFreqSwitch.c"
+Finished building: ../RTD/src/Clock_Ip_DividerTrigger.c
+Finished building: ../RTD/src/Clock_Ip_ExtOsc.c
+ 
+ 
+Invoking: Standard S32DS C Compiler
+arm-none-eabi-gcc "@RTD/src/Axbs_Ip.args" -MMD -MP -MF"RTD/src/Clock_Ip_Pll.d" -MT"RTD/src/Clock_Ip_Pll.o" -o "RTD/src/Clock_Ip_Pll.o" "../RTD/src/Clock_Ip_Pll.c"
+Invoking: Standard S32DS C Compiler
+arm-none-eabi-gcc "@RTD/src/Axbs_Ip.args" -MMD -MP -MF"RTD/src/Clock_Ip_Monitor.d" -MT"RTD/src/Clock_Ip_Monitor.o" -o "RTD/src/Clock_Ip_Monitor.o" "../RTD/src/Clock_Ip_Monitor.c"
+Finished building: ../RTD/src/Clock_Ip_Divider.c
+Finished building: ../RTD/src/Clock_Ip_FracDiv.c
+ 
+ 
+Finished building: ../RTD/src/Clock_Ip_Gate.c
+Building file: ../RTD/src/Clock_Ip_Selector.c
+ 
+Invoking: Standard S32DS C Compiler
+arm-none-eabi-gcc "@RTD/src/Axbs_Ip.args" -MMD -MP -MF"RTD/src/Clock_Ip_Selector.d" -MT"RTD/src/Clock_Ip_Selector.o" -o "RTD/src/Clock_Ip_Selector.o" "../RTD/src/Clock_Ip_Selector.c"
+Building file: ../RTD/src/Clock_Ip_Specific.c
+Invoking: Standard S32DS C Compiler
+arm-none-eabi-gcc "@RTD/src/Axbs_Ip.args" -MMD -MP -MF"RTD/src/Clock_Ip_Specific.d" -MT"RTD/src/Clock_Ip_Specific.o" -o "RTD/src/Clock_Ip_Specific.o" "../RTD/src/Clock_Ip_Specific.c"
+Finished building: ../RTD/src/Clock_Ip_Irq.c
+ 
+Finished building: ../RTD/src/Clock_Ip_IntOsc.c
+Finished building: ../RTD/src/Clock_Ip_Frequency.c
+ 
+ 
+Building file: ../RTD/src/DSPSS_Api.c
+Finished building: ../RTD/src/Clock_Ip_ProgFreqSwitch.c
+Invoking: Standard S32DS C Compiler
+Building file: ../RTD/src/Det.c
+ 
+Invoking: Standard S32DS C Compiler
+arm-none-eabi-gcc "@RTD/src/Axbs_Ip.args" -MMD -MP -MF"RTD/src/Det.d" -MT"RTD/src/Det.o" -o "RTD/src/Det.o" "../RTD/src/Det.c"
+Finished building: ../RTD/src/Clock_Ip_Pll.c
+ 
+arm-none-eabi-gcc "@RTD/src/Axbs_Ip.args" -MMD -MP -MF"RTD/src/DSPSS_Api.d" -MT"RTD/src/DSPSS_Api.o" -o "RTD/src/DSPSS_Api.o" "../RTD/src/DSPSS_Api.c"
+Finished building: ../RTD/src/Clock_Ip_Monitor.c
+ 
+Building file: ../RTD/src/Det_stub.c
+Building file: ../RTD/src/Dma_Ip_Driver_State.c
+Invoking: Standard S32DS C Compiler
+arm-none-eabi-gcc "@RTD/src/Axbs_Ip.args" -MMD -MP -MF"RTD/src/Det_stub.d" -MT"RTD/src/Det_stub.o" -o "RTD/src/Det_stub.o" "../RTD/src/Det_stub.c"
+Invoking: Standard S32DS C Compiler
+arm-none-eabi-gcc "@RTD/src/Axbs_Ip.args" -MMD -MP -MF"RTD/src/Dma_Ip_Driver_State.d" -MT"RTD/src/Dma_Ip_Driver_State.o" -o "RTD/src/Dma_Ip_Driver_State.o" "../RTD/src/Dma_Ip_Driver_State.c"
+Finished building: ../RTD/src/Clock_Ip_Selector.c
+ 
+Building file: ../RTD/src/Dma_Ip_Hw_Access.c
+Building file: ../RTD/src/Dma_Ip_Multipartition.c
+Invoking: Standard S32DS C Compiler
+Invoking: Standard S32DS C Compiler
+arm-none-eabi-gcc "@RTD/src/Axbs_Ip.args" -MMD -MP -MF"RTD/src/Dma_Ip_Multipartition.d" -MT"RTD/src/Dma_Ip_Multipartition.o" -o "RTD/src/Dma_Ip_Multipartition.o" "../RTD/src/Dma_Ip_Multipartition.c"
+Finished building: ../RTD/src/DSPSS_Api.c
+Finished building: ../RTD/src/Clock_Ip_Specific.c
+ 
+arm-none-eabi-gcc "@RTD/src/Axbs_Ip.args" -MMD -MP -MF"RTD/src/Dma_Ip_Hw_Access.d" -MT"RTD/src/Dma_Ip_Hw_Access.o" -o "RTD/src/Dma_Ip_Hw_Access.o" "../RTD/src/Dma_Ip_Hw_Access.c"
+ 
+Finished building: ../RTD/src/Det.c
+Building file: ../RTD/src/FlexCAN_Ip.c
+ 
+Finished building: ../RTD/src/Det_stub.c
+Invoking: Standard S32DS C Compiler
+arm-none-eabi-gcc "@RTD/src/Axbs_Ip.args" -MMD -MP -MF"RTD/src/FlexCAN_Ip.d" -MT"RTD/src/FlexCAN_Ip.o" -o "RTD/src/FlexCAN_Ip.o" "../RTD/src/FlexCAN_Ip.c"
+ 
+Building file: ../RTD/src/FlexCAN_Ip_HwAccess.c
+Building file: ../RTD/src/FlexCAN_Ip_Irq.c
+Invoking: Standard S32DS C Compiler
+arm-none-eabi-gcc "@RTD/src/Axbs_Ip.args" -MMD -MP -MF"RTD/src/FlexCAN_Ip_HwAccess.d" -MT"RTD/src/FlexCAN_Ip_HwAccess.o" -o "RTD/src/FlexCAN_Ip_HwAccess.o" "../RTD/src/FlexCAN_Ip_HwAccess.c"
+Invoking: Standard S32DS C Compiler
+arm-none-eabi-gcc "@RTD/src/Axbs_Ip.args" -MMD -MP -MF"RTD/src/FlexCAN_Ip_Irq.d" -MT"RTD/src/FlexCAN_Ip_Irq.o" -o "RTD/src/FlexCAN_Ip_Irq.o" "../RTD/src/FlexCAN_Ip_Irq.c"
+Building file: ../RTD/src/Igf_Port_Ip.c
+Building file: ../RTD/src/IntCtrl_Ip.c
+Invoking: Standard S32DS C Compiler
+Invoking: Standard S32DS C Compiler
+arm-none-eabi-gcc "@RTD/src/Axbs_Ip.args" -MMD -MP -MF"RTD/src/IntCtrl_Ip.d" -MT"RTD/src/IntCtrl_Ip.o" -o "RTD/src/IntCtrl_Ip.o" "../RTD/src/IntCtrl_Ip.c"
+Finished building: ../RTD/src/Dma_Ip_Driver_State.c
+arm-none-eabi-gcc "@RTD/src/Axbs_Ip.args" -MMD -MP -MF"RTD/src/Igf_Port_Ip.d" -MT"RTD/src/Igf_Port_Ip.o" -o "RTD/src/Igf_Port_Ip.o" "../RTD/src/Igf_Port_Ip.c"
+ 
+Building file: ../RTD/src/Lpspi_Ip.c
+Finished building: ../RTD/src/Dma_Ip_Multipartition.c
+Invoking: Standard S32DS C Compiler
+arm-none-eabi-gcc "@RTD/src/Axbs_Ip.args" -MMD -MP -MF"RTD/src/Lpspi_Ip.d" -MT"RTD/src/Lpspi_Ip.o" -o "RTD/src/Lpspi_Ip.o" "../RTD/src/Lpspi_Ip.c"
+ 
+Building file: ../RTD/src/Lpspi_Ip_Irq.c
+Building file: ../RTD/src/Mscm_Ip.c
+Invoking: Standard S32DS C Compiler
+arm-none-eabi-gcc "@RTD/src/Axbs_Ip.args" -MMD -MP -MF"RTD/src/Lpspi_Ip_Irq.d" -MT"RTD/src/Lpspi_Ip_Irq.o" -o "RTD/src/Lpspi_Ip_Irq.o" "../RTD/src/Lpspi_Ip_Irq.c"
+Invoking: Standard S32DS C Compiler
+arm-none-eabi-gcc "@RTD/src/Axbs_Ip.args" -MMD -MP -MF"RTD/src/Mscm_Ip.d" -MT"RTD/src/Mscm_Ip.o" -o "RTD/src/Mscm_Ip.o" "../RTD/src/Mscm_Ip.c"
+Building file: ../RTD/src/OsIf_Interrupts.c
+Finished building: ../RTD/src/IntCtrl_Ip.c
+Invoking: Standard S32DS C Compiler
+arm-none-eabi-gcc "@RTD/src/Axbs_Ip.args" -MMD -MP -MF"RTD/src/OsIf_Interrupts.d" -MT"RTD/src/OsIf_Interrupts.o" -o "RTD/src/OsIf_Interrupts.o" "../RTD/src/OsIf_Interrupts.c"
+ 
+Finished building: ../RTD/src/Dma_Ip_Hw_Access.c
+Finished building: ../RTD/src/Igf_Port_Ip.c
+ 
+ 
+Building file: ../RTD/src/OsIf_Software_Semaphore.c
+Building file: ../RTD/src/OsIf_Timer.c
+Finished building: ../RTD/src/Mscm_Ip.c
+Invoking: Standard S32DS C Compiler
+ 
+arm-none-eabi-gcc "@RTD/src/Axbs_Ip.args" -MMD -MP -MF"RTD/src/OsIf_Timer.d" -MT"RTD/src/OsIf_Timer.o" -o "RTD/src/OsIf_Timer.o" "../RTD/src/OsIf_Timer.c"
+Invoking: Standard S32DS C Compiler
+arm-none-eabi-gcc "@RTD/src/Axbs_Ip.args" -MMD -MP -MF"RTD/src/OsIf_Software_Semaphore.d" -MT"RTD/src/OsIf_Software_Semaphore.o" -o "RTD/src/OsIf_Software_Semaphore.o" "../RTD/src/OsIf_Software_Semaphore.c"
+Finished building: ../RTD/src/Lpspi_Ip_Irq.c
+Building file: ../RTD/src/OsIf_Timer_System.c
+Finished building: ../RTD/src/OsIf_Interrupts.c
+Invoking: Standard S32DS C Compiler
+arm-none-eabi-gcc "@RTD/src/Axbs_Ip.args" -MMD -MP -MF"RTD/src/OsIf_Timer_System.d" -MT"RTD/src/OsIf_Timer_System.o" -o "RTD/src/OsIf_Timer_System.o" "../RTD/src/OsIf_Timer_System.c"
+ 
+ 
+Building file: ../RTD/src/OsIf_Timer_System_Internal_Systick.c
+Building file: ../RTD/src/Pflash_Ip.c
+Finished building: ../RTD/src/OsIf_Software_Semaphore.c
+Invoking: Standard S32DS C Compiler
+arm-none-eabi-gcc "@RTD/src/Axbs_Ip.args" -MMD -MP -MF"RTD/src/Pflash_Ip.d" -MT"RTD/src/Pflash_Ip.o" -o "RTD/src/Pflash_Ip.o" "../RTD/src/Pflash_Ip.c"
+ 
+Finished building: ../RTD/src/Lpspi_Ip.c
+Finished building: ../RTD/src/FlexCAN_Ip_Irq.c
+ 
+Finished building: ../RTD/src/OsIf_Timer.c
+ 
+Finished building: ../RTD/src/FlexCAN_Ip.c
+ 
+ 
+Invoking: Standard S32DS C Compiler
+arm-none-eabi-gcc "@RTD/src/Axbs_Ip.args" -MMD -MP -MF"RTD/src/OsIf_Timer_System_Internal_Systick.d" -MT"RTD/src/OsIf_Timer_System_Internal_Systick.o" -o "RTD/src/OsIf_Timer_System_Internal_Systick.o" "../RTD/src/OsIf_Timer_System_Internal_Systick.c"
+Finished building: ../RTD/src/FlexCAN_Ip_HwAccess.c
+Finished building: ../RTD/src/OsIf_Timer_System.c
+ 
+ 
+Finished building: ../RTD/src/Pflash_Ip.c
+Building file: ../RTD/src/Pit_Ip.c
+ 
+Invoking: Standard S32DS C Compiler
+arm-none-eabi-gcc "@RTD/src/Axbs_Ip.args" -MMD -MP -MF"RTD/src/Pit_Ip.d" -MT"RTD/src/Pit_Ip.o" -o "RTD/src/Pit_Ip.o" "../RTD/src/Pit_Ip.c"
+Building file: ../RTD/src/Power_Ip.c
+Invoking: Standard S32DS C Compiler
+arm-none-eabi-gcc "@RTD/src/Axbs_Ip.args" -MMD -MP -MF"RTD/src/Power_Ip.d" -MT"RTD/src/Power_Ip.o" -o "RTD/src/Power_Ip.o" "../RTD/src/Power_Ip.c"
+Finished building: ../RTD/src/OsIf_Timer_System_Internal_Systick.c
+ 
+Building file: ../RTD/src/Power_Ip_AEC.c
+Building file: ../RTD/src/Power_Ip_CortexM7.c
+Invoking: Standard S32DS C Compiler
+Building file: ../RTD/src/Power_Ip_DCM_GPR.c
+Invoking: Standard S32DS C Compiler
+arm-none-eabi-gcc "@RTD/src/Axbs_Ip.args" -MMD -MP -MF"RTD/src/Power_Ip_CortexM7.d" -MT"RTD/src/Power_Ip_CortexM7.o" -o "RTD/src/Power_Ip_CortexM7.o" "../RTD/src/Power_Ip_CortexM7.c"
+Invoking: Standard S32DS C Compiler
+arm-none-eabi-gcc "@RTD/src/Axbs_Ip.args" -MMD -MP -MF"RTD/src/Power_Ip_DCM_GPR.d" -MT"RTD/src/Power_Ip_DCM_GPR.o" -o "RTD/src/Power_Ip_DCM_GPR.o" "../RTD/src/Power_Ip_DCM_GPR.c"
+arm-none-eabi-gcc "@RTD/src/Axbs_Ip.args" -MMD -MP -MF"RTD/src/Power_Ip_AEC.d" -MT"RTD/src/Power_Ip_AEC.o" -o "RTD/src/Power_Ip_AEC.o" "../RTD/src/Power_Ip_AEC.c"
+Building file: ../RTD/src/Power_Ip_FLASH.c
+Building file: ../RTD/src/Power_Ip_MC_ME.c
+Finished building: ../RTD/src/Pit_Ip.c
+Invoking: Standard S32DS C Compiler
+arm-none-eabi-gcc "@RTD/src/Axbs_Ip.args" -MMD -MP -MF"RTD/src/Power_Ip_MC_ME.d" -MT"RTD/src/Power_Ip_MC_ME.o" -o "RTD/src/Power_Ip_MC_ME.o" "../RTD/src/Power_Ip_MC_ME.c"
+ 
+Invoking: Standard S32DS C Compiler
+arm-none-eabi-gcc "@RTD/src/Axbs_Ip.args" -MMD -MP -MF"RTD/src/Power_Ip_FLASH.d" -MT"RTD/src/Power_Ip_FLASH.o" -o "RTD/src/Power_Ip_FLASH.o" "../RTD/src/Power_Ip_FLASH.c"
+Building file: ../RTD/src/Power_Ip_MC_RGM.c
+Invoking: Standard S32DS C Compiler
+Building file: ../RTD/src/Power_Ip_MC_RGM_Irq.c
+Finished building: ../RTD/src/Power_Ip.c
+Invoking: Standard S32DS C Compiler
+arm-none-eabi-gcc "@RTD/src/Axbs_Ip.args" -MMD -MP -MF"RTD/src/Power_Ip_MC_RGM_Irq.d" -MT"RTD/src/Power_Ip_MC_RGM_Irq.o" -o "RTD/src/Power_Ip_MC_RGM_Irq.o" "../RTD/src/Power_Ip_MC_RGM_Irq.c"
+ 
+arm-none-eabi-gcc "@RTD/src/Axbs_Ip.args" -MMD -MP -MF"RTD/src/Power_Ip_MC_RGM.d" -MT"RTD/src/Power_Ip_MC_RGM.o" -o "RTD/src/Power_Ip_MC_RGM.o" "../RTD/src/Power_Ip_MC_RGM.c"
+Finished building: ../RTD/src/Power_Ip_CortexM7.c
+Finished building: ../RTD/src/Power_Ip_DCM_GPR.c
+Finished building: ../RTD/src/Power_Ip_AEC.c
+ 
+ 
+ 
+Building file: ../RTD/src/Power_Ip_PMC.c
+Building file: ../RTD/src/Power_Ip_PMC_Irq.c
+Invoking: Standard S32DS C Compiler
+arm-none-eabi-gcc "@RTD/src/Axbs_Ip.args" -MMD -MP -MF"RTD/src/Power_Ip_PMC.d" -MT"RTD/src/Power_Ip_PMC.o" -o "RTD/src/Power_Ip_PMC.o" "../RTD/src/Power_Ip_PMC.c"
+Finished building: ../RTD/src/Power_Ip_MC_ME.c
+ 
+Invoking: Standard S32DS C Compiler
+Finished building: ../RTD/src/Power_Ip_FLASH.c
+Finished building: ../RTD/src/Power_Ip_MC_RGM_Irq.c
+ 
+arm-none-eabi-gcc "@RTD/src/Axbs_Ip.args" -MMD -MP -MF"RTD/src/Power_Ip_PMC_Irq.d" -MT"RTD/src/Power_Ip_PMC_Irq.o" -o "RTD/src/Power_Ip_PMC_Irq.o" "../RTD/src/Power_Ip_PMC_Irq.c"
+ 
+Building file: ../RTD/src/Power_Ip_Private.c
+Building file: ../RTD/src/Rtc_Ip.c
+Finished building: ../RTD/src/Power_Ip_MC_RGM.c
+Invoking: Standard S32DS C Compiler
+arm-none-eabi-gcc "@RTD/src/Axbs_Ip.args" -MMD -MP -MF"RTD/src/Rtc_Ip.d" -MT"RTD/src/Rtc_Ip.o" -o "RTD/src/Rtc_Ip.o" "../RTD/src/Rtc_Ip.c"
+ 
+Invoking: Standard S32DS C Compiler
+arm-none-eabi-gcc "@RTD/src/Axbs_Ip.args" -MMD -MP -MF"RTD/src/Power_Ip_Private.d" -MT"RTD/src/Power_Ip_Private.o" -o "RTD/src/Power_Ip_Private.o" "../RTD/src/Power_Ip_Private.c"
+Building file: ../RTD/src/SchM_Adc.c
+Finished building: ../RTD/src/Power_Ip_PMC.c
+Invoking: Standard S32DS C Compiler
+arm-none-eabi-gcc "@RTD/src/Axbs_Ip.args" -MMD -MP -MF"RTD/src/SchM_Adc.d" -MT"RTD/src/SchM_Adc.o" -o "RTD/src/SchM_Adc.o" "../RTD/src/SchM_Adc.c"
+ 
+Building file: ../RTD/src/SchM_BaseNXP.c
+Building file: ../RTD/src/SchM_Can_43_FLEXCAN.c
+Finished building: ../RTD/src/Power_Ip_PMC_Irq.c
+Invoking: Standard S32DS C Compiler
+arm-none-eabi-gcc "@RTD/src/Axbs_Ip.args" -MMD -MP -MF"RTD/src/SchM_Can_43_FLEXCAN.d" -MT"RTD/src/SchM_Can_43_FLEXCAN.o" -o "RTD/src/SchM_Can_43_FLEXCAN.o" "../RTD/src/SchM_Can_43_FLEXCAN.c"
+ 
+Invoking: Standard S32DS C Compiler
+arm-none-eabi-gcc "@RTD/src/Axbs_Ip.args" -MMD -MP -MF"RTD/src/SchM_BaseNXP.d" -MT"RTD/src/SchM_BaseNXP.o" -o "RTD/src/SchM_BaseNXP.o" "../RTD/src/SchM_BaseNXP.c"
+Building file: ../RTD/src/SchM_Dio.c
+Building file: ../RTD/src/SchM_Gpt.c
+Invoking: Standard S32DS C Compiler
+Finished building: ../RTD/src/Rtc_Ip.c
+Invoking: Standard S32DS C Compiler
+arm-none-eabi-gcc "@RTD/src/Axbs_Ip.args" -MMD -MP -MF"RTD/src/SchM_Gpt.d" -MT"RTD/src/SchM_Gpt.o" -o "RTD/src/SchM_Gpt.o" "../RTD/src/SchM_Gpt.c"
+Finished building: ../RTD/src/Power_Ip_Private.c
+arm-none-eabi-gcc "@RTD/src/Axbs_Ip.args" -MMD -MP -MF"RTD/src/SchM_Dio.d" -MT"RTD/src/SchM_Dio.o" -o "RTD/src/SchM_Dio.o" "../RTD/src/SchM_Dio.c"
+ 
+ 
+Building file: ../RTD/src/SchM_Icu.c
+Building file: ../RTD/src/SchM_Mcl.c
+Invoking: Standard S32DS C Compiler
+Invoking: Standard S32DS C Compiler
+Finished building: ../RTD/src/SchM_BaseNXP.c
+Finished building: ../RTD/src/SchM_Can_43_FLEXCAN.c
+ 
+ 
+arm-none-eabi-gcc "@RTD/src/Axbs_Ip.args" -MMD -MP -MF"RTD/src/SchM_Icu.d" -MT"RTD/src/SchM_Icu.o" -o "RTD/src/SchM_Icu.o" "../RTD/src/SchM_Icu.c"
+Finished building: ../RTD/src/SchM_Adc.c
+arm-none-eabi-gcc "@RTD/src/Axbs_Ip.args" -MMD -MP -MF"RTD/src/SchM_Mcl.d" -MT"RTD/src/SchM_Mcl.o" -o "RTD/src/SchM_Mcl.o" "../RTD/src/SchM_Mcl.c"
+ 
+Finished building: ../RTD/src/SchM_Dio.c
+Building file: ../RTD/src/SchM_Mcu.c
+ 
+Invoking: Standard S32DS C Compiler
+arm-none-eabi-gcc "@RTD/src/Axbs_Ip.args" -MMD -MP -MF"RTD/src/SchM_Mcu.d" -MT"RTD/src/SchM_Mcu.o" -o "RTD/src/SchM_Mcu.o" "../RTD/src/SchM_Mcu.c"
+Finished building: ../RTD/src/SchM_Gpt.c
+ 
+Building file: ../RTD/src/SchM_Mem_43_INFLS.c
+Building file: ../RTD/src/SchM_Port.c
+Invoking: Standard S32DS C Compiler
+Invoking: Standard S32DS C Compiler
+arm-none-eabi-gcc "@RTD/src/Axbs_Ip.args" -MMD -MP -MF"RTD/src/SchM_Mem_43_INFLS.d" -MT"RTD/src/SchM_Mem_43_INFLS.o" -o "RTD/src/SchM_Mem_43_INFLS.o" "../RTD/src/SchM_Mem_43_INFLS.c"
+Building file: ../RTD/src/SchM_Rm.c
+arm-none-eabi-gcc "@RTD/src/Axbs_Ip.args" -MMD -MP -MF"RTD/src/SchM_Port.d" -MT"RTD/src/SchM_Port.o" -o "RTD/src/SchM_Port.o" "../RTD/src/SchM_Port.c"
+Building file: ../RTD/src/SchM_Spi.c
+Invoking: Standard S32DS C Compiler
+Finished building: ../RTD/src/SchM_Icu.c
+arm-none-eabi-gcc "@RTD/src/Axbs_Ip.args" -MMD -MP -MF"RTD/src/SchM_Rm.d" -MT"RTD/src/SchM_Rm.o" -o "RTD/src/SchM_Rm.o" "../RTD/src/SchM_Rm.c"
+Invoking: Standard S32DS C Compiler
+arm-none-eabi-gcc "@RTD/src/Axbs_Ip.args" -MMD -MP -MF"RTD/src/SchM_Spi.d" -MT"RTD/src/SchM_Spi.o" -o "RTD/src/SchM_Spi.o" "../RTD/src/SchM_Spi.c"
+Finished building: ../RTD/src/SchM_Mcu.c
+Finished building: ../RTD/src/SchM_Mcl.c
+ 
+ 
+ 
+Building file: ../RTD/src/SchM_Uart.c
+Building file: ../RTD/src/SchM_Wdg.c
+Invoking: Standard S32DS C Compiler
+arm-none-eabi-gcc "@RTD/src/Axbs_Ip.args" -MMD -MP -MF"RTD/src/SchM_Uart.d" -MT"RTD/src/SchM_Uart.o" -o "RTD/src/SchM_Uart.o" "../RTD/src/SchM_Uart.c"
+Invoking: Standard S32DS C Compiler
+arm-none-eabi-gcc "@RTD/src/Axbs_Ip.args" -MMD -MP -MF"RTD/src/SchM_Wdg.d" -MT"RTD/src/SchM_Wdg.o" -o "RTD/src/SchM_Wdg.o" "../RTD/src/SchM_Wdg.c"
+Finished building: ../RTD/src/SchM_Port.c
+Finished building: ../RTD/src/SchM_Mem_43_INFLS.c
+ 
+Finished building: ../RTD/src/SchM_Rm.c
+Finished building: ../RTD/src/SchM_Spi.c
+ 
+ 
+ 
+Building file: ../RTD/src/Sdadc_Ip.c
+Building file: ../RTD/src/Sdadc_Ip_Irq.c
+Invoking: Standard S32DS C Compiler
+arm-none-eabi-gcc "@RTD/src/Axbs_Ip.args" -MMD -MP -MF"RTD/src/Sdadc_Ip.d" -MT"RTD/src/Sdadc_Ip.o" -o "RTD/src/Sdadc_Ip.o" "../RTD/src/Sdadc_Ip.c"
+Invoking: Standard S32DS C Compiler
+arm-none-eabi-gcc "@RTD/src/Axbs_Ip.args" -MMD -MP -MF"RTD/src/Sdadc_Ip_Irq.d" -MT"RTD/src/Sdadc_Ip_Irq.o" -o "RTD/src/Sdadc_Ip_Irq.o" "../RTD/src/Sdadc_Ip_Irq.c"
+Building file: ../RTD/src/Sema42_Ip.c
+Finished building: ../RTD/src/SchM_Wdg.c
+Invoking: Standard S32DS C Compiler
+ 
+arm-none-eabi-gcc "@RTD/src/Axbs_Ip.args" -MMD -MP -MF"RTD/src/Sema42_Ip.d" -MT"RTD/src/Sema42_Ip.o" -o "RTD/src/Sema42_Ip.o" "../RTD/src/Sema42_Ip.c"
+Finished building: ../RTD/src/SchM_Uart.c
+ 
+Building file: ../RTD/src/Siul2_Dio_Ip.c
+Building file: ../RTD/src/Siul2_Icu_Ip.c
+Invoking: Standard S32DS C Compiler
+Building file: ../RTD/src/Siul2_Icu_Ip_Irq.c
+Invoking: Standard S32DS C Compiler
+arm-none-eabi-gcc "@RTD/src/Axbs_Ip.args" -MMD -MP -MF"RTD/src/Siul2_Icu_Ip.d" -MT"RTD/src/Siul2_Icu_Ip.o" -o "RTD/src/Siul2_Icu_Ip.o" "../RTD/src/Siul2_Icu_Ip.c"
+Invoking: Standard S32DS C Compiler
+arm-none-eabi-gcc "@RTD/src/Axbs_Ip.args" -MMD -MP -MF"RTD/src/Siul2_Icu_Ip_Irq.d" -MT"RTD/src/Siul2_Icu_Ip_Irq.o" -o "RTD/src/Siul2_Icu_Ip_Irq.o" "../RTD/src/Siul2_Icu_Ip_Irq.c"
+arm-none-eabi-gcc "@RTD/src/Axbs_Ip.args" -MMD -MP -MF"RTD/src/Siul2_Dio_Ip.d" -MT"RTD/src/Siul2_Dio_Ip.o" -o "RTD/src/Siul2_Dio_Ip.o" "../RTD/src/Siul2_Dio_Ip.c"
+Finished building: ../RTD/src/Sdadc_Ip_Irq.c
+Finished building: ../RTD/src/Sdadc_Ip.c
+Finished building: ../RTD/src/Sema42_Ip.c
+ 
+ 
+ 
+Building file: ../RTD/src/Siul2_Port_Ip.c
+Building file: ../RTD/src/Stm_Ip.c
+Invoking: Standard S32DS C Compiler
+Building file: ../RTD/src/Swt_Ip.c
+Invoking: Standard S32DS C Compiler
+arm-none-eabi-gcc "@RTD/src/Axbs_Ip.args" -MMD -MP -MF"RTD/src/Stm_Ip.d" -MT"RTD/src/Stm_Ip.o" -o "RTD/src/Stm_Ip.o" "../RTD/src/Stm_Ip.c"
+Invoking: Standard S32DS C Compiler
+arm-none-eabi-gcc "@RTD/src/Axbs_Ip.args" -MMD -MP -MF"RTD/src/Swt_Ip.d" -MT"RTD/src/Swt_Ip.o" -o "RTD/src/Swt_Ip.o" "../RTD/src/Swt_Ip.c"
+arm-none-eabi-gcc "@RTD/src/Axbs_Ip.args" -MMD -MP -MF"RTD/src/Siul2_Port_Ip.d" -MT"RTD/src/Siul2_Port_Ip.o" -o "RTD/src/Siul2_Port_Ip.o" "../RTD/src/Siul2_Port_Ip.c"
+Building file: ../RTD/src/Swt_Ip_Irq.c
+Building file: ../RTD/src/Trgmux_Ip.c
+Finished building: ../RTD/src/Siul2_Icu_Ip_Irq.c
+Finished building: ../RTD/src/Siul2_Dio_Ip.c
+ 
+ 
+Finished building: ../RTD/src/Siul2_Icu_Ip.c
+Invoking: Standard S32DS C Compiler
+arm-none-eabi-gcc "@RTD/src/Axbs_Ip.args" -MMD -MP -MF"RTD/src/Swt_Ip_Irq.d" -MT"RTD/src/Swt_Ip_Irq.o" -o "RTD/src/Swt_Ip_Irq.o" "../RTD/src/Swt_Ip_Irq.c"
+ 
+Invoking: Standard S32DS C Compiler
+arm-none-eabi-gcc "@RTD/src/Axbs_Ip.args" -MMD -MP -MF"RTD/src/Trgmux_Ip.d" -MT"RTD/src/Trgmux_Ip.o" -o "RTD/src/Trgmux_Ip.o" "../RTD/src/Trgmux_Ip.c"
+Building file: ../RTD/src/Trgmux_Ip_HwAcc.c
+Invoking: Standard S32DS C Compiler
+Building file: ../RTD/src/Tspc_Port_Ip.c
+Finished building: ../RTD/src/Stm_Ip.c
+Invoking: Standard S32DS C Compiler
+arm-none-eabi-gcc "@RTD/src/Axbs_Ip.args" -MMD -MP -MF"RTD/src/Tspc_Port_Ip.d" -MT"RTD/src/Tspc_Port_Ip.o" -o "RTD/src/Tspc_Port_Ip.o" "../RTD/src/Tspc_Port_Ip.c"
+ 
+arm-none-eabi-gcc "@RTD/src/Axbs_Ip.args" -MMD -MP -MF"RTD/src/Trgmux_Ip_HwAcc.d" -MT"RTD/src/Trgmux_Ip_HwAcc.o" -o "RTD/src/Trgmux_Ip_HwAcc.o" "../RTD/src/Trgmux_Ip_HwAcc.c"
+Finished building: ../RTD/src/Siul2_Port_Ip.c
+Finished building: ../RTD/src/Swt_Ip.c
+Finished building: ../RTD/src/Swt_Ip_Irq.c
+ 
+ 
+ 
+Building file: ../RTD/src/Virt_Wrapper_Ip.c
+Building file: ../RTD/src/Xbic_Ip.c
+Invoking: Standard S32DS C Compiler
+Invoking: Standard S32DS C Compiler
+arm-none-eabi-gcc "@RTD/src/Axbs_Ip.args" -MMD -MP -MF"RTD/src/Virt_Wrapper_Ip.d" -MT"RTD/src/Virt_Wrapper_Ip.o" -o "RTD/src/Virt_Wrapper_Ip.o" "../RTD/src/Virt_Wrapper_Ip.c"
+Finished building: ../RTD/src/Trgmux_Ip.c
+arm-none-eabi-gcc "@RTD/src/Axbs_Ip.args" -MMD -MP -MF"RTD/src/Xbic_Ip.d" -MT"RTD/src/Xbic_Ip.o" -o "RTD/src/Xbic_Ip.o" "../RTD/src/Xbic_Ip.c"
+ 
+Finished building: ../RTD/src/Tspc_Port_Ip.c
+Finished building: ../RTD/src/Trgmux_Ip_HwAcc.c
+ 
+ 
+Building file: ../RTD/src/Xrdc_Ip.c
+Building file: ../Project_Settings/Startup_Code/Vector_Table.s
+Finished building: ../RTD/src/Virt_Wrapper_Ip.c
+Invoking: Standard S32DS Assembler
+arm-none-eabi-gcc "@Project_Settings/Startup_Code/Vector_Table.args" -o "Project_Settings/Startup_Code/Vector_Table.o" "../Project_Settings/Startup_Code/Vector_Table.s"
+ 
+Invoking: Standard S32DS C Compiler
+arm-none-eabi-gcc "@RTD/src/Axbs_Ip.args" -MMD -MP -MF"RTD/src/Xrdc_Ip.d" -MT"RTD/src/Xrdc_Ip.o" -o "RTD/src/Xrdc_Ip.o" "../RTD/src/Xrdc_Ip.c"
+Building file: ../Project_Settings/Startup_Code/exceptions.c
+Finished building: ../RTD/src/Xbic_Ip.c
+Invoking: Standard S32DS C Compiler
+arm-none-eabi-gcc "@Project_Settings/Startup_Code/exceptions.args" -MMD -MP -MF"Project_Settings/Startup_Code/exceptions.d" -MT"Project_Settings/Startup_Code/exceptions.o" -o "Project_Settings/Startup_Code/exceptions.o" "../Project_Settings/Startup_Code/exceptions.c"
+ 
+Finished building: ../Project_Settings/Startup_Code/Vector_Table.s
+Building file: ../Project_Settings/Startup_Code/nvic.c
+ 
+Invoking: Standard S32DS C Compiler
+arm-none-eabi-gcc "@Project_Settings/Startup_Code/exceptions.args" -MMD -MP -MF"Project_Settings/Startup_Code/nvic.d" -MT"Project_Settings/Startup_Code/nvic.o" -o "Project_Settings/Startup_Code/nvic.o" "../Project_Settings/Startup_Code/nvic.c"
+Building file: ../Project_Settings/Startup_Code/startup.c
+Invoking: Standard S32DS C Compiler
+arm-none-eabi-gcc "@Project_Settings/Startup_Code/exceptions.args" -MMD -MP -MF"Project_Settings/Startup_Code/startup.d" -MT"Project_Settings/Startup_Code/startup.o" -o "Project_Settings/Startup_Code/startup.o" "../Project_Settings/Startup_Code/startup.c"
+Building file: ../Project_Settings/Startup_Code/startup_cm7.s
+Invoking: Standard S32DS Assembler
+Building file: ../Project_Settings/Startup_Code/system.c
+Finished building: ../Project_Settings/Startup_Code/exceptions.c
+Invoking: Standard S32DS C Compiler
+ 
+arm-none-eabi-gcc "@Project_Settings/Startup_Code/exceptions.args" -MMD -MP -MF"Project_Settings/Startup_Code/system.d" -MT"Project_Settings/Startup_Code/system.o" -o "Project_Settings/Startup_Code/system.o" "../Project_Settings/Startup_Code/system.c"
+Finished building: ../RTD/src/Xrdc_Ip.c
+ 
+arm-none-eabi-gcc "@Project_Settings/Startup_Code/Vector_Table.args" -o "Project_Settings/Startup_Code/startup_cm7.o" "../Project_Settings/Startup_Code/startup_cm7.s"
+Finished building: ../Project_Settings/Startup_Code/nvic.c
+ 
+Finished building: ../Project_Settings/Startup_Code/startup.c
+Building file: ../FreeRTOS/Source/portable/MemMang/heap_4.c
+ 
+Invoking: Standard S32DS C Compiler
+arm-none-eabi-gcc "@FreeRTOS/Source/portable/MemMang/heap_4.args" -MMD -MP -MF"FreeRTOS/Source/portable/MemMang/heap_4.d" -MT"FreeRTOS/Source/portable/MemMang/heap_4.o" -o "FreeRTOS/Source/portable/MemMang/heap_4.o" "../FreeRTOS/Source/portable/MemMang/heap_4.c"
+Building file: ../FreeRTOS/Source/portable/GCC/ARM_CM7/r0p1/mpu_wrappers.c
+Finished building: ../Project_Settings/Startup_Code/startup_cm7.s
+Invoking: Standard S32DS C Compiler
+Building file: ../FreeRTOS/Source/portable/GCC/ARM_CM7/r0p1/mru_smp.c
+Finished building: ../Project_Settings/Startup_Code/system.c
+Invoking: Standard S32DS C Compiler
+arm-none-eabi-gcc "@FreeRTOS/Source/portable/GCC/ARM_CM7/r0p1/mpu_wrappers.args" -MMD -MP -MF"FreeRTOS/Source/portable/GCC/ARM_CM7/r0p1/mru_smp.d" -MT"FreeRTOS/Source/portable/GCC/ARM_CM7/r0p1/mru_smp.o" -o "FreeRTOS/Source/portable/GCC/ARM_CM7/r0p1/mru_smp.o" "../FreeRTOS/Source/portable/GCC/ARM_CM7/r0p1/mru_smp.c"
+ 
+arm-none-eabi-gcc "@FreeRTOS/Source/portable/GCC/ARM_CM7/r0p1/mpu_wrappers.args" -MMD -MP -MF"FreeRTOS/Source/portable/GCC/ARM_CM7/r0p1/mpu_wrappers.d" -MT"FreeRTOS/Source/portable/GCC/ARM_CM7/r0p1/mpu_wrappers.o" -o "FreeRTOS/Source/portable/GCC/ARM_CM7/r0p1/mpu_wrappers.o" "../FreeRTOS/Source/portable/GCC/ARM_CM7/r0p1/mpu_wrappers.c"
+ 
+Building file: ../FreeRTOS/Source/portable/GCC/ARM_CM7/r0p1/port.c
+Building file: ../FreeRTOS/Source/croutine.c
+Finished building: ../FreeRTOS/Source/portable/MemMang/heap_4.c
+Invoking: Standard S32DS C Compiler
+arm-none-eabi-gcc "@FreeRTOS/Source/croutine.args" -MMD -MP -MF"FreeRTOS/Source/croutine.d" -MT"FreeRTOS/Source/croutine.o" -o "FreeRTOS/Source/croutine.o" "../FreeRTOS/Source/croutine.c"
+ 
+Invoking: Standard S32DS C Compiler
+arm-none-eabi-gcc "@FreeRTOS/Source/portable/GCC/ARM_CM7/r0p1/mpu_wrappers.args" -MMD -MP -MF"FreeRTOS/Source/portable/GCC/ARM_CM7/r0p1/port.d" -MT"FreeRTOS/Source/portable/GCC/ARM_CM7/r0p1/port.o" -o "FreeRTOS/Source/portable/GCC/ARM_CM7/r0p1/port.o" "../FreeRTOS/Source/portable/GCC/ARM_CM7/r0p1/port.c"
+Finished building: ../FreeRTOS/Source/portable/GCC/ARM_CM7/r0p1/mru_smp.c
+ 
+Finished building: ../FreeRTOS/Source/portable/GCC/ARM_CM7/r0p1/mpu_wrappers.c
+Building file: ../FreeRTOS/Source/event_groups.c
+ 
+Invoking: Standard S32DS C Compiler
+Finished building: ../FreeRTOS/Source/croutine.c
+arm-none-eabi-gcc "@FreeRTOS/Source/croutine.args" -MMD -MP -MF"FreeRTOS/Source/event_groups.d" -MT"FreeRTOS/Source/event_groups.o" -o "FreeRTOS/Source/event_groups.o" "../FreeRTOS/Source/event_groups.c"
+Building file: ../FreeRTOS/Source/list.c
+Invoking: Standard S32DS C Compiler
+ 
+arm-none-eabi-gcc "@FreeRTOS/Source/croutine.args" -MMD -MP -MF"FreeRTOS/Source/list.d" -MT"FreeRTOS/Source/list.o" -o "FreeRTOS/Source/list.o" "../FreeRTOS/Source/list.c"
+Finished building: ../FreeRTOS/Source/portable/GCC/ARM_CM7/r0p1/port.c
+ 
+Building file: ../FreeRTOS/Source/queue.c
+Building file: ../FreeRTOS/Source/stream_buffer.c
+Invoking: Standard S32DS C Compiler
+arm-none-eabi-gcc "@FreeRTOS/Source/croutine.args" -MMD -MP -MF"FreeRTOS/Source/queue.d" -MT"FreeRTOS/Source/queue.o" -o "FreeRTOS/Source/queue.o" "../FreeRTOS/Source/queue.c"
+Invoking: Standard S32DS C Compiler
+arm-none-eabi-gcc "@FreeRTOS/Source/croutine.args" -MMD -MP -MF"FreeRTOS/Source/stream_buffer.d" -MT"FreeRTOS/Source/stream_buffer.o" -o "FreeRTOS/Source/stream_buffer.o" "../FreeRTOS/Source/stream_buffer.c"
+Finished building: ../FreeRTOS/Source/event_groups.c
+Building file: ../FreeRTOS/Source/tasks.c
+ 
+Finished building: ../FreeRTOS/Source/list.c
+Invoking: Standard S32DS C Compiler
+arm-none-eabi-gcc "@FreeRTOS/Source/croutine.args" -MMD -MP -MF"FreeRTOS/Source/tasks.d" -MT"FreeRTOS/Source/tasks.o" -o "FreeRTOS/Source/tasks.o" "../FreeRTOS/Source/tasks.c"
+ 
+Building file: ../FreeRTOS/Source/timers.c
+Invoking: Standard S32DS C Compiler
+Finished building: ../FreeRTOS/Source/queue.c
+Finished building: ../FreeRTOS/Source/stream_buffer.c
+ 
+arm-none-eabi-gcc "@FreeRTOS/Source/croutine.args" -MMD -MP -MF"FreeRTOS/Source/timers.d" -MT"FreeRTOS/Source/timers.o" -o "FreeRTOS/Source/timers.o" "../FreeRTOS/Source/timers.c"
+ 
+Finished building: ../FreeRTOS/Source/tasks.c
+ 
+Finished building: ../FreeRTOS/Source/timers.c
+ 
+Building target: Empty_UART.elf
+Invoking: Standard S32DS C Linker
+arm-none-eabi-gcc -o "Empty_UART.elf" "@Empty_UART.args"  
+c:/users/wuzihao/desktop/empty_uart/toolchain/nxp/gcc-10.2-arm32-eabi-b1728/bin/../lib/gcc/arm-none-eabi/10.2.0/../../../../arm-none-eabi/bin/real-ld.exe: warning: c:/users/wuzihao/desktop/empty_uart/toolchain/nxp/gcc-10.2-arm32-eabi-b1728/bin/../lib/gcc/arm-none-eabi/10.2.0/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard\libc_nano.a(lib_a-memcmp.o) uses variable-size enums yet the output is to use 32-bit enums; use of enum values across objects may fail
+c:/users/wuzihao/desktop/empty_uart/toolchain/nxp/gcc-10.2-arm32-eabi-b1728/bin/../lib/gcc/arm-none-eabi/10.2.0/../../../../arm-none-eabi/bin/real-ld.exe: warning: c:/users/wuzihao/desktop/empty_uart/toolchain/nxp/gcc-10.2-arm32-eabi-b1728/bin/../lib/gcc/arm-none-eabi/10.2.0/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard\libc_nano.a(lib_a-memcpy-stub.o) uses variable-size enums yet the output is to use 32-bit enums; use of enum values across objects may fail
+c:/users/wuzihao/desktop/empty_uart/toolchain/nxp/gcc-10.2-arm32-eabi-b1728/bin/../lib/gcc/arm-none-eabi/10.2.0/../../../../arm-none-eabi/bin/real-ld.exe: warning: c:/users/wuzihao/desktop/empty_uart/toolchain/nxp/gcc-10.2-arm32-eabi-b1728/bin/../lib/gcc/arm-none-eabi/10.2.0/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard\libc_nano.a(lib_a-memmove.o) uses variable-size enums yet the output is to use 32-bit enums; use of enum values across objects may fail
+c:/users/wuzihao/desktop/empty_uart/toolchain/nxp/gcc-10.2-arm32-eabi-b1728/bin/../lib/gcc/arm-none-eabi/10.2.0/../../../../arm-none-eabi/bin/real-ld.exe: warning: c:/users/wuzihao/desktop/empty_uart/toolchain/nxp/gcc-10.2-arm32-eabi-b1728/bin/../lib/gcc/arm-none-eabi/10.2.0/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard\libc_nano.a(lib_a-memset.o) uses variable-size enums yet the output is to use 32-bit enums; use of enum values across objects may fail
+c:/users/wuzihao/desktop/empty_uart/toolchain/nxp/gcc-10.2-arm32-eabi-b1728/bin/../lib/gcc/arm-none-eabi/10.2.0/../../../../arm-none-eabi/bin/real-ld.exe: warning: c:/users/wuzihao/desktop/empty_uart/toolchain/nxp/gcc-10.2-arm32-eabi-b1728/bin/../lib/gcc/arm-none-eabi/10.2.0/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard\libc_nano.a(lib_a-snprintf.o) uses variable-size enums yet the output is to use 32-bit enums; use of enum values across objects may fail
+c:/users/wuzihao/desktop/empty_uart/toolchain/nxp/gcc-10.2-arm32-eabi-b1728/bin/../lib/gcc/arm-none-eabi/10.2.0/../../../../arm-none-eabi/bin/real-ld.exe: warning: c:/users/wuzihao/desktop/empty_uart/toolchain/nxp/gcc-10.2-arm32-eabi-b1728/bin/../lib/gcc/arm-none-eabi/10.2.0/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard\libc_nano.a(lib_a-strcpy.o) uses variable-size enums yet the output is to use 32-bit enums; use of enum values across objects may fail
+c:/users/wuzihao/desktop/empty_uart/toolchain/nxp/gcc-10.2-arm32-eabi-b1728/bin/../lib/gcc/arm-none-eabi/10.2.0/../../../../arm-none-eabi/bin/real-ld.exe: warning: c:/users/wuzihao/desktop/empty_uart/toolchain/nxp/gcc-10.2-arm32-eabi-b1728/bin/../lib/gcc/arm-none-eabi/10.2.0/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard\libc_nano.a(lib_a-impure.o) uses variable-size enums yet the output is to use 32-bit enums; use of enum values across objects may fail
+c:/users/wuzihao/desktop/empty_uart/toolchain/nxp/gcc-10.2-arm32-eabi-b1728/bin/../lib/gcc/arm-none-eabi/10.2.0/../../../../arm-none-eabi/bin/real-ld.exe: warning: c:/users/wuzihao/desktop/empty_uart/toolchain/nxp/gcc-10.2-arm32-eabi-b1728/bin/../lib/gcc/arm-none-eabi/10.2.0/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard\libc_nano.a(lib_a-nano-svfprintf.o) uses variable-size enums yet the output is to use 32-bit enums; use of enum values across objects may fail
+c:/users/wuzihao/desktop/empty_uart/toolchain/nxp/gcc-10.2-arm32-eabi-b1728/bin/../lib/gcc/arm-none-eabi/10.2.0/../../../../arm-none-eabi/bin/real-ld.exe: warning: c:/users/wuzihao/desktop/empty_uart/toolchain/nxp/gcc-10.2-arm32-eabi-b1728/bin/../lib/gcc/arm-none-eabi/10.2.0/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard\libc_nano.a(lib_a-nano-vfprintf_i.o) uses variable-size enums yet the output is to use 32-bit enums; use of enum values across objects may fail
+c:/users/wuzihao/desktop/empty_uart/toolchain/nxp/gcc-10.2-arm32-eabi-b1728/bin/../lib/gcc/arm-none-eabi/10.2.0/../../../../arm-none-eabi/bin/real-ld.exe: warning: c:/users/wuzihao/desktop/empty_uart/toolchain/nxp/gcc-10.2-arm32-eabi-b1728/bin/../lib/gcc/arm-none-eabi/10.2.0/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard\libc_nano.a(lib_a-nano-freer.o) uses variable-size enums yet the output is to use 32-bit enums; use of enum values across objects may fail
+c:/users/wuzihao/desktop/empty_uart/toolchain/nxp/gcc-10.2-arm32-eabi-b1728/bin/../lib/gcc/arm-none-eabi/10.2.0/../../../../arm-none-eabi/bin/real-ld.exe: warning: c:/users/wuzihao/desktop/empty_uart/toolchain/nxp/gcc-10.2-arm32-eabi-b1728/bin/../lib/gcc/arm-none-eabi/10.2.0/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard\libc_nano.a(lib_a-nano-mallocr.o) uses variable-size enums yet the output is to use 32-bit enums; use of enum values across objects may fail
+c:/users/wuzihao/desktop/empty_uart/toolchain/nxp/gcc-10.2-arm32-eabi-b1728/bin/../lib/gcc/arm-none-eabi/10.2.0/../../../../arm-none-eabi/bin/real-ld.exe: warning: c:/users/wuzihao/desktop/empty_uart/toolchain/nxp/gcc-10.2-arm32-eabi-b1728/bin/../lib/gcc/arm-none-eabi/10.2.0/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard\libc_nano.a(lib_a-nano-reallocr.o) uses variable-size enums yet the output is to use 32-bit enums; use of enum values across objects may fail
+c:/users/wuzihao/desktop/empty_uart/toolchain/nxp/gcc-10.2-arm32-eabi-b1728/bin/../lib/gcc/arm-none-eabi/10.2.0/../../../../arm-none-eabi/bin/real-ld.exe: warning: c:/users/wuzihao/desktop/empty_uart/toolchain/nxp/gcc-10.2-arm32-eabi-b1728/bin/../lib/gcc/arm-none-eabi/10.2.0/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard\libc_nano.a(lib_a-sbrkr.o) uses variable-size enums yet the output is to use 32-bit enums; use of enum values across objects may fail
+c:/users/wuzihao/desktop/empty_uart/toolchain/nxp/gcc-10.2-arm32-eabi-b1728/bin/../lib/gcc/arm-none-eabi/10.2.0/../../../../arm-none-eabi/bin/real-ld.exe: warning: c:/users/wuzihao/desktop/empty_uart/toolchain/nxp/gcc-10.2-arm32-eabi-b1728/bin/../lib/gcc/arm-none-eabi/10.2.0/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard\libc_nano.a(lib_a-mlock.o) uses variable-size enums yet the output is to use 32-bit enums; use of enum values across objects may fail
+c:/users/wuzihao/desktop/empty_uart/toolchain/nxp/gcc-10.2-arm32-eabi-b1728/bin/../lib/gcc/arm-none-eabi/10.2.0/../../../../arm-none-eabi/bin/real-ld.exe: warning: c:/users/wuzihao/desktop/empty_uart/toolchain/nxp/gcc-10.2-arm32-eabi-b1728/bin/../lib/gcc/arm-none-eabi/10.2.0/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard\libc_nano.a(lib_a-nano-msizer.o) uses variable-size enums yet the output is to use 32-bit enums; use of enum values across objects may fail
+c:/users/wuzihao/desktop/empty_uart/toolchain/nxp/gcc-10.2-arm32-eabi-b1728/bin/../lib/gcc/arm-none-eabi/10.2.0/../../../../arm-none-eabi/bin/real-ld.exe: warning: c:/users/wuzihao/desktop/empty_uart/toolchain/nxp/gcc-10.2-arm32-eabi-b1728/bin/../lib/gcc/arm-none-eabi/10.2.0/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard\libc_nano.a(lib_a-reent.o) uses variable-size enums yet the output is to use 32-bit enums; use of enum values across objects may fail
+c:/users/wuzihao/desktop/empty_uart/toolchain/nxp/gcc-10.2-arm32-eabi-b1728/bin/../lib/gcc/arm-none-eabi/10.2.0/../../../../arm-none-eabi/bin/real-ld.exe: warning: c:/users/wuzihao/desktop/empty_uart/toolchain/nxp/gcc-10.2-arm32-eabi-b1728/bin/../lib/gcc/arm-none-eabi/10.2.0/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard\libm.a(lib_a-sf_fmax.o) uses variable-size enums yet the output is to use 32-bit enums; use of enum values across objects may fail
+c:/users/wuzihao/desktop/empty_uart/toolchain/nxp/gcc-10.2-arm32-eabi-b1728/bin/../lib/gcc/arm-none-eabi/10.2.0/../../../../arm-none-eabi/bin/real-ld.exe: warning: c:/users/wuzihao/desktop/empty_uart/toolchain/nxp/gcc-10.2-arm32-eabi-b1728/bin/../lib/gcc/arm-none-eabi/10.2.0/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard\libm.a(lib_a-sf_fpclassify.o) uses variable-size enums yet the output is to use 32-bit enums; use of enum values across objects may fail
+c:/users/wuzihao/desktop/empty_uart/toolchain/nxp/gcc-10.2-arm32-eabi-b1728/bin/../lib/gcc/arm-none-eabi/10.2.0/../../../../arm-none-eabi/bin/real-ld.exe: warning: c:/users/wuzihao/desktop/empty_uart/toolchain/nxp/gcc-10.2-arm32-eabi-b1728/bin/../lib/gcc/arm-none-eabi/10.2.0/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard\libm.a(lib_a-wf_fmod.o) uses variable-size enums yet the output is to use 32-bit enums; use of enum values across objects may fail
+c:/users/wuzihao/desktop/empty_uart/toolchain/nxp/gcc-10.2-arm32-eabi-b1728/bin/../lib/gcc/arm-none-eabi/10.2.0/../../../../arm-none-eabi/bin/real-ld.exe: warning: c:/users/wuzihao/desktop/empty_uart/toolchain/nxp/gcc-10.2-arm32-eabi-b1728/bin/../lib/gcc/arm-none-eabi/10.2.0/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard\libm.a(lib_a-wf_remainder.o) uses variable-size enums yet the output is to use 32-bit enums; use of enum values across objects may fail
+c:/users/wuzihao/desktop/empty_uart/toolchain/nxp/gcc-10.2-arm32-eabi-b1728/bin/../lib/gcc/arm-none-eabi/10.2.0/../../../../arm-none-eabi/bin/real-ld.exe: warning: c:/users/wuzihao/desktop/empty_uart/toolchain/nxp/gcc-10.2-arm32-eabi-b1728/bin/../lib/gcc/arm-none-eabi/10.2.0/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard\libm.a(lib_a-ef_fmod.o) uses variable-size enums yet the output is to use 32-bit enums; use of enum values across objects may fail
+c:/users/wuzihao/desktop/empty_uart/toolchain/nxp/gcc-10.2-arm32-eabi-b1728/bin/../lib/gcc/arm-none-eabi/10.2.0/../../../../arm-none-eabi/bin/real-ld.exe: warning: c:/users/wuzihao/desktop/empty_uart/toolchain/nxp/gcc-10.2-arm32-eabi-b1728/bin/../lib/gcc/arm-none-eabi/10.2.0/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard\libm.a(lib_a-ef_remainder.o) uses variable-size enums yet the output is to use 32-bit enums; use of enum values across objects may fail
+c:/users/wuzihao/desktop/empty_uart/toolchain/nxp/gcc-10.2-arm32-eabi-b1728/bin/../lib/gcc/arm-none-eabi/10.2.0/../../../../arm-none-eabi/bin/real-ld.exe: warning: c:/users/wuzihao/desktop/empty_uart/toolchain/nxp/gcc-10.2-arm32-eabi-b1728/bin/../lib/gcc/arm-none-eabi/10.2.0/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard\libm.a(lib_a-sf_fabs.o) uses variable-size enums yet the output is to use 32-bit enums; use of enum values across objects may fail
+c:/users/wuzihao/desktop/empty_uart/toolchain/nxp/gcc-10.2-arm32-eabi-b1728/bin/../lib/gcc/arm-none-eabi/10.2.0/../../../../arm-none-eabi/bin/real-ld.exe: warning: c:/users/wuzihao/desktop/empty_uart/toolchain/nxp/gcc-10.2-arm32-eabi-b1728/bin/../lib/gcc/arm-none-eabi/10.2.0/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard\libm.a(lib_a-s_lib_ver.o) uses variable-size enums yet the output is to use 32-bit enums; use of enum values across objects may fail
+c:/users/wuzihao/desktop/empty_uart/toolchain/nxp/gcc-10.2-arm32-eabi-b1728/bin/../lib/gcc/arm-none-eabi/10.2.0/../../../../arm-none-eabi/bin/real-ld.exe: warning: c:/users/wuzihao/desktop/empty_uart/toolchain/nxp/gcc-10.2-arm32-eabi-b1728/bin/../lib/gcc/arm-none-eabi/10.2.0/thumb/v7e-m+fp/hard\libgcc.a(_udivmoddi4.o) uses variable-size enums yet the output is to use 32-bit enums; use of enum values across objects may fail
+c:/users/wuzihao/desktop/empty_uart/toolchain/nxp/gcc-10.2-arm32-eabi-b1728/bin/../lib/gcc/arm-none-eabi/10.2.0/../../../../arm-none-eabi/bin/real-ld.exe: warning: c:/users/wuzihao/desktop/empty_uart/toolchain/nxp/gcc-10.2-arm32-eabi-b1728/bin/../lib/gcc/arm-none-eabi/10.2.0/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard\libg_nano.a(lib_a-errno.o) uses variable-size enums yet the output is to use 32-bit enums; use of enum values across objects may fail
+c:/users/wuzihao/desktop/empty_uart/toolchain/nxp/gcc-10.2-arm32-eabi-b1728/bin/../lib/gcc/arm-none-eabi/10.2.0/../../../../arm-none-eabi/bin/real-ld.exe: warning: c:/users/wuzihao/desktop/empty_uart/toolchain/nxp/gcc-10.2-arm32-eabi-b1728/bin/../lib/gcc/arm-none-eabi/10.2.0/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard\libnosys.a(sbrk.o) uses variable-size enums yet the output is to use 32-bit enums; use of enum values across objects may fail
+Finished building target: Empty_UART.elf
+ 
+Invoking: Standard S32DS Print Size
+arm-none-eabi-size --format=berkeley Empty_UART.elf
+   text	   data	    bss	    dec	    hex	filename
+ 124808	      4	  56556	 181368	  2c478	Empty_UART.elf
+Finished building: Empty_UART.siz
+ 
+
+18:25:33 Build Finished. 0 errors, 0 warnings. (took 26s.359ms)
+
+Headless build completed successfully

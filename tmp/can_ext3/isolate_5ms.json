@@ -1,0 +1,80 @@
+{
+  "utc": "2026-12-23T12:18:58.594008+00:00",
+  "port": "COM51",
+  "seed": "0x403805cc",
+  "elf_sha256": "56cb43288a7c739c43c54d6639fd011672a95c4a3dfbaa10487ccf3cf74c3318",
+  "batches": [
+    {
+      "mode": "reject",
+      "can_id": "0x1021106",
+      "count": 512,
+      "gap_ms": 5,
+      "diagnostics": {
+        "last": 2,
+        "used": 0,
+        "peak": 32,
+        "wm": 0
+      },
+      "last": {
+        "rx": 20736,
+        "tx": 20736,
+        "a": 20736,
+        "b": 20736,
+        "d": 20736,
+        "drop": 0,
+        "fail": 0,
+        "err": 4,
+        "off": 0
+      },
+      "diagnostics_before": {
+        "last": 2,
+        "used": 0,
+        "peak": 32,
+        "wm": 0
+      },
+      "before": {
+        "rx": 20736,
+        "tx": 20736,
+        "a": 20736,
+        "b": 20736,
+        "d": 20736,
+        "drop": 0,
+        "fail": 0,
+        "err": 4,
+        "off": 0
+      },
+      "submitted": 512,
+      "seconds": 2.9934779000031995,
+      "after": {
+        "rx": 20736,
+        "tx": 20736,
+        "a": 20736,
+        "b": 20736,
+        "d": 20736,
+        "drop": 0,
+        "fail": 0,
+        "err": 6,
+        "off": 0
+      },
+      "diagnostics_after": {
+        "last": 2,
+        "used": 0,
+        "peak": 32,
+        "wm": 0
+      },
+      "delta": {
+        "rx": 0,
+        "tx": 0,
+        "a": 0,
+        "b": 0,
+        "d": 0,
+        "drop": 0,
+        "fail": 0,
+        "err": 2,
+        "off": 0
+      }
+    }
+  ],
+  "ok": false,
+  "error": "OSError: unexpected CAN traffic or ZLG error 1000000000000000"
+}

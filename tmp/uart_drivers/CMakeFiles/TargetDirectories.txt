@@ -1,0 +1,6 @@
+C:/Users/wuzihao/Desktop/Empty_UART/tmp/uart_drivers/CMakeFiles/uart_board_a.dir
+C:/Users/wuzihao/Desktop/Empty_UART/tmp/uart_drivers/CMakeFiles/uart_board_b.dir
+C:/Users/wuzihao/Desktop/Empty_UART/tmp/uart_drivers/CMakeFiles/uart_seven.dir
+C:/Users/wuzihao/Desktop/Empty_UART/tmp/uart_drivers/CMakeFiles/test.dir
+C:/Users/wuzihao/Desktop/Empty_UART/tmp/uart_drivers/CMakeFiles/edit_cache.dir
+C:/Users/wuzihao/Desktop/Empty_UART/tmp/uart_drivers/CMakeFiles/rebuild_cache.dir

@@ -1,0 +1,4 @@
+C:/Users/wuzihao/Desktop/Empty_UART/tmp/ringbuffer/CMakeFiles/ring_buffer_test.dir
+C:/Users/wuzihao/Desktop/Empty_UART/tmp/ringbuffer/CMakeFiles/test.dir
+C:/Users/wuzihao/Desktop/Empty_UART/tmp/ringbuffer/CMakeFiles/edit_cache.dir
+C:/Users/wuzihao/Desktop/Empty_UART/tmp/ringbuffer/CMakeFiles/rebuild_cache.dir

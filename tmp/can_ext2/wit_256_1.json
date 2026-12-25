@@ -1,0 +1,60 @@
+{
+  "utc": "2026-12-23T12:12:52.259016+00:00",
+  "adapter": "wit",
+  "port": "COM51",
+  "wit": "COM61",
+  "count": 256,
+  "window": 1,
+  "seed": "0x2396511",
+  "request": "0x1021105",
+  "reply": "0x105a102",
+  "elf": "C:\\Users\\wuzihao\\Desktop\\Empty_UART\\build\\Empty_UART_ram.elf",
+  "elf_sha256": "5fa8f625e80a2743fe823db802b02b84ceef812b7ceb49f0615f1c1d1f102f4b",
+  "ok": true,
+  "last": {
+    "rx": 1670,
+    "tx": 1670,
+    "a": 1670,
+    "b": 1670,
+    "d": 1670,
+    "drop": 0,
+    "fail": 0,
+    "err": 0,
+    "off": 0
+  },
+  "before": {
+    "rx": 1414,
+    "tx": 1414,
+    "a": 1414,
+    "b": 1414,
+    "d": 1414,
+    "drop": 0,
+    "fail": 0,
+    "err": 0,
+    "off": 0
+  },
+  "exchange_seconds": 0.5947413000103552,
+  "verified": 256,
+  "delta": {
+    "rx": 256,
+    "tx": 256,
+    "a": 256,
+    "b": 256,
+    "d": 256,
+    "drop": 0,
+    "fail": 0,
+    "err": 0,
+    "off": 0
+  },
+  "after": {
+    "rx": 1670,
+    "tx": 1670,
+    "a": 1670,
+    "b": 1670,
+    "d": 1670,
+    "drop": 0,
+    "fail": 0,
+    "err": 0,
+    "off": 0
+  }
+}

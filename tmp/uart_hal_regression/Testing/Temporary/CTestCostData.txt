@@ -1,0 +1,3 @@
+s32k396_uart_registers 2 0.108077
+s32k396_uart_freertos 2 0.10919
+---

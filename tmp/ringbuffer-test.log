@@ -1,0 +1,8 @@
+Internal ctest changing into directory: C:/Users/wuzihao/Desktop/Empty_UART/tmp/ringbuffer
+Test project C:/Users/wuzihao/Desktop/Empty_UART/tmp/ringbuffer
+    Start 1: ring_buffer
+1/1 Test #1: ring_buffer ......................   Passed    0.13 sec
+
+100% tests passed, 0 tests failed out of 1
+
+Total Test time (real) =   0.14 sec

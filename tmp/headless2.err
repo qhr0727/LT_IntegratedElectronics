@@ -1,0 +1,71 @@
+SLF4J: No SLF4J providers were found.
+SLF4J: Defaulting to no-operation (NOP) logger implementation
+SLF4J: See https://www.slf4j.org/codes.html#noProviders for further details.
+Managed Build system manifest file error: Duplicate identifier gnu.c.compiler.option.debugging.sanitaddress for element type Option.
+
+Managed Build system manifest file error: Duplicate identifier gnu.c.compiler.option.debugging.sanitpointers for element type Option.
+
+Managed Build system manifest file error: Duplicate identifier gnu.c.compiler.option.debugging.sanitaddress for element type Option.
+
+Managed Build system manifest file error: Duplicate identifier gnu.c.compiler.option.debugging.sanitpointers for element type Option.
+
+Managed Build system manifest file error: Duplicate identifier gnu.c.compiler.option.debugging.sanitaddress for element type Option.
+
+Managed Build system manifest file error: Duplicate identifier gnu.c.compiler.option.debugging.sanitpointers for element type Option.
+
+Managed Build system manifest file error: Duplicate identifier gnu.c.compiler.option.debugging.sanitthread for element type Option.
+
+Managed Build system manifest file error: Duplicate identifier gnu.c.compiler.option.debugging.sanitleak for element type Option.
+
+Managed Build system manifest file error: Duplicate identifier gnu.c.compiler.option.debugging.sanitaddress for element type Option.
+
+Managed Build system manifest file error: Duplicate identifier gnu.c.compiler.option.debugging.sanitpointers for element type Option.
+
+Managed Build system manifest file error: Duplicate identifier gnu.c.compiler.option.debugging.sanitthread for element type Option.
+
+Managed Build system manifest file error: Duplicate identifier gnu.c.compiler.option.debugging.sanitleak for element type Option.
+
+Managed Build system manifest file error: Duplicate identifier gnu.cpp.compiler.option.debugging.sanitaddress for element type Option.
+
+Managed Build system manifest file error: Duplicate identifier gnu.cpp.compiler.option.debugging.sanitpointers for element type Option.
+
+Managed Build system manifest file error: Duplicate identifier gnu.cpp.compiler.option.debugging.sanitthread for element type Option.
+
+Managed Build system manifest file error: Duplicate identifier gnu.cpp.compiler.option.debugging.sanitleak for element type Option.
+
+Managed Build system manifest file error: Unable to resolve the category identifier gnu.c.compiler.category.debug in the option gnu.c.compiler.option.debugging.sanitaddress.
+
+Managed Build system manifest file error: Unable to resolve the category identifier gnu.c.compiler.category.debug in the option gnu.c.compiler.option.debugging.sanitpointers.
+
+Managed Build system manifest file error: Unable to resolve the superClass identifier ghs.managedmake.arm64.executable.toolchain in the toolChain com.nxp.s32ds.cle.arm.mbs.arm64.ghs.toolchain.debug.
+
+Managed Build system manifest file error: Unable to resolve the superClass identifier ghs.managedmake.arm64.executable.toolchain in the toolChain com.nxp.s32ds.cle.arm.mbs.arm64.ghs.toolchain.release.
+
+Managed Build system manifest file error: Unable to resolve the superClass identifier ghs.managedmake.arm64.executable.toolchain in the toolChain com.nxp.s32ds.cle.arm.mbs.arm64.ghs.toolchain.debug.ram.
+
+Managed Build system manifest file error: Unable to resolve the superClass identifier ghs.managedmake.arm64.executable.toolchain in the toolChain com.nxp.s32ds.cle.arm.mbs.arm64.ghs.toolchain.release.ram.
+
+Managed Build system manifest file error: Unable to resolve the superClass identifier ghs.managedmake.arm64.static_library.toolchain in the toolChain com.nxp.s32ds.cle.arm.mbs.arm64.ghs.toolchain.debug.lib.
+
+Managed Build system manifest file error: Unable to resolve the superClass identifier ghs.managedmake.arm64.static_library.toolchain in the toolChain com.nxp.s32ds.cle.arm.mbs.arm64.ghs.toolchain.release.lib.
+
+Managed Build system manifest file error: Unable to resolve the superClass identifier ghs.managedmake.arm.executable.toolchain in the toolChain com.nxp.s32ds.cle.arm.mbs.ghs.toolchain.debug.
+
+Managed Build system manifest file error: Unable to resolve the superClass identifier ghs.managedmake.arm.executable.toolchain in the toolChain com.nxp.s32ds.cle.arm.mbs.ghs.toolchain.release.
+
+Managed Build system manifest file error: Unable to resolve the superClass identifier ghs.managedmake.arm.executable.toolchain in the toolChain com.nxp.s32ds.cle.arm.mbs.ghs.toolchain.debug.ram.
+
+Managed Build system manifest file error: Unable to resolve the superClass identifier ghs.managedmake.arm.executable.toolchain in the toolChain com.nxp.s32ds.cle.arm.mbs.ghs.toolchain.release.ram.
+
+Managed Build system manifest file error: Unable to resolve the superClass identifier ghs.managedmake.arm.static_library.toolchain in the toolChain com.nxp.s32ds.cle.arm.mbs.ghs.toolchain.debug.lib.
+
+Managed Build system manifest file error: Unable to resolve the superClass identifier ghs.managedmake.arm.static_library.toolchain in the toolChain com.nxp.s32ds.cle.arm.mbs.ghs.toolchain.release.lib.
+
+Managed Build system manifest file error: Unable to resolve the category identifier gnu.c.compiler.category.debug in the option gnu.c.compiler.option.debugging.sanitaddress.
+
+Managed Build system manifest file error: Unable to resolve the category identifier gnu.c.compiler.category.debug in the option gnu.c.compiler.option.debugging.sanitpointers.
+
+Managed Build system manifest file error: Unable to resolve the category identifier gnu.c.compiler.category.debug in the option gnu.c.compiler.option.debugging.sanitthread.
+
+Managed Build system manifest file error: Unable to resolve the category identifier gnu.c.compiler.category.debug in the option gnu.c.compiler.option.debugging.sanitleak.
+

@@ -1,0 +1,42 @@
+Internal ctest changing into directory: C:/Users/wuzihao/Desktop/Empty_UART/tmp/uart_hal_real_config
+UpdateCTestConfiguration  from :C:/Users/wuzihao/Desktop/Empty_UART/tmp/uart_hal_real_config/DartConfiguration.tcl
+UpdateCTestConfiguration  from :C:/Users/wuzihao/Desktop/Empty_UART/tmp/uart_hal_real_config/DartConfiguration.tcl
+Test project C:/Users/wuzihao/Desktop/Empty_UART/tmp/uart_hal_real_config
+Constructing a list of tests
+Done constructing a list of tests
+Updating test list for fixtures
+Added 0 tests to meet fixture requirements
+Checking test dependency graph...
+Checking test dependency graph end
+test 1
+    Start 1: s32k396_uart_registers
+
+1: Test command: D:\pythom_312\python.exe "-B" "C:/Users/wuzihao/Desktop/Empty_UART/test/s32k396_uart/run.py" "D:/CubeCLT/STM32CubeCLT_1.19.0/GNU-tools-for-STM32/bin/arm-none-eabi-objcopy.exe" "D:/CubeCLT/STM32CubeCLT_1.19.0/GNU-tools-for-STM32/bin/arm-none-eabi-nm.exe" "C:/Users/wuzihao/Desktop/Empty_UART/tmp/uart_hal_real_config/tests/uart_probe" "smoke.py"
+1: Working Directory: C:/Users/wuzihao/Desktop/Empty_UART/tmp/uart_hal_real_config/tests
+1: Test timeout computed to be: 10000000
+1: UART0: 9600 Bd, OSR=13, SBR=641, pinmux and IRQ OK
+1: UART1: 115440 Bd, OSR=21, SBR=33, pinmux and IRQ OK
+1: UART3: 100000 Bd, OSR=25, SBR=16, pinmux and IRQ OK
+1: Full duplex, shared IRQs, circular half/reload, TX DMA then line TC OK
+1: UART idle/framing, simultaneous DMA error and INT, recovery and abort OK
+1: ACTIVE, changing CITER, stable snapshot and two-stage DMA stop OK
+1: ACTIVE + ERROR blocked requests, retained buffers and allowed cleanup OK
+1: Lost DMA/UART IRQ, timeout completion, error priority and subsequent TX OK
+1: Pinmux, priorities and vectors restored; interrupt TX OK
+1: PASS: 422 register/API comparisons, S32K396 M7_0 simulation
+1/2 Test #1: s32k396_uart_registers ...........   Passed    0.24 sec
+test 2
+    Start 2: s32k396_uart_freertos
+
+2: Test command: D:\pythom_312\python.exe "-B" "C:/Users/wuzihao/Desktop/Empty_UART/test/s32k396_uart/run.py" "D:/CubeCLT/STM32CubeCLT_1.19.0/GNU-tools-for-STM32/bin/arm-none-eabi-objcopy.exe" "D:/CubeCLT/STM32CubeCLT_1.19.0/GNU-tools-for-STM32/bin/arm-none-eabi-nm.exe" "C:/Users/wuzihao/Desktop/Empty_UART/tmp/uart_hal_real_config/tests/uart_integration" "check_init.py"
+2: Working Directory: C:/Users/wuzihao/Desktop/Empty_UART/tmp/uart_hal_real_config/tests
+2: Test timeout computed to be: 10000000
+2: PASS: FreeRTOS 6 tasks, 3 UARTs, RX/TX storage isolation, DMA sections and 7 IRQ vectors
+2: PASS: RX task consumed 128 bytes and the late 129th byte after IDLE + HALF
+2: PASS: immediate stop, task cleanup, restart and ACTIVE DMA fault shutdown
+2: PASS: TX task recovered a lost IRQ, retried a busy abort and returned both blocks
+2/2 Test #2: s32k396_uart_freertos ............   Passed    0.22 sec
+
+100% tests passed, 0 tests failed out of 2
+
+Total Test time (real) =   0.47 sec

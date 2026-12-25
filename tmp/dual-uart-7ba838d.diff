@@ -1,0 +1,1419 @@
+diff --git a/.cproject b/.cproject
+index b87cb2a..43d3774 100644
+--- a/.cproject
++++ b/.cproject
+@@ -201,7 +201,7 @@
+ 						</toolChain>
+ 					</folderInfo>
+ 					<sourceEntries>
+-						<entry excluding="labs/can|labs/can_stress.c|protocol|cybergear" flags="VALUE_WORKSPACE_PATH|RESOLVED" kind="sourcePath" name="app"/>
++						<entry excluding="labs/can|labs/can_stress.c" flags="VALUE_WORKSPACE_PATH|RESOLVED" kind="sourcePath" name="app"/>
+ 						<entry excluding="can" flags="VALUE_WORKSPACE_PATH|RESOLVED" kind="sourcePath" name="bsp"/>
+ 						<entry flags="VALUE_WORKSPACE_PATH|RESOLVED" kind="sourcePath" name="board"/>
+ 						<entry excluding="src/Dma_Ip_Sa_PBcfg.c|src/Lpuart_Uart_Ip_Sa_PBcfg.c|src/IntCtrl_Ip_Cfg.c|src/FlexCAN_Ip_Sa_PBcfg.c" flags="VALUE_WORKSPACE_PATH|RESOLVED" kind="sourcePath" name="generate"/>
+diff --git a/.vscode/c_cpp_properties.json b/.vscode/c_cpp_properties.json
+index 6b714ac..c864a11 100644
+--- a/.vscode/c_cpp_properties.json
++++ b/.vscode/c_cpp_properties.json
+@@ -42,21 +42,17 @@
+                 "${workspaceFolder}/RTD/Platform/startup/include",
+                 "${workspaceFolder}/common",
+                 "${workspaceFolder}/data_struct/ringbuffer",
+-                "${workspaceFolder}/APP/app_freertos",
+-                "${workspaceFolder}/APP/labs",
+-                "${workspaceFolder}/APP/labs/can",
+-                "${workspaceFolder}/APP/protocol",
+-                "${workspaceFolder}/APP/cybergear",
+-                "${workspaceFolder}/APP/sbus",
+-                "${workspaceFolder}/APP/jy901s",
+-                "${workspaceFolder}/BSP/time",
++                "${workspaceFolder}/app/app_freertos",
++                "${workspaceFolder}/app/labs",
++                "${workspaceFolder}/app/sbus",
++                "${workspaceFolder}/app/jy901s",
++                "${workspaceFolder}/bsp/time",
+                 "${workspaceFolder}/app",
+                 "${workspaceFolder}/drivers/include",
+                 "${workspaceFolder}/drivers/uart",
+                 "${workspaceFolder}/bsp/board/include",
+                 "${workspaceFolder}/bsp/board/s32k396_empty",
+                 "${workspaceFolder}/bsp/hal/include",
+-                "${workspaceFolder}/BSP/can",
+                 "${workspaceFolder}/board",
+                 "${workspaceFolder}/generate/include"
+             ]
+diff --git a/Empty_UART.mex b/Empty_UART.mex
+index ce944db..e635f18 100644
+--- a/Empty_UART.mex
++++ b/Empty_UART.mex
+@@ -42,6 +42,8 @@
+                <pin_label pin_num="85" pin_signal="PTC19" label="UART3_TX" identifier="UART3_TX"/>
+                <pin_label pin_num="102" pin_signal="PTA7" label="CAN_TX" identifier="CAN_TX"/>
+                <pin_label pin_num="105" pin_signal="PTA6" label="CAN_RX" identifier="CAN_RX"/>
++               <pin_label pin_num="53" pin_signal="PTD7" label="UART2_TX" identifier="UART2_TX"/>
++               <pin_label pin_num="65" pin_signal="PTD8" label="UART2_RX" identifier="UART2_RX"/>
+             </pin_labels>
+             <external_user_signals>
+                <properties/>
+@@ -93,6 +95,12 @@
+                         <pin_feature name="direction" value="OUTPUT"/>
+                      </pin_features>
+                   </pin>
++                  <pin peripheral="LPUART2" signal="lpuart2_rx" pin_num="65" pin_signal="PTD8"/>
++                  <pin peripheral="LPUART2" signal="lpuart2_tx" pin_num="53" pin_signal="PTD7">
++                     <pin_features>
++                        <pin_feature name="direction" value="OUTPUT"/>
++                     </pin_features>
++                  </pin>
+                   <pin peripheral="LPUART3" signal="lpuart3_rx" pin_num="86" pin_signal="PTC20">
+                      <pin_features>
+                         <pin_feature name="identifier" value="UART3_RX"/>
+@@ -1140,6 +1148,38 @@
+                                        <setting name="PortPinId" value="9"/>
+                                        <setting name="PortPinInitialMode" value="PORT_GPIO_MODE"/>
+                                     </struct>
++                                    <struct name="9">
++                                       <setting name="Name" value="PortPin_9"/>
++                                       <setting name="PortPinPue" value="false"/>
++                                       <setting name="PortPinPus" value="false"/>
++                                       <setting name="PortPinSafeMode" value="false"/>
++                                       <setting name="PortPinDse" value="false"/>
++                                       <setting name="PortPinWithReadBack" value="false"/>
++                                       <setting name="PortPinPke" value="false"/>
++                                       <setting name="PortPinIfe" value="false"/>
++                                       <setting name="PortPinDirectionChangeable" value="true"/>
++                                       <setting name="PortPinModeChangeable" value="true"/>
++                                       <setting name="PortPinInvertControl" value="false"/>
++                                       <setting name="PortPinSiul2Instance" value="SIUL2_0"/>
++                                       <setting name="PortPinId" value="10"/>
++                                       <setting name="PortPinInitialMode" value="PORT_GPIO_MODE"/>
++                                    </struct>
++                                    <struct name="10">
++                                       <setting name="Name" value="PortPin_10"/>
++                                       <setting name="PortPinPue" value="false"/>
++                                       <setting name="PortPinPus" value="false"/>
++                                       <setting name="PortPinSafeMode" value="false"/>
++                                       <setting name="PortPinDse" value="false"/>
++                                       <setting name="PortPinWithReadBack" value="false"/>
++                                       <setting name="PortPinPke" value="false"/>
++                                       <setting name="PortPinIfe" value="false"/>
++                                       <setting name="PortPinDirectionChangeable" value="true"/>
++                                       <setting name="PortPinModeChangeable" value="true"/>
++                                       <setting name="PortPinInvertControl" value="false"/>
++                                       <setting name="PortPinSiul2Instance" value="SIUL2_0"/>
++                                       <setting name="PortPinId" value="11"/>
++                                       <setting name="PortPinInitialMode" value="PORT_GPIO_MODE"/>
++                                    </struct>
+                                  </array>
+                               </struct>
+                            </array>
+diff --git a/README.md b/README.md
+index d0d1821..f6f6b14 100644
+--- a/README.md
++++ b/README.md
+@@ -1,34 +1,48 @@
+-# Empty_UART 上板验证记录
++# Empty_UART 双串口验证
+ 
+-这份 S32DS 工程从 Empty 的 M7_0 工程复制，保留原来的启动代码、时钟、链接脚本、FreeRTOS 和应用层协议。UART 使用 Embedded_Framework 的 `626a263` 版本。副本独立提交，原 Empty 及框架源码保持原样。
++测试工程沿用 Empty 的 S32K396 M7_0 启动配置和原有 APP。UART、CAN 和 DMA 由 Embedded_Framework 提供，已同步到框架的 `2bbfe4a`。CT 引脚定义同步到 `Empty_UART.mex` 和 `board/`，运行时由框架 HAL 写入复用与 DMA 配置。
+ 
+-## 应用与外设
++## 默认应用
+ 
+-| 应用 | 逻辑通道 | 物理端口 | 用途 |
+-| --- | --- | --- | --- |
+-| JY901S | 0 | LPUART0，9600 8N1 | 姿态接收和寄存器读取 |
+-| LabTest | 1 | LPUART1，115200 8N1 | ULB2 双向验收，PTD0 接收，PTD1 发送 |
+-| SBUS | 2 | LPUART3，100000 8E2 | 反相接收 |
++| 物理串口 | 逻辑通道 | TX / RX | 格式 | 用途 |
++| --- | --- | --- | --- | --- |
++| UART1 | 1 | PTD1 / PTD0 | 115200 8N1 | 板载 USB 串口，原 CyberGear CLI |
++| UART2 | 3 | PTD7 / PTD8 | 115200 8N1 | 独立 USB 转串口，每 200 ms 输出两行传感器状态 |
++| UART0 | 0 | PTB1 / PTB0 | 9600 8N1 | JY901S 姿态、角速度、温度和寄存器读取 |
++| UART3 | 2 | PTC19 / PTC20 | 100000 8E2 | 反相接收 SBUS |
+ 
+-- [应用通道](app/uart_channels.h)给应用分配逻辑编号，并将 UART 的 DMA 缓冲区放入非缓存段。物理引脚和 DMA 通道由 [Board 配置](bsp/board/s32k396_empty/board_uart_config.h)描述，只有 [UART Drivers](drivers/uart/uart_hw.c) 同时读取 Board 和调用 HAL。
+-- [启动入口](src/main.c)保留 STM0、OsIf 和 eDMA0 单核调试设置。UART、DMA 中断不经过旧的 IntCtrl 配置，直接由新 HAL 安装。接收前端、后端和发送任务见[驱动说明](drivers/uart/README.md)。
+-- 本次固件关闭 CAN 实验和 CyberGear 控制。UART1 空闲时输出两行状态。收到测试请求后暂停状态输出，完成后约 2 秒恢复。
++- UART1 用 CR 或 LF 结束命令。先发送 `help`、`status`、`params`，三条命令只查询本机。电机走 CAN0 经典扩展帧，1 Mbit/s，主机地址 `0x7E`，默认电机地址 `0x01`。保留原 CLI 的模式确认和限时使能逻辑，上电不会自动使能电机。
++- UART2 只注册发送任务。PTD7 接转串口模块的 RX，并共地。当前无需连接 PTD8。上电即输出 SBUS 和 JY901S 状态，未收到数据时显示 `WAITING`。SBUS 超过 50 ms 或角度超过 300 ms 未更新时，相应字段显示 `TIMEOUT`。原始 yaw 和按 0.72 °/s 补偿的 yaw_comp 同时保留。
++- [应用绑定](app/uart_channels.h)使用逻辑通道。[启动入口](src/main.c)在调度前完成硬件绑定和任务注册。传感器上报沿用[原有格式](app/labs/sensor_report.c)，通过 Drivers 获取独立的 UART2 发送池。电机控制和上报各自提交，互不占用对方的串口。
+ 
+-## 编译与镜像
++## 构建与离线验证
+ 
+-在 S32DS 导入当前目录的 `.project`，选择 `Empty_UART / Debug_FLASH`。也可在本目录执行 `python -B tools/build_uart.py`，脚本使用随工程复制的 NXP GCC 10.2 工具链，按 `.cproject` 的目录和排除项构建两个镜像。
++S32DS 选择 `Empty_UART / Debug_FLASH`。命令行使用工程自带的 NXP GCC 10.2。
+ 
+-| 路径 | 说明 |
++| 构建 | 固件 |
+ | --- | --- |
+-| `Debug_FLASH/Empty_UART.elf` | S32DS 构建的 Flash 镜像，已检查入口、向量和段布局 |
+-| `build/Empty_UART_flash.elf` | 命令行构建的 Flash 镜像 |
+-| `build/Empty_UART_ram.elf` | 本次板测运行的 SRAM 镜像，保留 SRAM 起始 16 KiB 给调试器 |
++| S32DS 默认应用 | `Debug_FLASH/Empty_UART.elf` |
++| `python -B tools/build_uart.py` | `build/Empty_UART_flash.elf` 和 `build/Empty_UART_ram.elf` |
++| `python -B tools/build_uart.py --bench` | `build/bench/` 下的旧 UART1 双向压测和 CAN0 台架应用 |
++| `python -B tools/build_uart.py --can-loopback` | `build/loopback/` 下的内部回环固件 |
+ 
+-三份 ELF 都链接了框架的 UART、DMA 和 RingBuffer。已核对五个 DMA 缓冲区及发送池均 32 字节对齐且位于非缓存 SRAM。最终符号表中未出现旧 RTD UART 和 DMA 驱动入口或 CAN、电机初始化入口。
++[双串口离线用例](tests/uart_apps/dual_ports.py)需要 Python、Unicorn 和同级目录 `Embedded_Framework/test` 下的寄存器模型。该依赖仅供主机仿真使用。从测试工程根目录运行下列命令，本机的 Unicorn 位于框架临时目录。
+ 
+-S32DS 构建成功。原始链接日志中有 NXP 预编译库的枚举宽度警告。工程沿用 Empty 的 `-fno-short-enums`，库采用可变宽度枚举。后续若新增跨库边界的枚举参数，需复核其 ABI。
++```powershell
++$env:PYTHONPATH = (Resolve-Path '../Embedded_Framework/tmp/port396/python').Path
++python -B tests/uart_apps/dual_ports.py
++python -B tests/uart_apps/dual_ports.py Debug_FLASH/Empty_UART.elf
++```
++
++该用例从 `Applications_Init` 开始运行 Flash ELF 的 ARM 指令。手动切换实际任务并注入 DMA、UART 和 CAN 事件。检查 CLI 分段输入、模拟电机应答、JY901S 寄存器请求、18 路 SBUS、失控、超时、恢复及双串口输出隔离。仿真跳过复位、时钟初始化和真实抢占，物理接线、线速、总线和电机动作仍需实板确认。
++
++默认应用的 S32DS 和命令行 Flash 镜像均通过上述离线用例。S32DS 链接日志保留了工具链库的枚举宽度警告，工程沿用 Empty 的 `-fno-short-enums`。旧台架的实板结果不能作为当前双串口固件的实板结论。
+ 
+-## 实测环境
++## 历史记录
++
++以下为旧台架固件的测试记录。记录中的镜像、端口用途和实测结论仅适用于当时的版本。
++
++### 原 UART1 台架实测环境
+ 
+ 本次通过 PEmicro Multilink 在 S32K396 M7_0 上验证。调试器将两个可加载段分别写入 `0x20404000` 和 `0x20460000`，共 171,900 字节。两段读回数据与 ELF 逐字节一致。程序从 RAM 的复位入口启动，运行到 FreeRTOS 调度器和 LabCtrl 任务。
+ 
+@@ -92,16 +106,18 @@ minStackWords=390   detail=0         rejected=3     checksum=0x589DB22A
+ 
+ 主机 RingBuffer 1/1、UART Drivers 50/50、C 协议与 Python 对照 399/399 通过。使用框架已有的 Unicorn 测试依赖后，寄存器模拟和 FreeRTOS 集成仿真 2/2 通过，包含 422 项寄存器与 API 对照。以上结果独立于实板批次。
+ 
+-## 复测
++## 旧台架复测
++
++仅限使用 `python -B tools/build_uart.py --bench` 编译并下载的测试固件。默认应用的 UART1 正在接收电机命令，勿向其发送二进制压测数据或 BREAK。
+ 
+ 以下命令在本目录运行，使用已启动的同一 SRAM 固件和空闲的 UART1。若串口编号变化，按实际设备替换。使用 Flash 固件时将 `--elf` 改成实际下载的文件。验收脚本通过状态行完成首次同步，开始收发后严格检查额外字节。
+ 
+ ```powershell
+-python -B tests/uart_duplex/run.py --port COM51 --sync-status --elf build/Empty_UART_ram.elf --profile smoke
+-python -B tests/uart_duplex/run.py --port COM51 --sync-status --elf build/Empty_UART_ram.elf --profile full --gap-ms 20
+-python -B tests/uart_duplex/run.py --port COM51 --sync-status --elf build/Empty_UART_ram.elf --profile sweep --gap-ms 20
+-python -B tests/uart_duplex/run.py --port COM51 --sync-status --elf build/Empty_UART_ram.elf --profile full --gap-ms 20 --case hello-invalid-api --case duplex-1MiB --case end
+-python -B tests/uart_duplex/run.py --port COM51 --sync-status --elf build/Empty_UART_ram.elf --profile smoke --gap-ms 20 --case hello-invalid-api --break-test
++python -B tests/uart_duplex/run.py --port COM51 --sync-status --elf build/bench/Empty_UART_ram.elf --profile smoke
++python -B tests/uart_duplex/run.py --port COM51 --sync-status --elf build/bench/Empty_UART_ram.elf --profile full --gap-ms 20
++python -B tests/uart_duplex/run.py --port COM51 --sync-status --elf build/bench/Empty_UART_ram.elf --profile sweep --gap-ms 20
++python -B tests/uart_duplex/run.py --port COM51 --sync-status --elf build/bench/Empty_UART_ram.elf --profile full --gap-ms 20 --case hello-invalid-api --case duplex-1MiB --case end
++python -B tests/uart_duplex/run.py --port COM51 --sync-status --elf build/bench/Empty_UART_ram.elf --profile smoke --gap-ms 20 --case hello-invalid-api --break-test
+ ```
+ 
+ `--gap-ms 20` 指主机分段发送时额外等待 20 ms，未测量引脚上的实际空闲时长。历史 Empty 的测试记录仍保留在 `tests` 目录，本次结果仅采用上表列出的日志。
+diff --git a/app/labs/lab_test.c b/app/labs/lab_test.c
+index fa5d33f..6493096 100644
+--- a/app/labs/lab_test.c
++++ b/app/labs/lab_test.c
+@@ -7,13 +7,10 @@
+ #include "lab_test.h"
+ 
+ #if (APP_TEST_ENABLE == 1)
+-#include <math.h>
+-#include <stdio.h>
+ #include <string.h>
+ 
+ #include "can_bench.h"
+-#include "jy901s.h"
+-#include "sbus.h"
++#include "sensor_report.h"
+ #include "task.h"
+ #include "uart_channels.h"
+ #include "uart_lab_protocol.h"
+@@ -38,7 +35,6 @@ BUILD_ASSERT(sizeof(CanStressFifoReport) <= UART_TX_BLOCK_CAPACITY, "CTF1 exceed
+ #define RX_QUIET_MS      (25U)
+ #define STATUS_PERIOD_MS (200U)
+ #define LAB_QUIET_MS     (2000U)
+-#define YAW_DRIFT_DPS    (0.72F)  /* JY901S 六轴模式静止实测，单位 °/s。 */
+ #define FLAG_TX          (1U << 0U)
+ #define FLAG_RX          (1U << 1U)
+ #define FLAG_POOL        (1U << 2U)
+@@ -690,108 +686,6 @@ static void RunCase(const LabCommand *cmd)
+     }
+ }
+ 
+-/** @brief 一次读取同一帧的通道和状态，超时后仅报告状态。 */
+-static int FormatSbus(char *text, size_t size)
+-{
+-    SbusFrame frame;
+-    SbusStatus status = Sbus_GetSnapshot(&frame);
+-    const uint16_t *ch = frame.channels;
+-
+-    if ((status == SBUS_WAITING) || (status == SBUS_TIMEOUT))
+-    {
+-        return snprintf(text, size, "SBUS %s\r\n", status == SBUS_WAITING ? "WAITING" : "TIMEOUT");
+-    }
+-
+-    if (status != SBUS_READY)
+-    {
+-        return snprintf(text, size, "SBUS %s lost=%u failsafe=%u\r\n",
+-                        frame.failsafe ? "FAILSAFE" : "FRAME_LOST",
+-                        (unsigned)frame.frameLost, (unsigned)frame.failsafe);
+-    }
+-
+-    return snprintf(text, size,
+-                    "SBUS READY CH1-16=%d,%d,%d,%d,%d,%d,%d,%d,%d,%d,%d,%d,%d,%d,%d,%d CH17=%d CH18=%d\r\n",
+-                    ch[0], ch[1], ch[2], ch[3], ch[4], ch[5], ch[6], ch[7],
+-                    ch[8], ch[9], ch[10], ch[11], ch[12], ch[13], ch[14], ch[15],
+-                    frame.ch17, frame.ch18);
+-}
+-
+-/** @brief newlib-nano 用整数输出两位小数，保留 -0.xx 的负号。 */
+-static void FormatHundredths(char *text, size_t size, float value)
+-{
+-    unsigned magnitude = (unsigned)((value < 0.0F ? -value : value) * 100.0F + 0.5F);
+-
+-    (void)snprintf(text, size, "%s%u.%02u",
+-                   value < 0.0F && magnitude != 0U ? "-" : "", magnitude / 100U, magnitude % 100U);
+-}
+-
+-/** @brief 寄存器读应答和角度时效相互独立。停收或超时后只上报状态与累计帧数。 */
+-static int FormatJy901s(char *text, size_t size)
+-{
+-    static const char *const s_readStates[] =
+-    {
+-        [JY901S_READ_IDLE] = "IDLE",
+-        [JY901S_READ_SUBMITTING] = "SUBMITTING",
+-        [JY901S_READ_WAITING] = "WAITING",
+-        [JY901S_READ_RECEIVED] = "RECEIVED",
+-        [JY901S_READ_TIMEOUT] = "TIMEOUT",
+-        [JY901S_READ_REJECTED] = "REJECTED"
+-    };
+-    static TickType_t s_yawStart;
+-    static bool s_yawStarted;
+-    Jy901sSnapshot snapshot;
+-    const Jy901sData *data = &snapshot.data;
+-    char angle[4][sizeof("-180.00")];
+-    char gz[sizeof("-2000.00")] = "NA";
+-    char temp[sizeof("-327.68")] = "NA";
+-    const char *readState;
+-    TickType_t now;
+-    float elapsedSeconds;
+-    float yawComp;
+-    bool received;
+-    uint32_t i;
+-
+-    Jy901s_GetSnapshot(&snapshot);
+-    readState = s_readStates[snapshot.readState];
+-    received = (data->validMask & JY901S_MASK(JY901S_TYPE_ANGLE)) != 0U;
+-    if (!snapshot.angleValid)
+-    {
+-        s_yawStarted = false;
+-        return snprintf(text, size, "JY901S angle=%s frames=%lu read=%s\r\n",
+-                        received ? "TIMEOUT" : "WAITING", (unsigned long)data->frames, readState);
+-    }
+-
+-    /* 从首次有效上报开始扣除漂移，保留起始航向，补偿结果折回 ±180°。 */
+-    now = xTaskGetTickCount();
+-    if (!s_yawStarted)
+-    {
+-        s_yawStart = now;
+-        s_yawStarted = true;
+-    }
+-    elapsedSeconds = (float)(now - s_yawStart) / (float)pdMS_TO_TICKS(1000U);
+-    yawComp = remainderf(data->angleDeg[2] - YAW_DRIFT_DPS * elapsedSeconds, 360.0F);
+-
+-    for (i = 0U; i < 3U; ++i)
+-    {
+-        FormatHundredths(angle[i], sizeof(angle[i]), data->angleDeg[i]);
+-    }
+-    FormatHundredths(angle[3], sizeof(angle[3]), yawComp);
+-
+-    /* gz 单位 °/s，temp 单位 °C。未收到对应帧时保留 NA。 */
+-    if ((data->validMask & JY901S_MASK(JY901S_TYPE_GYRO)) != 0U)
+-    {
+-        FormatHundredths(gz, sizeof(gz), data->gyroDps[2]);
+-    }
+-    if ((data->validMask & (JY901S_MASK(JY901S_TYPE_ACCEL) | JY901S_MASK(JY901S_TYPE_MAGNETIC))) != 0U)
+-    {
+-        FormatHundredths(temp, sizeof(temp), data->temperatureC);
+-    }
+-
+-    return snprintf(text, size, "JY901S angle=VALID roll=%s pitch=%s yaw=%s yaw_comp=%s deg "
+-                    "gz=%s temp=%s frames=%lu read=%s\r\n",
+-                    angle[0], angle[1], angle[2], angle[3], gz, temp, (unsigned long)data->frames, readState);
+-}
+-
+ /** @brief CAN 单独发送，SBUS 和 JY901S 仍共用一个块，保持串口测试同步顺序。 */
+ static void ReportStatus(void)
+ {
+@@ -802,19 +696,10 @@ static void ReportStatus(void)
+         (void)UartTx_Submit(LAB_UART_CHANNEL, (const uint8_t *)text, (uint32_t)canLen, 0U);
+     }
+ 
+-    int used = FormatSbus(text, sizeof(text));
+-    int count;
+-
+-    if ((used <= 0) || ((size_t)used >= sizeof(text)))
+-    {
+-        return;
+-    }
+-
+-    count = FormatJy901s(text + used, sizeof(text) - (size_t)used);
+-    if ((count > 0) && ((size_t)count < sizeof(text) - (size_t)used))
++    const size_t length = SensorReport_Format(text, sizeof(text));
++    if (length != 0U)
+     {
+-        (void)UartTx_Submit(LAB_UART_CHANNEL, (const uint8_t *)text,
+-                            (uint32_t)(used + count), 0U);
++        (void)UartTx_Submit(LAB_UART_CHANNEL, (const uint8_t *)text, length, 0U);
+     }
+ }
+ 
+diff --git a/app/labs/sensor_report.c b/app/labs/sensor_report.c
+new file mode 100644
+index 0000000..808bb3f
+--- /dev/null
++++ b/app/labs/sensor_report.c
+@@ -0,0 +1,176 @@
++/**
++ * @file sensor_report.c
++ * @brief 从两个接收应用读取快照，沿用原台架的状态、单位和航向补偿。
++ */
++#include "sensor_report.h"
++
++#include <math.h>
++#include <stdio.h>
++#include "jy901s.h"
++#include "sbus.h"
++#include "task.h"
++#include "uart_channels.h"
++
++#define YAW_DRIFT_DPS (0.72F)  /* JY901S 六轴模式静止实测，单位 °/s。 */
++
++/** @brief 一次读取同一帧的通道和状态，超时后仅报告状态。 */
++static int FormatSbus(char *text, size_t size)
++{
++    SbusFrame frame;
++    SbusStatus status = Sbus_GetSnapshot(&frame);
++    const uint16_t *ch = frame.channels;
++
++    if ((status == SBUS_WAITING) || (status == SBUS_TIMEOUT))
++    {
++        return snprintf(text, size, "SBUS %s\r\n", status == SBUS_WAITING ? "WAITING" : "TIMEOUT");
++    }
++
++    if (status != SBUS_READY)
++    {
++        return snprintf(text, size, "SBUS %s lost=%u failsafe=%u\r\n",
++                        frame.failsafe ? "FAILSAFE" : "FRAME_LOST",
++                        (unsigned)frame.frameLost, (unsigned)frame.failsafe);
++    }
++
++    return snprintf(text, size,
++                    "SBUS READY CH1-16=%d,%d,%d,%d,%d,%d,%d,%d,%d,%d,%d,%d,%d,%d,%d,%d CH17=%d CH18=%d\r\n",
++                    ch[0], ch[1], ch[2], ch[3], ch[4], ch[5], ch[6], ch[7],
++                    ch[8], ch[9], ch[10], ch[11], ch[12], ch[13], ch[14], ch[15],
++                    frame.ch17, frame.ch18);
++}
++
++/** @brief newlib-nano 用整数输出两位小数，保留 -0.xx 的负号。 */
++static void FormatHundredths(char *text, size_t size, float value)
++{
++    unsigned magnitude = (unsigned)((value < 0.0F ? -value : value) * 100.0F + 0.5F);
++
++    (void)snprintf(text, size, "%s%u.%02u",
++                   value < 0.0F && magnitude != 0U ? "-" : "", magnitude / 100U, magnitude % 100U);
++}
++
++/** @brief 寄存器读应答和角度时效相互独立。停收或超时后只上报状态与累计帧数。 */
++static int FormatJy901s(char *text, size_t size)
++{
++    static const char *const s_readStates[] =
++    {
++        [JY901S_READ_IDLE] = "IDLE",
++        [JY901S_READ_SUBMITTING] = "SUBMITTING",
++        [JY901S_READ_WAITING] = "WAITING",
++        [JY901S_READ_RECEIVED] = "RECEIVED",
++        [JY901S_READ_TIMEOUT] = "TIMEOUT",
++        [JY901S_READ_REJECTED] = "REJECTED"
++    };
++    static TickType_t s_yawStart;
++    static bool s_yawStarted;
++    Jy901sSnapshot snapshot;
++    const Jy901sData *data = &snapshot.data;
++    char angle[4][sizeof("-180.00")];
++    char gz[sizeof("-2000.00")] = "NA";
++    char temp[sizeof("-327.68")] = "NA";
++    const char *readState;
++    TickType_t now;
++    float elapsedSeconds;
++    float yawComp;
++    bool received;
++    uint32_t i;
++
++    Jy901s_GetSnapshot(&snapshot);
++    readState = s_readStates[snapshot.readState];
++    received = (data->validMask & JY901S_MASK(JY901S_TYPE_ANGLE)) != 0U;
++    if (!snapshot.angleValid)
++    {
++        s_yawStarted = false;
++        return snprintf(text, size, "JY901S angle=%s frames=%lu read=%s\r\n",
++                        received ? "TIMEOUT" : "WAITING", (unsigned long)data->frames, readState);
++    }
++
++    /* 从首次有效上报开始扣除漂移，保留起始航向，补偿结果折回 ±180°。 */
++    now = xTaskGetTickCount();
++    if (!s_yawStarted)
++    {
++        s_yawStart = now;
++        s_yawStarted = true;
++    }
++    elapsedSeconds = (float)(now - s_yawStart) / (float)pdMS_TO_TICKS(1000U);
++    yawComp = remainderf(data->angleDeg[2] - YAW_DRIFT_DPS * elapsedSeconds, 360.0F);
++
++    for (i = 0U; i < 3U; ++i)
++    {
++        FormatHundredths(angle[i], sizeof(angle[i]), data->angleDeg[i]);
++    }
++    FormatHundredths(angle[3], sizeof(angle[3]), yawComp);
++
++    /* gz 单位 °/s，temp 单位 °C。未收到对应帧时保留 NA。 */
++    if ((data->validMask & JY901S_MASK(JY901S_TYPE_GYRO)) != 0U)
++    {
++        FormatHundredths(gz, sizeof(gz), data->gyroDps[2]);
++    }
++    if ((data->validMask & (JY901S_MASK(JY901S_TYPE_ACCEL) | JY901S_MASK(JY901S_TYPE_MAGNETIC))) != 0U)
++    {
++        FormatHundredths(temp, sizeof(temp), data->temperatureC);
++    }
++
++    return snprintf(text, size, "JY901S angle=VALID roll=%s pitch=%s yaw=%s yaw_comp=%s deg "
++                    "gz=%s temp=%s frames=%lu read=%s\r\n",
++                    angle[0], angle[1], angle[2], angle[3], gz, temp, (unsigned long)data->frames, readState);
++}
++
++size_t SensorReport_Format(char *text, size_t size)
++{
++    if ((NULL == text) || (0U == size))
++    {
++        return 0U;
++    }
++    const int used = FormatSbus(text, size);
++    if ((used <= 0) || ((size_t)used >= size))
++    {
++        return 0U;
++    }
++    const size_t remaining = size - (size_t)used;
++    const int count = FormatJy901s(text + used, remaining);
++    if ((count <= 0) || ((size_t)count >= remaining))
++    {
++        return 0U;
++    }
++    return (size_t)used + (size_t)count;
++}
++
++#if (CONFIG_CYBERGEAR_ENABLE == 1)
++#define REPORT_PERIOD_MS   200U
++#define REPORT_STACK_WORDS 640U
++
++UART_TX_DEFINE(s_reportTx, 2U, REPORT_STACK_WORDS);
++static StaticTask_t s_reportTask;
++static StackType_t s_reportStack[REPORT_STACK_WORDS];
++
++/** @brief 每次提交一组完整快照。发送池占满时跳过本轮，下一周期重新采样。 */
++static void ReportTask(void *argument)
++{
++    char text[UART_TX_BLOCK_CAPACITY];
++    TickType_t lastWake = xTaskGetTickCount();
++
++    (void)argument;
++    for (;;)
++    {
++        const size_t length = SensorReport_Format(text, sizeof(text));
++        if (0U != length)
++        {
++            (void)UartTx_Submit(APP_UART_REPORT, (const uint8_t *)text, length, 0U);
++        }
++        (void)xTaskDelayUntil(&lastWake, pdMS_TO_TICKS(REPORT_PERIOD_MS));
++    }
++}
++
++BaseType_t SensorReport_Init(void)
++{
++    const UartTx_Config tx = {
++        .channel = APP_UART_REPORT, .taskName = "TX2", .priority = 3U
++    };
++    if (!UartTx_Init(&s_reportTx, &tx))
++    {
++        return pdFAIL;
++    }
++    return (NULL != xTaskCreateStatic(ReportTask, "SensorReport", REPORT_STACK_WORDS,
++                                      NULL, 3U, s_reportStack, &s_reportTask)) ? pdPASS : pdFAIL;
++}
++#endif /* CONFIG_CYBERGEAR_ENABLE */
+diff --git a/app/labs/sensor_report.h b/app/labs/sensor_report.h
+new file mode 100644
+index 0000000..7ae7edb
+--- /dev/null
++++ b/app/labs/sensor_report.h
+@@ -0,0 +1,30 @@
++/**
++ * @file sensor_report.h
++ * @brief JY901S 和 SBUS 的串口状态报告。
++ */
++#ifndef APP_SENSOR_REPORT_H
++#define APP_SENSOR_REPORT_H
++
++#include <stddef.h>
++#include "FreeRTOS.h"
++#include "project_config.h"
++
++/**
++ * @brief 按 SBUS、JY901S 的顺序生成两行 CRLF 文本。
++ * @param[out] text 存放完整报告的缓冲区。
++ * @param[in] size 缓冲区容量，包含字符串结束符。
++ * @return 成功时返回不含结束符的字节数，参数无效或空间不足时返回 0。
++ * @note 航向补偿保留首次有效上报的时间，只能由当前模式的一个上报任务调用。
++ */
++size_t SensorReport_Format(char *text, size_t size);
++
++#if (CONFIG_CYBERGEAR_ENABLE == 1)
++/**
++ * @brief 注册 UART2 发送资源和周期上报任务。
++ * @pre 调度器尚未启动，UART2 硬件及 JY901S、SBUS 应用均已初始化。
++ * @return 成功返回 pdPASS，注册任一任务失败返回 pdFAIL。
++ */
++BaseType_t SensorReport_Init(void);
++#endif
++
++#endif /* APP_SENSOR_REPORT_H */
+diff --git a/app/uart_channels.h b/app/uart_channels.h
+index 7e3f6c9..c298f54 100644
+--- a/app/uart_channels.h
++++ b/app/uart_channels.h
+@@ -12,8 +12,9 @@
+ enum
+ {
+     APP_UART_JY901S = 0U, /**< 姿态传感器。 */
+-    APP_UART_HOST   = 1U, /**< 双向压测上位机。 */
+-    APP_UART_SBUS   = 2U  /**< 反相接收机。 */
++    APP_UART_HOST   = 1U, /**< LPUART1，板载 USB 串口，默认用于电机 CLI。 */
++    APP_UART_SBUS   = 2U, /**< LPUART3，反相接收机。 */
++    APP_UART_REPORT = 3U  /**< LPUART2，向电脑上报 JY901S 和 SBUS 状态。 */
+ };
+ 
+ #endif /* APP_UART_CHANNELS_H */
+diff --git a/board/Siul2_Port_Ip_Cfg.c b/board/Siul2_Port_Ip_Cfg.c
+index eb54969..912e6b5 100644
+--- a/board/Siul2_Port_Ip_Cfg.c
++++ b/board/Siul2_Port_Ip_Cfg.c
+@@ -110,6 +110,8 @@ PortContainer_0_BOARD_InitPeripherals:
+   - {pin_num: '96', peripheral: LPUART0, signal: lpuart0_tx, pin_signal: PTB1, direction: OUTPUT}
+   - {pin_num: '9', peripheral: LPUART1, signal: lpuart1_rx, pin_signal: PTD0}
+   - {pin_num: '8', peripheral: LPUART1, signal: lpuart1_tx, pin_signal: PTD1, direction: OUTPUT}
++  - {pin_num: '65', peripheral: LPUART2, signal: lpuart2_rx, pin_signal: PTD8}
++  - {pin_num: '53', peripheral: LPUART2, signal: lpuart2_tx, pin_signal: PTD7, direction: OUTPUT}
+   - {pin_num: '86', peripheral: LPUART3, signal: lpuart3_rx, pin_signal: PTC20, identifier: UART3_RX}
+   - {pin_num: '85', peripheral: LPUART3, signal: lpuart3_tx, pin_signal: PTC19, direction: OUTPUT}
+   - {pin_num: '102', peripheral: CAN0, signal: can0_tx, pin_signal: PTA7}
+@@ -267,6 +269,59 @@ const Siul2_Port_Ip_PinSettingsConfig g_pin_mux_InitConfigArr_PortContainer_0_BO
+         .adcInterleaves              = { MUX_MODE_NOT_AVAILABLE, MUX_MODE_NOT_AVAILABLE },
+         .initValue                   = 2u
+     },
++    {
++        .base                        = IP_SIUL2,
++        .pinPortIdx                  = 104u,
++        .mux                         = PORT_MUX_AS_GPIO,
++        .safeMode                    = PORT_SAFE_MODE_DISABLED,
++        .inputFilter                 = PORT_INPUT_FILTER_NOT_AVAILABLE,
++        .driveStrength               = PORT_DRIVE_STRENTGTH_DISABLED,
++        .pullConfig                  = PORT_INTERNAL_PULL_NOT_ENABLED,
++        .slewRateCtrlSel             = PORT_SLEW_RATE_SLOWEST,
++        .pullKeep                    = PORT_PULL_KEEP_DISABLED,
++        .invert                      = PORT_INVERT_DISABLED,
++        .inputBuffer                 = PORT_INPUT_BUFFER_ENABLED,
++        .outputBuffer                = PORT_OUTPUT_BUFFER_DISABLED,
++        .adcInterleaves              = { MUX_MODE_NOT_AVAILABLE, MUX_MODE_NOT_AVAILABLE },
++        .inputMuxReg                 = {
++                                         189u
++                                       },
++        .inputMux                    = {
++                                         PORT_INPUT_MUX_ALT9,
++                                         PORT_INPUT_MUX_NO_INIT,
++                                         PORT_INPUT_MUX_NO_INIT,
++                                         PORT_INPUT_MUX_NO_INIT,
++                                         PORT_INPUT_MUX_NO_INIT,
++                                         PORT_INPUT_MUX_NO_INIT,
++                                         PORT_INPUT_MUX_NO_INIT,
++                                         PORT_INPUT_MUX_NO_INIT,
++                                         PORT_INPUT_MUX_NO_INIT,
++                                         PORT_INPUT_MUX_NO_INIT,
++                                         PORT_INPUT_MUX_NO_INIT,
++                                         PORT_INPUT_MUX_NO_INIT,
++                                         PORT_INPUT_MUX_NO_INIT,
++                                         PORT_INPUT_MUX_NO_INIT,
++                                         PORT_INPUT_MUX_NO_INIT,
++                                         PORT_INPUT_MUX_NO_INIT
++                                       },
++        .initValue                   = 2u
++    },
++    {
++        .base                        = IP_SIUL2,
++        .pinPortIdx                  = 103u,
++        .mux                         = PORT_MUX_ALT2,
++        .safeMode                    = PORT_SAFE_MODE_DISABLED,
++        .inputFilter                 = PORT_INPUT_FILTER_NOT_AVAILABLE,
++        .driveStrength               = PORT_DRIVE_STRENTGTH_DISABLED,
++        .pullConfig                  = PORT_INTERNAL_PULL_NOT_ENABLED,
++        .slewRateCtrlSel             = PORT_SLEW_RATE_SLOWEST,
++        .pullKeep                    = PORT_PULL_KEEP_DISABLED,
++        .invert                      = PORT_INVERT_DISABLED,
++        .inputBuffer                 = PORT_INPUT_BUFFER_DISABLED,
++        .outputBuffer                = PORT_OUTPUT_BUFFER_ENABLED,
++        .adcInterleaves              = { MUX_MODE_NOT_AVAILABLE, MUX_MODE_NOT_AVAILABLE },
++        .initValue                   = 2u
++    },
+     {
+         .base                        = IP_SIUL2,
+         .pinPortIdx                  = 84u,
+diff --git a/board/Siul2_Port_Ip_Cfg.h b/board/Siul2_Port_Ip_Cfg.h
+index 9e5930b..2100b40 100644
+--- a/board/Siul2_Port_Ip_Cfg.h
++++ b/board/Siul2_Port_Ip_Cfg.h
+@@ -98,7 +98,7 @@ extern "C"{
+ /*! @brief Definitions for PortContainer_0_BOARD_InitPeripherals Functional Group */
+ 
+ /*! @brief User number of configured pins */
+-#define NUM_OF_CONFIGURED_PINS_PortContainer_0_BOARD_InitPeripherals 9
++#define NUM_OF_CONFIGURED_PINS_PortContainer_0_BOARD_InitPeripherals 11
+ 
+ #define PORT_START_SEC_CONFIG_DATA_UNSPECIFIED
+ #include "Port_MemMap.h"
+@@ -120,6 +120,10 @@ extern const Siul2_Port_Ip_PinSettingsConfig g_pin_mux_InitConfigArr_PortContain
+ #define UART1_RX_PORT           PTD_L_HALF
+ #define UART1_TX_PIN            1u
+ #define UART1_TX_PORT           PTD_L_HALF
++#define UART2_RX_PIN            8u
++#define UART2_RX_PORT           PTD_L_HALF
++#define UART2_TX_PIN            7u
++#define UART2_TX_PORT           PTD_L_HALF
+ #define UART3_RX_PIN            4u
+ #define UART3_RX_PORT           PTC_H_HALF
+ #define UART3_TX_PIN            3u
+diff --git a/board/Tspc_Port_Ip_Cfg.c b/board/Tspc_Port_Ip_Cfg.c
+index a46e452..d85b4ae 100644
+--- a/board/Tspc_Port_Ip_Cfg.c
++++ b/board/Tspc_Port_Ip_Cfg.c
+@@ -110,6 +110,8 @@ PortContainer_0_BOARD_InitPeripherals:
+   - {pin_num: '96', peripheral: LPUART0, signal: lpuart0_tx, pin_signal: PTB1, direction: OUTPUT}
+   - {pin_num: '9', peripheral: LPUART1, signal: lpuart1_rx, pin_signal: PTD0}
+   - {pin_num: '8', peripheral: LPUART1, signal: lpuart1_tx, pin_signal: PTD1, direction: OUTPUT}
++  - {pin_num: '65', peripheral: LPUART2, signal: lpuart2_rx, pin_signal: PTD8}
++  - {pin_num: '53', peripheral: LPUART2, signal: lpuart2_tx, pin_signal: PTD7, direction: OUTPUT}
+   - {pin_num: '86', peripheral: LPUART3, signal: lpuart3_rx, pin_signal: PTC20, identifier: UART3_RX}
+   - {pin_num: '85', peripheral: LPUART3, signal: lpuart3_tx, pin_signal: PTC19, direction: OUTPUT}
+   - {pin_num: '102', peripheral: CAN0, signal: can0_tx, pin_signal: PTA7}
+diff --git a/bsp/board/s32k396_empty/board_uart_config.h b/bsp/board/s32k396_empty/board_uart_config.h
+index cd65620..901b2c3 100644
+--- a/bsp/board/s32k396_empty/board_uart_config.h
++++ b/bsp/board/s32k396_empty/board_uart_config.h
+@@ -1,7 +1,7 @@
+ /**
+  * @file board_uart_config.h
+  * @brief S32K396 Empty，176 LQFP，M7_0。端口 A、B、C、D 分别编号 0、1、2、3。
+- * @note 表下标为逻辑通道。UART2 缺少已核实的引脚映射，不列入本表。
++ * @note 表下标为逻辑通道。保留通道 2 供 SBUS 使用，LPUART2 追加到通道 3。
+  *       每项的 DMA 编号沿用 Empty 的逻辑通道，实际 eDMA 和 DMAMUX 由移植层映射。
+  */
+ #ifndef BOARD_S32K396_EMPTY_UART_CONFIG_H
+@@ -65,6 +65,24 @@ static const board_uart_config_t board_uart_configs[] =
+         .flow_control   = BOARD_UART_FLOW_NONE,
+         .rx_inverted    = true,
+         .idle_chars     = 8U
++    },
++    /* 逻辑通道 3，LPUART2，TX 为 PTD7，RX 为 PTD8。 */
++    {
++        .instance       = 2U,
++        .tx_pin         = { .port = 3U, .pin = 7U },
++        .rx_pin         = { .port = 3U, .pin = 8U },
++        .rts_pin        = BOARD_PIN_UNUSED,
++        .cts_pin        = BOARD_PIN_UNUSED,
++        .tx_dma_channel = 5,
++        .rx_dma_channel = 4,
++        .irq_priority   = 6U,
++        .baudrate       = BOARD_UART_BAUD_115200,
++        .data_bits      = BOARD_UART_DATA_BITS_8,
++        .stop_bits      = BOARD_UART_STOP_BITS_1,
++        .parity         = BOARD_UART_PARITY_NONE,
++        .flow_control   = BOARD_UART_FLOW_NONE,
++        .rx_inverted    = false,
++        .idle_chars     = 8U
+     }
+ };
+ 
+diff --git a/bsp/hal/s32k3/s32k396/hal_uart_config.c b/bsp/hal/s32k3/s32k396/hal_uart_config.c
+index cd44d19..460e76b 100644
+--- a/bsp/hal/s32k3/s32k396/hal_uart_config.c
++++ b/bsp/hal/s32k3/s32k396/hal_uart_config.c
+@@ -23,14 +23,16 @@ typedef struct
+     uint8_t txAlt, rxAlt;
+     uint8_t input;
+     uint8_t mux, txRequest, rxRequest;
+-    uint32_t slew;
++    uint32_t txSlew, rxSlew; /**< 各焊盘的 MSCR.SRC 位，仅在支持该字段时置位。 */
+ } UartRoute;
+ 
+-/* MSCR = 端口号 × 32 + 引脚号。没有已核实收发引脚的实例保留空项。 */
++/* 按物理实例索引。MSCR 下标为端口号 × 32 + 引脚号，input 为 RX 的 IMCR 下标。 */
+ static const UartRoute s_routes[4] = {
+-    [0] = { IP_LPUART_0, S32K396_AIPS_PLAT_HZ, 33, 32, 2, 2, 187, 0, 37, 38, 0U },
+-    [1] = { IP_LPUART_1, S32K396_AIPS_PLAT_HZ, 97, 96, 8, 9, 188, 0, 39, 40, 0U },
+-    [3] = { IP_LPUART_3, S32K396_AIPS_SLOW_HZ, 83, 84, 10, 7, 190, 1, 40, 41, SIUL2_MSCR_SRC_MASK }
++    [0] = { IP_LPUART_0, S32K396_AIPS_PLAT_HZ, 33, 32, 2, 2, 187, 0, 37, 38, 0U, 0U },
++    [1] = { IP_LPUART_1, S32K396_AIPS_PLAT_HZ, 97, 96, 8, 9, 188, 0, 39, 40, 0U, 0U },
++    [2] = { IP_LPUART_2, S32K396_AIPS_SLOW_HZ, 103, 104, 2, 9, 189, 1, 38, 39,
++            SIUL2_MSCR_SRC_MASK, SIUL2_MSCR_SRC_MASK },
++    [3] = { IP_LPUART_3, S32K396_AIPS_SLOW_HZ, 83, 84, 10, 7, 190, 1, 40, 41, SIUL2_MSCR_SRC_MASK, 0U }
+ };
+ static hal_uart_t s_uart[4];
+ 
+@@ -267,9 +269,9 @@ hal_status_t hal_uart_init(uint16_t instance, const hal_uart_config_t *config, h
+             u->oldRx = IP_SIUL2->MSCR[r->rxPad];
+             u->oldInput = IP_SIUL2->IMCR[r->input];
+             Program(u, bits);
+-            IP_SIUL2->MSCR[r->rxPad] = SIUL2_MSCR_IBE_MASK;
++            IP_SIUL2->MSCR[r->rxPad] = SIUL2_MSCR_IBE_MASK | r->rxSlew;
+             IP_SIUL2->IMCR[r->input] = SIUL2_IMCR_SSS(r->rxAlt);
+-            IP_SIUL2->MSCR[r->txPad] = SIUL2_MSCR_OBE_MASK | r->slew | r->txAlt;
++            IP_SIUL2->MSCR[r->txPad] = SIUL2_MSCR_OBE_MASK | r->txSlew | r->txAlt;
+             S32_EnableIrq((uint32_t)LPUART0_IRQn + instance, config->irq_priority);
+             *handle = u;
+         }
+diff --git a/common/project_config.h b/common/project_config.h
+index 564efd7..b0002ea 100644
+--- a/common/project_config.h
++++ b/common/project_config.h
+@@ -19,9 +19,21 @@
+ #endif
+ 
+ 
+-/* 保留 UART 双向验收，CAN0 使用独立的 CanBench，关闭旧 CAN 实验和电机控制。 */
+-#define CONFIG_CYBERGEAR_ENABLE 0
+-#define CONFIG_CAN_LAB_ENABLE   0
+-#define APP_TEST_ENABLE         1
++/* 电机 CLI 和原台架测试都独占 UART1 与 CAN0，编译时只选择一组。 */
++#ifndef CONFIG_CYBERGEAR_ENABLE
++#define CONFIG_CYBERGEAR_ENABLE 1
++#endif
++#if (CONFIG_CYBERGEAR_ENABLE == 1)
++#define APP_TEST_ENABLE      0
++#define CYBERGEAR_HOST_ID    0x7EU
++#define CYBERGEAR_MOTOR_ID   0x01U
++#elif (CONFIG_CYBERGEAR_ENABLE == 0)
++#define APP_TEST_ENABLE      1
++#else
++#error "CONFIG_CYBERGEAR_ENABLE must be 0 or 1"
++#endif
++
++/* 保留框架 CanBench，不启用原 Empty 的 RTD 压测。 */
++#define CONFIG_CAN_LAB_ENABLE 0
+ 
+ #endif /* PROJECT_CONFIG_H */
+diff --git a/docs/S32K396_UART.md b/docs/S32K396_UART.md
+index 14e7a6b..8db356d 100644
+--- a/docs/S32K396_UART.md
++++ b/docs/S32K396_UART.md
+@@ -15,14 +15,17 @@
+ | 0 | LPUART0 | PTB1 / PTB0 | 9600 8N1 | 1 | 0 / 1 | 1 / 3 |
+ | 1 | LPUART1 | PTD1 / PTD0 | 115200 8N1 | 8 | 2 / 3 | 0 / 2 |
+ | 2 | LPUART3 | PTC19 / PTC20 | 100000 8E2，RX 反相 | 8 | 6 / 7 | 16 / 18 |
++| 3 | LPUART2 | PTD7 / PTD8 | 115200 8N1 | 8 | 4 / 5 | 17 / 19 |
+ 
+-LPUART2 在参考配置中缺少可核对的引脚复用，暂未分配逻辑通道。按下列时钟计算，LPUART1 实际约为 115440 Bd。此移植支持 7、8 数据位，1、2 停止位，无校验、奇校验或偶校验，无硬件流控。Board 还可以描述其他格式，驱动会在初始化时拒绝不支持的组合。
++为保留 SBUS 的逻辑通道 2，LPUART2 使用逻辑通道 3。TX 为 PTD7（MSCR103，ALT2），RX 为 PTD8（MSCR104，IMCR189 ALT9）。DMAMUX1 的通道 1 选 RX 请求 39，通道 3 选 TX 请求 38。与 LPUART3 共享 DMA 中断向量，优先级均为 6。
++
++按下列时钟计算，LPUART1 实际约为 115440 Bd。LPUART2 以 40 MHz、OSR 29、SBR 12 工作，实际约 114943 Bd。8N1 每字符 10 位，耗时 87 µs。最后一个停止位结束后，RX 连续空闲 8 个字符时间（696 µs）触发 IDLE。此移植支持 7、8 数据位，1、2 停止位，无校验、奇校验或偶校验，无硬件流控。Board 还可以描述其他格式，驱动会在初始化时拒绝不支持的组合。
+ 
+ ## 接入顺序
+ 
+-1. 按 Empty 配好时钟和分区。FreeRTOS 使用 320 MHz 核心时钟、1 kHz 节拍。LPUART0、1 采用 AIPS_PLAT 80 MHz，LPUART3 采用 AIPS_SLOW 40 MHz。时钟变化时同步修改 HAL 编译宏 `S32K396_AIPS_PLAT_HZ`、`S32K396_AIPS_SLOW_HZ`。HAL 检查门控状态，无法由门控位推断实际频率。
++1. 按 Empty 配好时钟和分区。FreeRTOS 使用 320 MHz 核心时钟、1 kHz 节拍。LPUART0、1 采用 AIPS_PLAT 80 MHz，LPUART2、3 采用 AIPS_SLOW 40 MHz。时钟变化时同步修改 HAL 编译宏 `S32K396_AIPS_PLAT_HZ`、`S32K396_AIPS_SLOW_HZ`。HAL 检查门控状态，无法由门控位推断实际频率。
+ 2. 启用 SIUL2、所用 LPUART、eDMA0、DMAMUX0/1 及 TCD 0～3、16～19 的时钟。eDMA0 的 HALT、HAE 均须清零。保留 Empty 单核启动对 eDMA 调试冻结的配置。仅在使用非零超时的 HAL 轮询接口时才需 STM0 连续计数，16 MHz 输入、CPS 为 15，计数频率 1 MHz。
+-3. 将向量表复制到可写 RAM 并设置 `VTOR = 0x20000000`，通过 MSCM 将 IRQ 141、142、144 和 4、5、12、13 路由至 M7_0。首次绑定前保持这些 NVIC 中断禁用。HAL 安装向量并统一设为优先级 6。DMA 入口使用 `S32_Dma0_Ch*_Ch*_Irq`，由 HAL 通过 RAM 向量表绑定。每对 DMA 通道共享向量，须一起留给本端口。避免在 RTD 中重复初始化这些外设、引脚和中断。
++3. 将向量表复制到可写 RAM 并设置 `VTOR = 0x20000000`，通过 MSCM 将 IRQ 141～144 和 4、5、12、13 路由至 M7_0。首次绑定前保持这些 NVIC 中断禁用。HAL 安装向量并统一设为优先级 6。DMA 入口使用 `S32_Dma0_Ch*_Ch*_Irq`，由 HAL 通过 RAM 向量表绑定。每对 DMA 通道共享向量，须一起留给本端口。避免在 RTD 中重复初始化这些外设、引脚和中断。
+ 4. 链接脚本将 `.mcal_bss_no_cacheable` 放进 DMA 可访问的非缓存 SRAM，按 Empty 使用 `0x20460000` 至 `0x2046FEFF`。核对链接映射和 MPU 属性。构建目标会将 `UART_DMA_STORAGE` 传给声明收发缓冲的源文件。
+ 5. 按 [驱动示例](../drivers/uart/README.md#接入示例) 在调度前完成硬件初始化、RX/TX 注册和启动请求。调度后等 `UART_RX_RUNNING` 再发首包。若初始化失败，先检查时钟门、VTOR、MSCM、IRQ 和 DMA 通道是否已被其他模块占用。
+ 
+@@ -58,6 +61,6 @@ ctest --test-dir tmp/port396/regression --output-on-failure
+ 
+ [测试](../test/s32k396_uart/) 运行交叉编译的 ARM 指令。寄存器测试注入 DMA 进度、错误和中断，检查共享向量、稳定快照、漏中断复核及收发恢复。
+ 
+-集成测试链接真实内核，检查三路初始化、六个静态任务、七个中断向量、DMA 缓冲地址和收发资源隔离。仿真手动选择任务控制块、注入中断和节拍，执行实际接收处理函数和发送任务。用例覆盖 IDLE 与 HALF 同位置后迟到的第 129 字节、停收立即断流、异常后收尾、漏中断复核以及中止忙时保留报文块。仿真未启动调度器，未执行抢占式上下文切换，DMA 数据由测试写入。
++集成测试链接真实内核，检查四路初始化、八个静态任务、八个中断向量、DMA 缓冲地址和收发资源隔离。仿真手动选择任务控制块、注入中断和节拍，执行实际接收处理函数和发送任务。用例覆盖 IDLE 与 HALF 同位置后迟到的第 129 字节、停收立即断流、异常后收尾、漏中断复核以及中止忙时保留报文块。仿真未启动调度器，未执行抢占式上下文切换，DMA 数据由测试写入。
+ 
+-`sim.ld` 仅供仿真。实板仍需验证调度器启动、物理引脚波形、DMA 访存和中断时序。建议先测单路回环，再做三路并发和跨半缓冲、整圈的连续收发。LPUART3 的 RX 已反相，回环时需匹配极性。
++`sim.ld` 仅供仿真。实板仍需验证调度器启动、物理引脚波形、DMA 访存和中断时序。建议先测单路回环，再做四路并发和跨半缓冲、整圈的连续收发。LPUART3 的 RX 已反相，回环时需匹配极性。
+diff --git a/src/main.c b/src/main.c
+index 38abd70..39d4fa7 100644
+--- a/src/main.c
++++ b/src/main.c
+@@ -38,8 +38,14 @@
+ #include "uart_channels.h"
+ #include "jy901s.h"
+ #include "sbus.h"
++#if (CONFIG_CYBERGEAR_ENABLE == 1)
++#include "cybergear/cybergear_app.h"
++#include "protocol/board_can.h"
++#include "sensor_report.h"
++#else
+ #include "lab_test.h"
+ #include "can_bench.h"
++#endif
+ #include "stm.h"
+ 
+ #include "Clock_Ip.h"
+@@ -58,6 +64,8 @@ typedef enum
+     BOOT_UART_HOST,
+     BOOT_UART_JY901S,
+     BOOT_UART_SBUS,
++    BOOT_UART_REPORT,
++    BOOT_CAN,
+     BOOT_APPLICATIONS,
+     BOOT_SCHEDULER,
+     BOOT_SCHEDULER_RETURNED
+@@ -117,12 +125,28 @@ static bool Applications_Init(void)
+     {
+         return false;
+     }
++#if (CONFIG_CYBERGEAR_ENABLE == 1)
++    s_bootStage = BOOT_UART_REPORT;
++    if (!Uart_InitHardware(APP_UART_REPORT))
++    {
++        return false;
++    }
++    s_bootStage = BOOT_CAN;
++    if (CAN_OK != BoardCan_Init())
++    {
++        return false;
++    }
++    s_bootStage = BOOT_APPLICATIONS;
++    return (pdPASS == CyberGearApp_Init()) && (pdPASS == Jy901s_Init()) &&
++           (pdPASS == Sbus_Init()) && (pdPASS == SensorReport_Init());
++#else
+     s_bootStage = BOOT_APPLICATIONS;
+     CanBench_Init();
+     return (LabTest_Init() == pdPASS) && (Jy901s_Init() == pdPASS) && (Sbus_Init() == pdPASS);
++#endif
+ }
+ 
+-/** @brief 启动台架固件。CAN 初始化故障通过独立的 UART1 状态行报告。 */
++/** @brief 启动选定的应用组合，初始化失败时保留 s_bootStage。 */
+ int main(void)
+ {
+     if (Platform_Init() && Applications_Init())
+diff --git a/test/s32k396_uart/check_init.py b/test/s32k396_uart/check_init.py
+index 26eeae3..f64c8a9 100644
+--- a/test/s32k396_uart/check_init.py
++++ b/test/s32k396_uart/check_init.py
+@@ -9,11 +9,11 @@ if not __debug__:
+     raise RuntimeError("Assertions must be enabled")
+ 
+ result = call("check_init")
+-assert result == 6, f"Unexpected task count or initialization error: {result}"
+-for n in (4, 5, 12, 13, 141, 142, 144):
++assert result == 8, f"Unexpected task count or initialization error: {result}"
++for n in (4, 5, 12, 13, 141, 142, 143, 144):
+     assert r32(0x20000000 + 4 * (n + 16)) & 1
+     assert r8(0xE000E400 + n) == 0x60
+-print("PASS: FreeRTOS 6 tasks, 3 UARTs, RX/TX storage isolation, DMA sections and 7 IRQ vectors")
++print("PASS: FreeRTOS 8 tasks, 4 UARTs, RX/TX storage isolation, DMA sections and 8 IRQ vectors")
+ 
+ # Select the real statically registered RX task. No scheduler or context switch is simulated.
+ w32(symbols["pxCurrentTCB"], symbols["rx0_task"])
+diff --git a/test/s32k396_uart/integration.c b/test/s32k396_uart/integration.c
+index be4ebf9..f836954 100644
+--- a/test/s32k396_uart/integration.c
++++ b/test/s32k396_uart/integration.c
+@@ -1,14 +1,16 @@
+ /**
+  * @file integration.c
+- * @brief 链接真实 FreeRTOS 与 UART Drivers，在调度器启动前检查三路静态资源。
++ * @brief 链接真实 FreeRTOS 与 UART Drivers，在调度器启动前检查四路静态资源。
+  */
+ #include "uart.h"
+ 
+ UART_RX_DEFINE(rx0, 512, 512);
+ UART_RX_DEFINE(rx1, 512, 512);
++UART_RX_DEFINE(rx2, 512, 512);
+ UART_RX_DEFINE(rx3, 512, 512);
+ UART_TX_DEFINE(tx0, 4, 384);
+ UART_TX_DEFINE(tx1, 4, 384);
++UART_TX_DEFINE(tx2, 4, 384);
+ UART_TX_DEFINE(tx3, 4, 384);
+ 
+ static void Parse(void *arg, const uint8_t *data, size_t count)
+@@ -34,13 +36,14 @@ static bool InsideDmaRegion(const void *ptr)
+ 
+ /**
+  * @brief 创建真实的内核对象，检查任务数量、缓冲区位置及初始状态。
+- * @return 返回 6 表示成功，其余结果的十位表示失败步骤，个位表示逻辑通道。
++ * @return 返回 8 表示成功，其余结果的十位表示失败步骤，个位表示逻辑通道。
+  */
+ uint32_t check_init(void)
+ {
+-    static const UartRx_Resources * const rx[] = { &rx0, &rx1, &rx3 };
+-    static const UartTx_Resources * const tx[] = { &tx0, &tx1, &tx3 };
+-    for (uint16_t c = 0; c < 3U; ++c)
++    /* 资源名按物理实例编号，数组下标按 Empty 板表的逻辑通道排列。 */
++    static const UartRx_Resources * const rx[] = { &rx0, &rx1, &rx3, &rx2 };
++    static const UartTx_Resources * const tx[] = { &tx0, &tx1, &tx3, &tx2 };
++    for (uint16_t c = 0; c < sizeof(rx) / sizeof(rx[0]); ++c)
+     {
+         const UartRx_Config receive = {
+             .channel = c, .taskName = "port_rx", .priority = 5U,
+diff --git a/test/s32k396_uart/probe.c b/test/s32k396_uart/probe.c
+index 86faae1..da4b87d 100644
+--- a/test/s32k396_uart/probe.c
++++ b/test/s32k396_uart/probe.c
+@@ -8,7 +8,7 @@
+ #include "hal_uart.h"
+ #include "hal_dma.h"
+ 
+-_Static_assert(BOARD_UART_COUNT == 3U, "Expected the Empty UART resource table");
++_Static_assert(BOARD_UART_COUNT == 4U, "Expected the Empty UART resource table");
+ 
+ enum { TX_DONE, TX_ERROR, TX_COUNT, TX_FAULT, RX_HALF, RX_FULL, RX_ERROR, RX_FAULT,
+        UART_IDLE, UART_ERROR, UART_FAULT, BAD_EVENT, UART_IPSR, DMA_IPSR, RX_PENDING, METRICS };
+diff --git a/test/s32k396_uart/smoke.py b/test/s32k396_uart/smoke.py
+index fa26cbf..7dd034d 100644
+--- a/test/s32k396_uart/smoke.py
++++ b/test/s32k396_uart/smoke.py
+@@ -7,21 +7,21 @@ if not __debug__:
+     raise RuntimeError("Assertions must be enabled")
+ 
+ # Independent reference values from the selected Empty package and SDK register layout.
+-INST = (0, 1, 3)
+-BAUD = (9600, 115200, 100000)
+-CLOCK = (80000000, 80000000, 40000000)
+-PADS = ((33, 32, 187), (97, 96, 188), (83, 84, 190))
+-ALT = ((2, 2), (8, 9), (10 | 0x4000, 7))
+-U = (0x40328000, 0x4032C000, 0x40334000)
+-IRQ = (141, 142, 144)
+-TX = (0x4021C000, 0x40218000, 0x40428000)  # eDMA0 physical 3, 2, 18
+-RX = (0x40214000, 0x40210000, 0x40420000)  # eDMA0 physical 1, 0, 16
+-TXMUX = (0x40280000, 0x40280001, 0x40284001)
+-RXMUX = (0x40280002, 0x40280003, 0x40284003)
+-TXREQ = (37, 39, 40)
+-RXREQ = (38, 40, 41)
+-TXBUF = (0x2046C000, 0x2046C100, 0x2046C200)
+-RXBUF = (0x2046C080, 0x2046C180, 0x2046C280)
++INST = (0, 1, 3, 2)
++BAUD = (9600, 115200, 100000, 115200)
++CLOCK = (80000000, 80000000, 40000000, 40000000)
++PADS = ((33, 32, 187), (97, 96, 188), (83, 84, 190), (103, 104, 189))
++ALT = ((2, 2), (8, 9), (10 | 0x4000, 7), (2 | 0x4000, 9))
++U = (0x40328000, 0x4032C000, 0x40334000, 0x40330000)
++IRQ = (141, 142, 144, 143)
++TX = (0x4021C000, 0x40218000, 0x40428000, 0x4042C000)  # eDMA0 physical 3, 2, 18, 19
++RX = (0x40214000, 0x40210000, 0x40420000, 0x40424000)  # eDMA0 physical 1, 0, 16, 17
++TXMUX = (0x40280000, 0x40280001, 0x40284001, 0x40284000)
++RXMUX = (0x40280002, 0x40280003, 0x40284003, 0x40284002)
++TXREQ = (37, 39, 40, 38)
++RXREQ = (38, 40, 41, 39)
++TXBUF = (0x2046C000, 0x2046C100, 0x2046C200, 0x2046C300)
++RXBUF = (0x2046C080, 0x2046C180, 0x2046C280, 0x2046C380)
+ TC, TDRE, RDMA, TDMA = 1 << 22, 1 << 23, 1 << 21, 1 << 23
+ ACTIVE = 1 << 31
+ OK, BUSY, NOT_READY, ERROR = 0, 3, 4, 5
+@@ -88,18 +88,18 @@ def verify_uart(n):
+     inst = INST[n]
+     tx, rx, mux = pad_registers(n)
+     check(r32(tx), 0x200000 | ALT[n][0], f"UART{inst} TX MSCR")
+-    check(r32(rx), 0x80000, f"UART{inst} RX MSCR")
++    check(r32(rx), 0x84000 if inst == 2 else 0x80000, f"UART{inst} RX MSCR")
+     check(r32(mux), ALT[n][1], f"UART{inst} RX IMCR")
+     baud, stat, ctrl = (r32(U[n] + k) for k in (0x10, 0x14, 0x18))
+     check(stat & (1 << 28), (1 << 28) if inst == 3 else 0, "RX inversion")
+-    check(ctrl & 0x713, (0, 0x300, 0x312)[n], "idle/word width/parity")
++    check(ctrl & 0x713, (0, 0x300, 0x312, 0x300)[n], "idle/word width/parity")
+     check(baud & 0x2000, 0x2000 if inst == 3 else 0, "stop bits")
+     osr = ((baud >> 24) & 31) + 1
+     sbr = baud & 0x1FFF
+     assert 4 <= osr <= 32 and sbr != 0
+     check(bool(baud & (1 << 17)), osr < 8, "BOTHEDGE")
+-    check(osr, (13, 21, 25)[n], "Empty oversampling")
+-    check(sbr, (641, 33, 16)[n], "Empty divisor")
++    check(osr, (13, 21, 25, 29)[n], "Empty oversampling")
++    check(sbr, (641, 33, 16, 12)[n], "Empty divisor")
+     rate = (CLOCK[n] + osr * sbr // 2) // (osr * sbr)
+     check(call("probe", 6, n, 0), rate, "reported baud")
+     assert abs(rate - BAUD[n]) * 100 <= 3 * BAUD[n], (inst, rate)
+@@ -149,7 +149,7 @@ def init():
+     for irq in IRQS:
+         w32(slot(irq), original_vector(irq))
+         w8(0xE000E400 + irq, 0x90)
+-    for n in range(3):
++    for n in range(len(INST)):
+         for addr, old in zip(pad_registers(n), (0x2000, 0x10000, 1)):
+             w32(addr, old)
+         w32(TXBUF[n], 0xD4C3B2A1)
+@@ -164,7 +164,7 @@ def init():
+     w32(0x402DC318, gates)
+     assert_released(IRQ[0])
+ 
+-    for n in range(3):
++    for n in range(len(INST)):
+         action(0, n, 1)
+         verify_uart(n)
+         action(0, n, 1, BUSY)
+@@ -179,7 +179,7 @@ def init():
+ 
+ 
+ def transfers():
+-    for n in range(3):
++    for n in range(len(INST)):
+         action(1, n, TXBUF[n])
+         action(1, n, TXBUF[n], BUSY)
+         verify_dma(n, True)
+@@ -210,11 +210,18 @@ def transfers():
+     event(1, "rx_half", 1)
+     inject_rx(1, 64)
+     fire(4)
++    # UART3 and UART2 share DMA CH16/17. Check isolated and simultaneous requests.
+     inject_rx(2, 32)
+     fire(12)
++    event(3, "rx_half", 0)
+     inject_rx(2, 64)
++    inject_rx(3, 32)
+     fire(12)
+-    for n in range(3):
++    event(2, "rx_full", 1)
++    event(3, "rx_half", 1)
++    inject_rx(3, 64)
++    fire(12)
++    for n in range(len(INST)):
+         event(n, "rx_half", 1)
+         event(n, "rx_full", 1)
+         event(n, "dma_ipsr", (4 if n < 2 else 12) + 16)
+@@ -223,7 +230,7 @@ def transfers():
+         inject_tx_complete(n)
+     fire(5)
+     fire(13)
+-    for n in range(3):
++    for n in range(len(INST)):
+         event(n, "tx_done", 0)
+         check(r32(U[n] + 0x10) & (RDMA | TDMA), RDMA, "RX survives TX DMA completion")
+         check(r32(U[n] + 0x18) & TC, TC, "TC interrupt armed")
+@@ -239,6 +246,11 @@ def transfers():
+ 
+ 
+ def errors():
++    # UART2 has its own IDLE interrupt even though UART3 shares the DMA vectors.
++    w32(U[3] + 0x14, r32(U[3] + 0x14) | (1 << 20))
++    fire(IRQ[3])
++    event(3, "idle", 1)
++    event(2, "idle", 0)
+     # UART3 RX inversion must survive every W1C acknowledgement.
+     for flag, metric in ((1 << 20, "idle"), (1 << 17, "uart_error")):
+         w32(U[2] + 0x14, r32(U[2] + 0x14) | flag)
+@@ -285,7 +297,7 @@ def errors():
+ 
+ def stable_snapshot():
+     # Read the API out parameter independently. A failed snapshot must leave it unchanged.
+-    n, output, sentinel = 2, 0x2046C380, 0xDEADBEEF
++    n, output, sentinel = 2, 0x2046C400, 0xDEADBEEF
+     channel = RX[n]
+     w32(output, sentinel)
+     w32(channel, r32(channel) | ACTIVE)
+@@ -417,7 +429,7 @@ def lost_tx_interrupts():
+ 
+ 
+ def close():
+-    for n in range(3):
++    for n in range(len(INST)):
+         action(3, n)
+         action(4, n)
+         assert_released(IRQ[n])
+@@ -427,6 +439,9 @@ def close():
+         if n == 0:
+             check(irq_enabled(4), 1, "retained shared RX")
+             check(irq_enabled(5), 1, "retained shared TX")
++        if n == 2:
++            check(irq_enabled(12), 1, "UART2 retains shared RX IRQ")
++            check(irq_enabled(13), 1, "UART2 retains shared TX IRQ")
+     for irq in IRQS:
+         assert_released(irq)
+ 
+@@ -444,7 +459,7 @@ def interrupt_tx():
+     action(4, 0)
+     for irq in IRQS:
+         assert_released(irq)
+-    for n in range(3):
++    for n in range(len(INST)):
+         event(n, "bad", 0)
+     print("Pinmux, priorities and vectors restored; interrupt TX OK")
+ 
+diff --git a/tests/uart_apps/dual_ports.py b/tests/uart_apps/dual_ports.py
+new file mode 100644
+index 0000000..da2fc00
+--- /dev/null
++++ b/tests/uart_apps/dual_ports.py
+@@ -0,0 +1,242 @@
++"""使用相邻框架的 Unicorn 寄存器模型执行测试工程的 Flash ELF，不打开物理设备。
++
++可选参数为带符号的 Flash ELF 路径。测试从 Applications_Init 开始，跳过复位和时钟初始化。
++脚本手动推进任务、Tick、DMA 和外设事件，不仿真真实调度延迟、电气信号或 CAN 仲裁。
++"""
++import shutil
++import struct
++import sys
++import tempfile
++from pathlib import Path
++
++from unicorn import UC_HOOK_CODE
++from unicorn.arm_const import (UC_ARM_REG_PC, UC_ARM_REG_LR, UC_ARM_REG_SP, UC_ARM_REG_R0, UC_ARM_REG_R1,
++                               UC_ARM_REG_R2, UC_ARM_REG_R3)
++
++if not __debug__:
++    raise RuntimeError("需要启用断言")
++
++root = Path(__file__).resolve().parents[2]
++framework = root.parent / "Embedded_Framework"
++tool = root / "Toolchain/NXP/gcc-10.2-arm32-eabi-b1728/bin"
++sys.path.insert(0, str(framework / "test/s32k396_can"))
++with tempfile.TemporaryDirectory() as tmp:
++    elf = Path(tmp) / "app.elf"
++    source = Path(sys.argv[1]) if len(sys.argv) > 1 else root / "build/Empty_UART_flash.elf"
++    print("Cortex-M7 offline verification:", source)
++    shutil.copyfile(source, elf)
++    sys.argv[1:] = [str(tool / "arm-none-eabi-objcopy.exe"), str(tool / "arm-none-eabi-nm.exe"), str(elf)]
++    # registers 导入时提取 ARM 指令与符号，将模拟器输入文件留在临时目录。
++    import registers as can
++from emu import call, r16, r32, symbols as sym, uc, w16, w32
++from smoke import U, RX, TX, IRQ, TDMA, TC, fire, deliver_tc
++
++# 模拟启动代码复制有初值的 RAM 段，时钟、向量表和空 BSS 由寄存器模型提供。
++for name, start in (("sram", "begin"), ("non_cacheable", "start")):
++    rom = sym[f"__{name}_data_rom"]
++    ram = sym[f"__{name}_data_{start}__"]
++    size = sym[f"__{name}_data_end__"] - ram
++    uc.mem_write(ram, bytes(uc.mem_read(rom, size)))
++tasks = {}
++
++
++def capture(cpu, addr, size, data):
++    """记录实际 APP 注册的任务和栈，随后在各自的栈上分步执行。"""
++    name = bytes(cpu.mem_read(cpu.reg_read(UC_ARM_REG_R1), 20)).split(b"\0")[0].decode()
++    sp = cpu.reg_read(UC_ARM_REG_SP)
++    top = r32(sp + 4) + 4 * cpu.reg_read(UC_ARM_REG_R2)
++    assert name not in tasks
++    tasks[name] = (cpu.reg_read(UC_ARM_REG_R0), cpu.reg_read(UC_ARM_REG_R3), r32(sp + 8), top & ~7)
++
++
++create = sym["xTaskCreateStatic"]
++hook = uc.hook_add(UC_HOOK_CODE, capture, begin=create, end=create)
++assert call("Applications_Init") == 1, (r32(sym["s_bootStage"]), tasks.keys())
++uc.hook_del(hook)
++can.finish()
++assert set(tasks) == {"Can0Rx", "RX1", "TX1", "CyberGear", "JY901Rx", "JY901Tx", "JY901Ctrl",
++                      "SbusRx", "SbusCtrl", "TX2", "SensorReport"}, tasks.keys()
++assert not {"CanBench_Init", "LabTest_Init", "Lpuart_Uart_Ip_Init", "FlexCAN_Ip_Init", "Dma_Ip_Init"} & sym.keys()
++print("PASS: four UARTs, CAN0 and 11 registered tasks:", *tasks)
++w32(sym["xSchedulerRunning"], 1)
++contexts = {}
++
++
++def run(task, until, resume=False):
++    """手动切换任务，在指定内核入口暂停。不会模拟抢占、中断仲裁或实际线速。"""
++    entry, arg, tcb, top = tasks[task]
++    if resume:
++        uc.context_restore(contexts[task])
++        entry = uc.reg_read(UC_ARM_REG_PC)
++        if entry in (sym["vTaskDelay"], sym["xTaskDelayUntil"]):
++            # 测试脚本推进 Tick，跳过会真正阻塞任务的延时调用。
++            entry = uc.reg_read(UC_ARM_REG_LR)
++    else:
++        uc.reg_write(UC_ARM_REG_SP, top)
++        uc.reg_write(UC_ARM_REG_R0, arg)
++    w32(sym["pxCurrentTCB"], tcb)
++    if entry == sym[until]:
++        uc.emu_start(entry | 1, 0, count=1)
++        entry = uc.reg_read(UC_ARM_REG_PC)
++    uc.ctl_flush_tb()
++    uc.emu_start(entry | 1, sym[until], count=1000000)
++    can.finish()
++    assert uc.reg_read(UC_ARM_REG_PC) == sym[until], (task, until, hex(uc.reg_read(UC_ARM_REG_PC)))
++    contexts[task] = uc.context_save()
++
++
++run("Can0Rx", "xQueueReceive")
++assert not can.reg(can.MCR) & can.FRZACK
++assert can.words(can.BASE + can.FILTER, 4) == (0x7E, 0x7F, 0x15000000, 0x1F000000)
++rx_tasks = ("JY901Rx", "RX1", "SbusRx")
++for i, task in enumerate(rx_tasks):
++    run(task, "UartRx_Process")
++    run(task, "UartRx_Process", True)
++    assert call("UartRx_GetState", i) == 3
++assert call("UartRx_GetState", 3) == 0
++print("PASS: UART0/1/3 receiving, UART2 TX only")
++
++
++def receive(n, payload):
++    """向环形 DMA 当前写指针注入字节，触发真实 IDLE 中断，再执行原 APP 的接收任务。"""
++    dma = RX[n]
++    left = r16(dma + 0x36)
++    assert len(payload) < left and r32(dma) & 1
++    dst = r32(dma + 0x30)
++    uc.mem_write(dst, payload)
++    w32(dma + 0x30, dst + len(payload))
++    w16(dma + 0x36, left - len(payload))
++    w32(U[n] + 0x14, r32(U[n] + 0x14) | (1 << 20))
++    fire(IRQ[n])
++    run(rx_tasks[n], "UartRx_Process", True)
++
++
++def read_tx(n):
++    """读取真实 eDMA 的源数据，检查目的 UART，注入 DMA 完成和线路 TC。"""
++    task, queue, dma_irq = {
++        0: ("JY901Tx", "s_jy901sUartTx", 5),
++        1: ("TX1", "s_uartTx", 5),
++        3: ("TX2", "s_reportTx", 13),
++    }[n]
++    data = bytearray()
++    dma = TX[n]
++    while call("xQueuePeek", sym[queue + "_ready"], 0x20470000, 0):
++        run(task, "Finish", task in contexts)
++        src, count = r32(dma + 0x20), r16(dma + 0x36)
++        assert r32(U[n] + 0x10) & TDMA and r32(dma + 0x30) == U[n] + 0x1C
++        assert 0x20460000 <= src < 0x2046FF00 and src % 32 == 0 and 0 < count <= 256
++        data.extend(uc.mem_read(src, count))
++        w32(U[n] + 0x14, r32(U[n] + 0x14) & ~TC)
++        w32(dma + 0x20, src + count)
++        w32(dma, (r32(dma) & ~1) | (1 << 30))
++        w32(dma + 8, 1)
++        fire(dma_irq)
++        deliver_tc(n)
++        run(task, "xQueueReceive", True)
++    return bytes(data) if n == 0 else data.decode("ascii")
++
++
++def console(payload=b""):
++    if payload:
++        receive(1, payload)
++    run("CyberGear", "vTaskDelay", "CyberGear" in contexts)
++    text = read_tx(1)
++    assert "JY901S" not in text and "SBUS" not in text and not read_tx(3)
++    return text
++
++
++def report():
++    run("SensorReport", "xTaskDelayUntil", "SensorReport" in contexts)
++    assert uc.reg_read(UC_ARM_REG_R1) == 200
++    text = read_tx(3)
++    assert text.startswith("SBUS ") and "\r\nJY901S " in text and text.count("\r\n") == 2
++    assert not read_tx(1)
++    return text
++
++
++assert "CyberGear ready." in console()
++assert report() == "SBUS WAITING\r\nJY901S angle=WAITING frames=0 read=IDLE\r\n"
++assert console(b"sta") == ""
++assert "LOCAL host=0x7E motor=1 unknown mode=-1" in console(b"tus\r\n")
++assert "enable [100..60000 ms]" in console(b"help\n")
++assert "0x7019 mechPos R" in console(b"params\r")
++assert "ERR syntax" in console(b"badcmd\n")
++assert "ERR need stop and verified mode" in console(b"enable\n")
++assert not can.reg(can.IMASK) & 1
++print("PASS: CLI greeting, fragmented status, help, params, invalid input, enable interlock")
++
++
++def can_exchange(command, request, response_id, response):
++    """检查发送邮箱中的扩展帧，在接收 FIFO 注入模拟电机回复。"""
++    assert not console(command) and can.reg(can.IMASK) & 1
++    assert can.words(can.BASE + can.MB, 4) == (0x0C680000, *request)
++    w32(can.BASE + can.MB, 8 << 24)
++    w32(can.BASE + can.IFLAG, 1)
++    fire(110)
++    can.finish()
++    can.write_frame(can.WINDOW, response_id, 0x00280000, response)
++    w32(can.BASE + can.ERFSR, can.ERFDA | 1)
++    fire(110)
++    can.finish()
++    run("Can0Rx", "xQueueReceive", True)
++    return console()
++
++
++uid = can_exchange(b"id\r\n", (0x7E01, 0, 0), 0x1FE, bytes(range(8)))
++assert uid == "ID 1 UID=0001020304050607\r\n"
++param = can_exchange(b"read mechPos\n", (0x11007E01, 0x19700000, 0),
++                     0x1100017E, struct.pack("<If", 0x7019, -1.25))
++assert param == "RX 0x7019 mechPos=-1.250000\r\n", param
++print("PASS: UART1 -> CLI -> CAN0 MB0 -> simulated FIFO reply -> UART1:", uid.strip(), param.strip())
++
++
++def wit(kind, x, y, z, other):
++    data = struct.pack("<BBhhhh", 0x55, kind, x, y, z, other)
++    return data + bytes([sum(data) & 255])
++
++
++def sbus(flags):
++    channels = sum((1000 + i) << (11 * i) for i in range(16))
++    return b"\x0f" + channels.to_bytes(22, "little") + bytes([flags, 0])
++
++
++w32(sym["xTickCount"], 200)
++angles = wit(0x53, 8192, -4096, 16384, 0)
++receive(0, wit(0x51, 0, 0, 0, 2512) + wit(0x52, 0, 0, -1024, 0) + angles[:3])
++receive(0, angles[3:])
++receive(2, sbus(3))
++run("JY901Ctrl", "ulTaskGenericNotifyTake")
++assert read_tx(0) == b"\xff\xaa\x27\x3d\x00"
++receive(0, wit(0x5F, 8192, -4096, 16384, 2512))
++run("JY901Ctrl", "ulTaskGenericNotifyTake", True)
++text = report()
++print(text.strip())
++assert "SBUS READY CH1-16=" + ",".join(map(str, range(1000, 1016))) + " CH17=1 CH18=1" in text
++assert "JY901S angle=VALID roll=45.00 pitch=-22.50 yaw=90.00 yaw_comp=90.00 deg " in text
++assert "gz=-62.50 temp=25.12 frames=4 read=RECEIVED" in text
++w32(sym["xTickCount"], 400)
++receive(2, sbus(4))
++text = report()
++assert "SBUS FRAME_LOST lost=1 failsafe=0" in text and "yaw_comp=89.86" in text
++w32(sym["xTickCount"], 600)
++receive(2, sbus(12))
++text = report()
++assert "SBUS FAILSAFE lost=1 failsafe=1" in text and "angle=TIMEOUT" in text
++w32(sym["xTickCount"], 800)
++assert "SBUS TIMEOUT\r\nJY901S angle=TIMEOUT" in report()
++w32(sym["xTickCount"], 1000)
++receive(0, angles)
++receive(2, sbus(0))
++text = report()
++assert "SBUS READY" in text and "yaw_comp=90.00" in text
++# 两个输出均已入队后，先读取 UART2 再读取 UART1，检查发送队列和 DMA 去向。
++w32(sym["xTickCount"], 1200)
++receive(1, b"status\r")
++run("CyberGear", "vTaskDelay", True)
++run("SensorReport", "xTaskDelayUntil", True)
++telemetry, cli = read_tx(3), read_tx(1)
++assert telemetry.startswith("SBUS TIMEOUT\r\nJY901S angle=VALID") and "LOCAL" not in telemetry
++assert cli.startswith("LOCAL host=0x7E motor=1") and "lostText=0" in cli
++assert "SBUS" not in cli and "JY901S" not in cli
++print("PASS: UART2 200 ms, JY901S angles/Gz/temperature/yaw compensation, SBUS 18 channels, "
++      "frame loss, failsafe, both timeouts, recovery, no mixed output")
+diff --git a/tools/build_uart.py b/tools/build_uart.py
+index 1445251..8b030a6 100644
+--- a/tools/build_uart.py
++++ b/tools/build_uart.py
+@@ -72,12 +72,15 @@ def link(objects, mode, loopback):
+ def main():
+     global OUT
+     parser = argparse.ArgumentParser(description=__doc__)
++    parser.add_argument("--bench", action="store_true", help="恢复 UART1 双向压测和 CAN0 外部台架，输出到 build/bench")
+     parser.add_argument("--can-loopback", action="store_true", help="使用内部回环，输出到 build/loopback")
+     args = parser.parse_args()
+-    OUT = Path("build/loopback" if args.can_loopback else "build")
++    OUT = Path("build/loopback" if args.can_loopback else "build/bench" if args.bench else "build")
+     os.chdir(ROOT)
+     config = ET.parse(".cproject")
+     inputs, options = sources(config), flags(config)
++    if args.bench or args.can_loopback:
++        options.append("-DCONFIG_CYBERGEAR_ENABLE=0")
+     if args.can_loopback:
+         inputs.append(Path("tests/can/loopback.c"))
+         options.append("-DCAN_BENCH_LOOPBACK=1")

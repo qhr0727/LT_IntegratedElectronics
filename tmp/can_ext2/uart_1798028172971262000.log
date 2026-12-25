@@ -1,0 +1,21 @@
+CAN0 EXT ready=1 rx=28376 tx=28372 a=28374 b=28374 d=28376 drop=0 fail=0 err=1 off=0
+SBUS WAITING
+JY901S angle=VALID roll=10.24 pitch=-14.43 yaw=-174.40 yaw_comp=-20.71 deg gz=0.61 temp=31.52 frames=8695 read=RECEIVED
+CAN0 EXT ready=1 rx=28376 tx=28372 a=28374 b=28374 d=28376 drop=0 fail=0 err=1 off=0
+SBUS WAITING
+JY901S angle=VALID roll=10.23 pitch=-14.43 yaw=-174.27 yaw_comp=-20.73 deg gz=0.61 temp=31.59 frames=8701 read=RECEIVED
+CAN0 EXT ready=1 rx=28376 tx=28372 a=28374 b=28374 d=28376 drop=0 fail=0 err=1 off=0
+SBUS WAITING
+JY901S angle=VALID roll=10.23 pitch=-14.43 yaw=-174.14 yaw_comp=-20.74 deg gz=0.79 temp=31.52 frames=8707 read=RECEIVED
+CAN0 EXT ready=1 rx=28376 tx=28372 a=28374 b=28374 d=28376 drop=0 fail=0 err=1 off=0
+SBUS WAITING
+JY901S angle=VALID roll=10.23 pitch=-14.43 yaw=-174.01 yaw_comp=-20.76 deg gz=0.61 temp=31.52 frames=8713 read=RECEIVED
+CAN0 EXT ready=1 rx=28376 tx=28372 a=28374 b=28374 d=28376 drop=0 fail=0 err=1 off=0
+SBUS WAITING
+JY901S angle=VALID roll=10.23 pitch=-14.43 yaw=-173.88 yaw_comp=-20.77 deg gz=0.61 temp=31.52 frames=8719 read=RECEIVED
+CAN0 EXT ready=1 rx=28376 tx=28372 a=28374 b=28374 d=28376 drop=0 fail=0 err=1 off=0
+SBUS WAITING
+JY901S angle=VALID roll=10.23 pitch=-14.43 yaw=-173.76 yaw_comp=-20.79 deg gz=0.49 temp=31.56 frames=8725 read=RECEIVED
+CAN0 EXT ready=1 rx=28376 tx=28372 a=28374 b=28374 d=28376 drop=0 fail=0 err=1 off=0
+SBUS WAITING
+JY901S angle=VALID roll=10.23 pitch=-14.43 yaw=-173.63 yaw_comp=-20.81 deg gz=0.79 temp=31.43 frames=8731 read=RECEIVED

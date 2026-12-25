@@ -1,0 +1,144 @@
+{
+  "utc": "2026-12-23T12:14:51.944185+00:00",
+  "port": "COM51",
+  "wit": "COM61",
+  "elf_sha256": "5fa8f625e80a2743fe823db802b02b84ceef812b7ceb49f0615f1c1d1f102f4b",
+  "cases": [
+    {
+      "id": "0x1021005",
+      "readers": "ad",
+      "expected_reply": false,
+      "wire": "41540810802c0800002d86bc1ecfd80d0a",
+      "delta": {
+        "rx": 1,
+        "tx": 0,
+        "a": 1,
+        "b": 0,
+        "d": 1,
+        "drop": 0,
+        "fail": 0,
+        "err": 0,
+        "off": 0
+      }
+    },
+    {
+      "id": "0x1022005",
+      "readers": "bd",
+      "expected_reply": false,
+      "wire": "41540811002c0800012175bd92c8c30d0a",
+      "delta": {
+        "rx": 1,
+        "tx": 0,
+        "a": 0,
+        "b": 1,
+        "d": 1,
+        "drop": 0,
+        "fail": 0,
+        "err": 0,
+        "off": 0
+      }
+    },
+    {
+      "id": "0x1021105",
+      "readers": "abd",
+      "expected_reply": true,
+      "wire": "41540810882c08000208ae6983d08d0d0a4154082d0814080002ad0bcc2675280d0a",
+      "delta": {
+        "rx": 1,
+        "tx": 1,
+        "a": 1,
+        "b": 1,
+        "d": 1,
+        "drop": 0,
+        "fail": 0,
+        "err": 0,
+        "off": 0
+      }
+    },
+    {
+      "id": "0x10211ff",
+      "readers": "abd",
+      "expected_reply": false,
+      "wire": "415408108ffc08000368238e4b74380d0a",
+      "delta": {
+        "rx": 1,
+        "tx": 0,
+        "a": 1,
+        "b": 1,
+        "d": 1,
+        "drop": 0,
+        "fail": 0,
+        "err": 0,
+        "off": 0
+      }
+    },
+    {
+      "id": "0x1023005",
+      "readers": "d",
+      "expected_reply": false,
+      "wire": "41540811802c080004869458aa52d00d0a",
+      "delta": {
+        "rx": 1,
+        "tx": 0,
+        "a": 0,
+        "b": 0,
+        "d": 1,
+        "drop": 0,
+        "fail": 0,
+        "err": 0,
+        "off": 0
+      }
+    },
+    {
+      "id": "0x1021106",
+      "readers": "",
+      "expected_reply": false,
+      "wire": "415408108834080005eeb59452a35b0d0a",
+      "delta": {
+        "rx": 0,
+        "tx": 0,
+        "a": 0,
+        "b": 0,
+        "d": 0,
+        "drop": 0,
+        "fail": 0,
+        "err": 0,
+        "off": 0
+      }
+    }
+  ],
+  "ok": true,
+  "last": {
+    "rx": 7635,
+    "tx": 7635,
+    "a": 7635,
+    "b": 7635,
+    "d": 7635,
+    "drop": 0,
+    "fail": 0,
+    "err": 0,
+    "off": 0
+  },
+  "before": {
+    "rx": 7635,
+    "tx": 7635,
+    "a": 7635,
+    "b": 7635,
+    "d": 7635,
+    "drop": 0,
+    "fail": 0,
+    "err": 0,
+    "off": 0
+  },
+  "after": {
+    "rx": 7640,
+    "tx": 7636,
+    "a": 7638,
+    "b": 7638,
+    "d": 7640,
+    "drop": 0,
+    "fail": 0,
+    "err": 0,
+    "off": 0
+  }
+}

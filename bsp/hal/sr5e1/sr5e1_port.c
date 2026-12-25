@@ -205,10 +205,23 @@ bool SR5E1_CanReady(uint16_t instance)
     {
         return false;
     }
-    RCC->APB2HENR |= RCC_APB2HENR_FDCAN1 | RCC_APB2HENR_FDCAN_MRAM;
+    /* SR5E1 shared message RAM requires all four FDCAN clocks before
+     * enabling its gate. Keep them on as in StellarESDK 1.5 can_dev.c.
+     * Only FDCAN1 is configured and started by this port. */
+    const uint32_t controllers = RCC_APB2HENR_FDCAN1 | RCC_APB2HENR_FDCAN2 |
+                                 RCC_APB2HENR_FDCAN3 | RCC_APB2HENR_FDCAN4;
+    const uint32_t required = controllers | RCC_APB2HENR_FDCAN_MRAM;
+    const uint32_t key = SR5E1_Lock();
+    RCC->APB2HENR |= controllers;
     SR5E1_Barrier();
-    return (RCC->APB2HENR & (RCC_APB2HENR_FDCAN1 | RCC_APB2HENR_FDCAN_MRAM)) ==
-           (RCC_APB2HENR_FDCAN1 | RCC_APB2HENR_FDCAN_MRAM);
+    if ((RCC->APB2HENR & controllers) == controllers)
+    {
+        RCC->APB2HENR |= RCC_APB2HENR_FDCAN_MRAM;
+        SR5E1_Barrier();
+    }
+    const bool ready = (RCC->APB2HENR & required) == required;
+    SR5E1_Unlock(key);
+    return ready;
 }
 
 bool SR5E1_ConfigurePin(uint16_t port,

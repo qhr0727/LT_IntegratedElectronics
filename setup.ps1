@@ -9,18 +9,13 @@ param(
 )
 
 . "$PSScriptRoot\tools\toolchain.ps1"
-$selected = Resolve-ToolchainBoard $Board
+$selected = Resolve-ToolchainBoard $Board -AllowMissingToolchain
 if ($Offline -and $ForceBoard) { throw 'Cannot use -Offline with -ForceBoard.' }
 if ($Offline) {
     Assert-BoardSource $selected
 } elseif (!(Get-Command git.exe -ErrorAction SilentlyContinue)) {
     throw 'Install Git for Windows 2.23+ to synchronize board sources.'
 }
-Add-Type -AssemblyName System.IO.Compression.FileSystem
-$tag = $manifest.tag
-$releaseUrl = "https://github.com/$($manifest.repository)/releases/download/$tag"
-$cache = Join-Path $toolRoot "release\$tag"
-if ($PackageDirectory) { $cache = (Get-Item -LiteralPath $PackageDirectory).FullName }
 
 function Confirm-Archive($Package, $File) {
     if ((Get-FileHash -Algorithm SHA256 -LiteralPath $File).Hash -ne $Package.sha256) {
@@ -128,11 +123,24 @@ function Install-ToolPackage($Package) {
     }
 }
 
-Write-Host "Setting up $($selected.name) ($tag)"
-[void][IO.Directory]::CreateDirectory($toolRoot)
-foreach ($package in $selected.packages) { Install-ToolPackage $package }
+if ($selected.packages.Count) {
+    Add-Type -AssemblyName System.IO.Compression.FileSystem
+    $tag = $manifest.tag
+    $releaseUrl = "https://github.com/$($manifest.repository)/releases/download/$tag"
+    $cache = Join-Path $toolRoot "release\$tag"
+    if ($PackageDirectory) { $cache = (Get-Item -LiteralPath $PackageDirectory).FullName }
+    Write-Host "Setting up $($selected.name) ($tag)"
+    [void][IO.Directory]::CreateDirectory($toolRoot)
+    foreach ($package in $selected.packages) { Install-ToolPackage $package }
+} else {
+    Write-Host "[$($selected.name)] No toolchain configured. Skipping toolchain installation."
+}
 if (!$Offline) {
     & "$PSScriptRoot\tools\boards.ps1" -Action Download -BoardName $selected.name -Force:$ForceBoard
     Assert-BoardSource $selected
 }
-Write-Host "Ready. Run .\build.ps1 BOARD=$($selected.name) or .\flash.ps1 BOARD=$($selected.name)"
+if ($selected.packages.Count) {
+    Write-Host "Ready. Run .\build.ps1 BOARD=$($selected.name) or .\flash.ps1 BOARD=$($selected.name)"
+} else {
+    Write-Host "[$($selected.name)] Sources ready at $($selected.path)"
+}

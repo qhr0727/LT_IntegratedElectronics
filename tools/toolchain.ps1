@@ -12,9 +12,7 @@ if ($manifest.repository -notmatch '^[\w.-]+/[\w.-]+$' -or
 
 function Get-BoardPackages([string]$Board) {
     $boards = $manifest.boards.PSObject.Properties
-    if ($Board -notmatch '^[a-z0-9_-]+$' -or !$boards[$Board]) {
-        throw "No toolchain configured for '$Board'. Available boards: $($boards.Name -join ', ')."
-    }
+    if (!$boards[$Board]) { return }
     $names = $boards[$Board].Value
     if ($names -isnot [array] -or $names[0] -ne 'coreutils' -or
         @($names | Select-Object -Unique).Count -ne $names.Count) {
@@ -31,14 +29,17 @@ function Get-BoardPackages([string]$Board) {
     }
 }
 
-function Resolve-ToolchainBoard([string]$Selection) {
+function Resolve-ToolchainBoard([string]$Selection, [switch]$AllowMissingToolchain) {
     # Explicit validation avoids a mandatory-parameter prompt in interactive shells.
     $name = $Selection -replace '^BOARD=', ''
     if ([string]::IsNullOrWhiteSpace($name)) {
         throw 'Specify BOARD=<name> on the command line. No board is selected by default.'
     }
-    $packages = @(Get-BoardPackages $name)
     $config = Get-BoardConfig $name
+    $packages = @(Get-BoardPackages $config.name)
+    if (!$packages.Count -and !$AllowMissingToolchain) {
+        throw "No toolchain configured for '$name'. Available boards: $($manifest.boards.PSObject.Properties.Name -join ', ')."
+    }
     [pscustomobject]@{
         name = $config.name
         path = Join-Path $projectRoot $config.path

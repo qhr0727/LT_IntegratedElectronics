@@ -6,14 +6,17 @@ else
 POWERSHELL ?= pwsh
 endif
 
-# Only the PowerShell setup entry point synchronizes sources. Never infer a target.
+# Always require an explicit board, including for source-only downloads.
 ifneq ($(origin BOARD),command line)
 $(error Specify BOARD=<name> on the command line)
 endif
 
 BOARDS = "$(POWERSHELL)" -NoLogo -NoProfile -NonInteractive -ExecutionPolicy RemoteSigned -File tools/boards.ps1 -BoardName "$(BOARD)"
 
-.PHONY: all install
+.PHONY: download all install
+download:
+	@$(BOARDS) -Action Download
+
 all:
 	@$(BOARDS) -Action Build -MakeCommand "$(MAKE)"
 

@@ -51,7 +51,7 @@ try {
     Invoke-LocalGit symbolic-ref HEAD refs/heads/main
     Invoke-LocalGit add Makefile SDK
     Invoke-LocalGit -c user.name=Test -c user.email=test@example.invalid commit -q --no-gpg-sign -m fixture
-    @('TEST', 'SR5E1E3') | ForEach-Object {
+    @('TEST', 'SR5E1E3', 'S32K396') | ForEach-Object {
         @{ name = $_; path = $_; url = "$root\origin".Replace('\','/'); branch = 'main'; commit = '' }
     } | ConvertTo-Json | Set-Content -LiteralPath "$root\submodule.json" -Encoding UTF8
     $manifest = @{
@@ -70,9 +70,22 @@ try {
         if ($entry -eq 'flash.ps1') { $options += '-WhatIf' }
         Invoke-Fixture $entry $options 'Specify BOARD='
         Invoke-Fixture $entry (@('BOARD=') + $options) 'Specify BOARD='
-        Invoke-Fixture $entry (@('-Board','UNKNOWN_BOARD') + $options) 'No toolchain configured'
+        Invoke-Fixture $entry (@('-Board','UNKNOWN_BOARD') + $options) 'No board matches'
     }
     if (Test-Path "$root\Toolchain") { throw 'Invalid board arguments must fail before installation.' }
+    # A board listed only in submodule.json can be synced without installing tools.
+    Invoke-Fixture 'setup.ps1' @('BOARD=S32K396','-Offline') 'setup\.ps1 BOARD=S32K396'
+    if (Test-Path "$root\S32K396") { throw 'Offline setup unexpectedly cloned S32K396.' }
+    Invoke-Fixture 'setup.ps1' @('BOARD=S32K396')
+    if (!(Test-Path "$root\S32K396\.git") -or !(Test-Path "$root\S32K396\Makefile")) {
+        throw 'Expected S32K396 sources to be cloned.'
+    }
+    if ((Test-Path "$root\TEST") -or (Test-Path "$root\SR5E1E3")) { throw 'Expected only S32K396 to be cloned.' }
+    Invoke-Fixture 'setup.ps1' @('BOARD=S32K396','-Offline')
+    if (Test-Path "$root\Toolchain") { throw 'S32K396 setup must skip toolchain installation.' }
+    Invoke-Fixture 'build.ps1' @('BOARD=S32K396') 'No toolchain configured'
+    Invoke-Fixture 'flash.ps1' @('BOARD=S32K396','-WhatIf') 'No toolchain configured'
+
     $local = @('BOARD=SR5E1E3', '-PackageDirectory', $root)
     $offline = $local + '-Offline'
     Invoke-Fixture 'setup.ps1' ($offline + '-ForceBoard') 'Cannot use -Offline with -ForceBoard'
@@ -80,7 +93,7 @@ try {
     if (!(Test-Path "$root\Toolchain\coreutils\bin\make.exe") -or (Test-Path "$root\Toolchain\arm-gcc")) {
         throw 'TEST must install only coreutils.'
     }
-    if (!(Test-Path "$root\TEST\.git") -or (Test-Path "$root\SR5E1E3")) { throw 'Expected only TEST to be cloned.' }
+    if (!(Test-Path "$root\TEST\.git") -or (Test-Path "$root\SR5E1E3")) { throw 'Expected TEST to be cloned without SR5E1E3.' }
     Invoke-Fixture 'setup.ps1' $offline 'setup\.ps1 BOARD=SR5E1E3'
     if (Test-Path "$root\SR5E1E3") { throw 'Offline setup unexpectedly cloned SR5E1E3.' }
     Invoke-Fixture 'setup.ps1' $local

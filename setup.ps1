@@ -19,6 +19,36 @@ function Confirm-Archive($Package, $File) {
     }
 }
 
+function Save-ToolArchive([uri]$Url, $File) {
+    $curl = Join-Path $env:SystemRoot 'System32\curl.exe'
+    if (Test-Path -LiteralPath $curl) {
+        # curl uses environment variables but does not read Windows proxy settings.
+        $options = @()
+        if (!$env:HTTPS_PROXY -and !$env:ALL_PROXY) {
+            $proxy = [Net.WebRequest]::GetSystemWebProxy()
+            if ($proxy -and !$proxy.IsBypassed($Url)) {
+                $address = $proxy.GetProxy($Url)
+                if ($address -and !$address.UserInfo) { $options += @('--proxy', $address.AbsoluteUri) }
+            }
+        }
+        for ($i = 1; $i -le 3; $i++) {
+            & $curl -q --fail --location --proto '=https' --connect-timeout 25 --speed-limit 1 --speed-time 45 @options --continue-at - --progress-bar --output $File $Url.AbsoluteUri
+            if ($LASTEXITCODE -eq 0) { return }
+            Write-Warning "Download attempt $i failed (curl $LASTEXITCODE). Retrying..."
+            Start-Sleep -Seconds $i
+        }
+    }
+    # Older Windows or a proxy that cannot resume downloads. Start from byte zero.
+    $ProgressPreference = 'SilentlyContinue'
+    $protocols = [Net.ServicePointManager]::SecurityProtocol
+    try {
+        [Net.ServicePointManager]::SecurityProtocol = $protocols -bor [Net.SecurityProtocolType]::Tls12
+        Invoke-WebRequest -UseBasicParsing -Uri $Url -OutFile $File
+    } finally {
+        [Net.ServicePointManager]::SecurityProtocol = $protocols
+    }
+}
+
 function Get-ToolArchive($Package) {
     $name = "$($Package.name).zip"
     $file = Join-Path $cache $name
@@ -31,20 +61,7 @@ function Get-ToolArchive($Package) {
     $temp = "$file.$([guid]::NewGuid().ToString('N')).part"
     try {
         Write-Host "Downloading $releaseUrl/$name"
-        $curl = Join-Path $env:SystemRoot 'System32\curl.exe'
-        if (Test-Path -LiteralPath $curl) {
-            & $curl -q --fail --location --proto '=https' --retry 3 --connect-timeout 30 --progress-bar --output $temp "$releaseUrl/$name"
-            if ($LASTEXITCODE -ne 0) { throw "Download failed for $name (curl $LASTEXITCODE)." }
-        } else {
-            $ProgressPreference = 'SilentlyContinue'
-            $protocols = [Net.ServicePointManager]::SecurityProtocol
-            try {
-                [Net.ServicePointManager]::SecurityProtocol = $protocols -bor [Net.SecurityProtocolType]::Tls12
-                Invoke-WebRequest -UseBasicParsing -Uri "$releaseUrl/$name" -OutFile $temp
-            } finally {
-                [Net.ServicePointManager]::SecurityProtocol = $protocols
-            }
-        }
+        Save-ToolArchive "$releaseUrl/$name" $temp
         Confirm-Archive $Package $temp
         [IO.File]::Move($temp, $file)
     } finally {

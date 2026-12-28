@@ -34,6 +34,7 @@ Set-Location LT_IntegratedElectronics
 
 ### 缓存、离线安装与工具升级
 
+- 在线安装优先使用 Windows 自带的 curl。未配置 `HTTPS_PROXY` 或 `ALL_PROXY` 时会读取 Windows 系统代理。连接中断后会在本次运行中尝试续传，最后回退到 PowerShell 下载。
 - 重跑 `.\setup.ps1` 时会跳过版本一致且关键文件齐全的工具。需要重新解压可加 `-Repair`，旧目录会保留为 `Toolchain/<名称>.backup-*`。若校验失败，请移走提示的损坏 ZIP 后重试。
 - 离线时准备好主仓、`SR5E1E3/` 单板代码和同一版本的四个 ZIP。可直接复制 `Toolchain/release/<tag>/` 后运行 `.\setup.ps1 -Offline`，也可运行 `.\setup.ps1 -Offline -PackageDirectory D:\packages` 指向放有四个 ZIP 的目录。
 - 维护者发布新版本时运行 `.\tools\package-toolchain.ps1 -StudioRoot D:\StellarStudio-7.0 -Tag toolchain-win-v2`。检查 `Toolchain/release/toolchain-win-v2/`，将四个 ZIP 上传到同名 GitHub Release，将生成的 `toolchain.json` 复制到 `tools/` 并提交。每次发布使用新标签，避免覆盖旧项目依赖的附件。

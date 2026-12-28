@@ -9,15 +9,18 @@
 ```powershell
 git clone https://github.com/qhr0727/LT_IntegratedElectronics.git
 Set-Location LT_IntegratedElectronics
-.\setup.ps1
+.\setup.ps1 BOARD=SR5E1E3
+make download BOARD=SR5E1E3
 .\build.ps1
 ```
 
-已有主仓时，从根目录运行最后两条命令即可。若 Windows PowerShell 提示禁止运行脚本，可在检查脚本并确认信任本仓库后，先执行 `Set-ExecutionPolicy -Scope Process RemoteSigned`，仅对当前窗口生效。
+已有主仓时，直接在根目录从 `.\setup.ps1 BOARD=SR5E1E3` 开始。若 Windows PowerShell 提示禁止运行脚本，可在检查脚本并确认信任本仓库后，先执行 `Set-ExecutionPolicy -Scope Process RemoteSigned`，仅对当前窗口生效。
 
-首次运行 [setup.ps1](setup.ps1) 会按 [版本清单](tools/toolchain.json) 从 [GitHub Releases](https://github.com/qhr0727/LT_IntegratedElectronics/releases) 下载约 211 MiB，校验每个 ZIP 的 SHA-256，依次安装 Make 和配套命令、GNU Arm Embedded 10.3、OpenOCD、SVD。若缺少单板，会按 [单板清单](submodule.json) 下载 SR5E1E3 和随仓 SDK。已有可用单板时不会更新或重置代码。
+1. **安装依赖**。运行 [setup.ps1](setup.ps1) 只安装所选单板的工具，不调用 Git，也不读取或改动单板目录。省略参数默认选择 SR5E1E3，也支持 `.\setup.ps1 -Board SR5E1E3`。首次安装会按 [工具清单](tools/toolchain.json) 从 [GitHub Releases](https://github.com/qhr0727/LT_IntegratedElectronics/releases) 下载约 211 MiB，校验每个 ZIP 的 SHA-256，依次安装 Make 和配套命令、GNU Arm Embedded 10.3、OpenOCD、SVD。
+2. **下载代码**。在同一 PowerShell 窗口执行 `make download BOARD=SR5E1E3`，按 [单板清单](submodule.json) 下载或更新指定单板及随仓 SDK。已有代码且无需更新时可跳过。单独运行 `make download` 会同步全部单板，setup 的选板参数不会改变此行为。
+3. **编译**。运行 `.\build.ps1`。若缺少单板或 SDK，脚本会提示下载命令，编译和烧录均不会主动联网。
 
-工具与缓存均保存在已被 Git 忽略的 `Toolchain/` 下。脚本只在构建期间临时配置 PATH。初始化后可在新开的 PowerShell 窗口里直接编译和烧录，两者均可离线运行。
+工具与缓存均保存在 Git 忽略的 `Toolchain/` 下。setup 将 Make 所在目录加入当前 PowerShell 窗口的 PATH，不改用户或系统设置。新开窗口可直接编译和烧录。若要再次使用仓内 Make，可运行 `.\setup.ps1 -Offline` 或直接执行 `.\Toolchain\coreutils\bin\make.exe download BOARD=SR5E1E3`。
 
 | 命令 | 用途 |
 | --- | --- |
@@ -36,12 +39,14 @@ Set-Location LT_IntegratedElectronics
 
 - 在线安装优先使用 Windows 自带的 curl。未配置 `HTTPS_PROXY` 或 `ALL_PROXY` 时会读取 Windows 系统代理。连接中断后会在本次运行中尝试续传，最后回退到 PowerShell 下载。
 - 重跑 `.\setup.ps1` 时会跳过版本一致且关键文件齐全的工具。需要重新解压可加 `-Repair`，旧目录会保留为 `Toolchain/<名称>.backup-*`。若校验失败，请移走提示的损坏 ZIP 后重试。
-- 离线时准备好主仓、`SR5E1E3/` 单板代码和同一版本的四个 ZIP。可直接复制 `Toolchain/release/<tag>/` 后运行 `.\setup.ps1 -Offline`，也可运行 `.\setup.ps1 -Offline -PackageDirectory D:\packages` 指向放有四个 ZIP 的目录。
+- 离线安装依赖只需主仓和所选板的工具包。可复制 `Toolchain/release/<tag>/` 后运行 `.\setup.ps1 BOARD=SR5E1E3 -Offline`，也可加 `-PackageDirectory D:\packages` 指向 ZIP 所在目录。离线编译需提前用 `make download BOARD=SR5E1E3` 准备好代码。
 - 维护者发布新版本时运行 `.\tools\package-toolchain.ps1 -StudioRoot D:\StellarStudio-7.0 -Tag toolchain-win-v2`。检查 `Toolchain/release/toolchain-win-v2/`，将四个 ZIP 上传到同名 GitHub Release，将生成的 `toolchain.json` 复制到 `tools/` 并提交。每次发布使用新标签，避免覆盖旧项目依赖的附件。
 
 ## 原有 Make 入口与其他单板
 
-上述 PowerShell 入口面向 SR5E1E3。现有 Make 流程仍可使用，需要在当前窗口提供 Make 和对应编译器。使用本仓工具时执行以下命令。
+当前仅 SR5E1E3 配置了工具包，`build.ps1` 和 `flash.ps1` 也面向该板。选择未配置的板会在下载前报错。为新板添加依赖时，在 [工具清单](tools/toolchain.json) 的 `boards` 下按板名列出包名，首项为 `coreutils`。各板可复用同一个包，独有的工具在 `packages` 中登记 ZIP 主文件名、SHA-256 及关键文件列表 `files`。新工具包还需加入打包脚本并上传到对应 Release。
+
+使用原有 Make 流程时，可在当前窗口设置编译器路径。
 
 ```powershell
 $env:PATH = "$PWD\Toolchain\coreutils\bin;$PWD\Toolchain\arm-gcc\bin;$env:PATH"
@@ -54,7 +59,7 @@ make all BOARD=SR5E1E3
 | BOARD | 本地目录 | 说明 |
 | --- | --- | --- |
 | `SR5E1E3` | `SR5E1E3/` | 默认产物为 `build/sr5e1/Config/core1/Debug/fireware.elf`，路径相对单板目录 |
-| `S32K396` | `S32K396/` | 远端仓库名为 `S32K369_code.git`。空仓可以下载，待单板仓提供 Makefile 后即可构建 |
+| `S32K396` | `S32K396/` | 远端仓库名为 `S32K369_code.git`。可用 `make download BOARD=S32K396` 获取代码，尚未配置自动安装依赖 |
 
 ST 工程默认使用单板仓内的 `SDK/ZFEVB_SR5E1E3/`。DMA1 和 DMA2 的中断归属分别由这份 SDK 与父仓 HAL 处理，详见 [单板移植指南](SR5E1E3/PORTING.md)。
 

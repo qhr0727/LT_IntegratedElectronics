@@ -1,12 +1,16 @@
-# Windows PowerShell 5.1+. Bootstrap Make first, without requiring Make or an IDE.
+# Windows PowerShell 5.1+. Install tools only. Board sources belong to make download.
 [CmdletBinding()]
 param(
+    [Parameter(Position=0)][string]$Board = 'SR5E1E3',
     [string]$PackageDirectory,
     [switch]$Offline,
     [switch]$Repair
 )
 
 . "$PSScriptRoot\tools\toolchain.ps1"
+# Accept the same BOARD=name spelling as Make, as well as -Board name.
+$Board = $Board -replace '^BOARD=', ''
+$packages = @(Get-BoardPackages $Board)
 Add-Type -AssemblyName System.IO.Compression.FileSystem
 $tag = $manifest.tag
 $releaseUrl = "https://github.com/$($manifest.repository)/releases/download/$tag"
@@ -119,29 +123,11 @@ function Install-ToolPackage($Package) {
     }
 }
 
-function Initialize-Board {
-    if (!(Test-Path -LiteralPath "$projectRoot\SR5E1E3\Makefile" -PathType Leaf)) {
-        if ($Offline) { throw 'Offline setup requires an existing SR5E1E3 checkout.' }
-        if (!(Get-Command git.exe -ErrorAction SilentlyContinue)) { throw 'Install Git for Windows 2.23+ to download SR5E1E3.' }
-        $previousBoard = $env:BOARD
-        Push-Location -LiteralPath $projectRoot
-        try {
-            $env:BOARD = 'SR5E1E3'
-            & "$projectRoot\tools\boards.ps1" -Action Download
-            if ($LASTEXITCODE -ne 0) { throw 'Board download failed.' }
-        } finally {
-            $env:BOARD = $previousBoard
-            Pop-Location
-        }
-    }
-    if (!(Test-Path -LiteralPath "$projectRoot\SR5E1E3\Makefile" -PathType Leaf) -or
-        !(Test-Path -LiteralPath "$projectRoot\SR5E1E3\SDK\ZFEVB_SR5E1E3" -PathType Container)) {
-        throw 'Incomplete SR5E1E3 checkout. Check the board repository and SDK.'
-    }
-}
-
-Write-Host "Setting up SR5E1E3 ($tag)"
+Write-Host "Setting up tools for $Board ($tag)"
 [void][IO.Directory]::CreateDirectory($toolRoot)
-foreach ($package in $manifest.packages) { Install-ToolPackage $package }
-Initialize-Board
-Write-Host 'Ready. Run .\build.ps1 to build or .\flash.ps1 to build and program via J-Link.'
+foreach ($package in $packages) { Install-ToolPackage $package }
+
+# Expose Make in this PowerShell session, without changing the user or system PATH.
+$makeBin = "$toolRoot\coreutils\bin"
+$env:PATH = (@($makeBin) + @($env:PATH -split ';' | Where-Object { $_ -ne $makeBin })) -join ';'
+Write-Host "Tools ready. To download or update board sources, run: make download BOARD=$Board"

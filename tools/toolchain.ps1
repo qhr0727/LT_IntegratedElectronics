@@ -1,29 +1,37 @@
-# Shared by the Windows entry points. Never install into the user's PATH.
+# Shared by the Windows entry points. No persistent PATH changes.
 $ErrorActionPreference = 'Stop'
 if ($env:OS -ne 'Windows_NT') { throw 'This toolchain requires Windows.' }
 $projectRoot = Split-Path -Parent $PSScriptRoot
 $toolRoot = Join-Path $projectRoot 'Toolchain'
 $manifest = Get-Content -Raw -Encoding UTF8 -LiteralPath "$PSScriptRoot\toolchain.json" | ConvertFrom-Json
-$required = [ordered]@{
-    coreutils = @('bin\make.exe', 'bin\sh.exe', 'bin\mkdir.exe', 'bin\rm.exe', 'bin\grep.exe')
-    'arm-gcc' = @('bin\arm-none-eabi-gcc.exe', 'bin\arm-none-eabi-gdb.exe',
-                  'bin\arm-none-eabi-objcopy.exe', 'bin\arm-none-eabi-size.exe',
-                  'lib\gcc\arm-none-eabi\10.3.1\cc1.exe')
-    openocd = @('bin\openocd.exe', 'bin\libusb-1.0.dll', 'bin\libjaylink-0.dll',
-                'scripts\board\sr5e1_evb_jlink.cfg', 'scripts\target\sr5e1.cfg')
-    svd = @('SR5E1.svd')
-}
 if ($manifest.repository -notmatch '^[\w.-]+/[\w.-]+$' -or
-    $manifest.tag -notmatch '^[\w-][\w.-]*$' -or
-    ($manifest.packages.name -join ',') -cne ($required.Keys -join ',')) {
-    throw 'Invalid release or package list in tools/toolchain.json.'
+    $manifest.tag -notmatch '^[\w-][\w.-]*$' -or !$manifest.boards) {
+    throw 'Invalid release or board list in tools/toolchain.json.'
 }
-foreach ($package in $manifest.packages) {
-    if ($package.sha256 -notmatch '^[a-f0-9]{64}$') { throw "Invalid SHA-256 for $($package.name)." }
+
+function Get-BoardPackages([string]$Board) {
+    $boards = $manifest.boards.PSObject.Properties
+    if ($Board -notmatch '^[a-z0-9_-]+$' -or !$boards[$Board]) {
+        throw "No toolchain configured for '$Board'. Available boards: $($boards.Name -join ', ')."
+    }
+    $names = $boards[$Board].Value
+    if ($names -isnot [array] -or $names[0] -ne 'coreutils' -or
+        @($names | Select-Object -Unique).Count -ne $names.Count) {
+        throw "Check the package list for $Board in tools/toolchain.json. Put coreutils first and list each package once."
+    }
+    foreach ($name in $names) {
+        $matchesForName = @($manifest.packages | Where-Object { $_.name -ceq $name })
+        $package = $matchesForName[0]
+        if ($name -notmatch '^[a-z0-9][a-z0-9_-]*$' -or $matchesForName.Count -ne 1 -or
+            $package.sha256 -notmatch '^[a-f0-9]{64}$' -or !$package.files) {
+            throw "Invalid or missing '$name' package for $Board in tools/toolchain.json."
+        }
+        $package
+    }
 }
 
 function Test-PackageFiles($Package, $Directory) {
-    foreach ($file in $required[$Package.name]) {
+    foreach ($file in $Package.files) {
         if (![IO.File]::Exists((Join-Path $Directory $file))) { return $false }
     }
     return $true
@@ -37,12 +45,15 @@ function Test-InstalledPackage($Package) {
 }
 
 function Invoke-BoardMake([ValidateSet('all','install')]$Target, [switch]$Rebuild) {
-    foreach ($package in $manifest.packages) {
+    foreach ($package in (Get-BoardPackages 'SR5E1E3')) {
         if ($package.name -eq 'svd' -or ($package.name -eq 'openocd' -and $Target -eq 'all')) { continue }
-        if (!(Test-InstalledPackage $package)) { throw "Missing or outdated $($package.name). Run .\setup.ps1 first." }
+        if (!(Test-InstalledPackage $package)) { throw "Missing or outdated $($package.name). Run .\setup.ps1 BOARD=SR5E1E3 first." }
     }
     if (!(Test-Path -LiteralPath "$projectRoot\SR5E1E3\Makefile" -PathType Leaf)) {
-        throw 'Missing SR5E1E3. Run .\setup.ps1 first.'
+        throw 'Missing SR5E1E3. Run make download BOARD=SR5E1E3 first.'
+    }
+    if (!(Test-Path -LiteralPath "$projectRoot\SR5E1E3\SDK\ZFEVB_SR5E1E3" -PathType Container)) {
+        throw 'Missing SR5E1E3 SDK. Check the board checkout with make download BOARD=SR5E1E3.'
     }
     $previousPath = $env:PATH
     $bin = "$toolRoot\coreutils\bin"

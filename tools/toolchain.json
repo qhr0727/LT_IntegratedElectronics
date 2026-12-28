@@ -1,21 +1,40 @@
 {
   "repository": "qhr0727/LT_IntegratedElectronics",
   "tag": "toolchain-win-v1",
+  "boards": {
+    "SR5E1E3": ["coreutils", "arm-gcc", "openocd", "svd"]
+  },
   "packages": [
     {
       "name": "coreutils",
+      "files": ["bin/make.exe", "bin/sh.exe", "bin/mkdir.exe", "bin/rm.exe", "bin/grep.exe"],
       "sha256": "ebf42f609e3f26f2a147852d39f8d32af98c83a3e98aaad0f7128d0ab1fbe1e7"
     },
     {
       "name": "arm-gcc",
+      "files": [
+        "bin/arm-none-eabi-gcc.exe",
+        "bin/arm-none-eabi-gdb.exe",
+        "bin/arm-none-eabi-objcopy.exe",
+        "bin/arm-none-eabi-size.exe",
+        "lib/gcc/arm-none-eabi/10.3.1/cc1.exe"
+      ],
       "sha256": "57c5d20fee1c3733c482af817ee0c62118e4447bdabb4d12e58c2a0e687f6f25"
     },
     {
       "name": "openocd",
+      "files": [
+        "bin/openocd.exe",
+        "bin/libusb-1.0.dll",
+        "bin/libjaylink-0.dll",
+        "scripts/board/sr5e1_evb_jlink.cfg",
+        "scripts/target/sr5e1.cfg"
+      ],
       "sha256": "ea08288a3c2ce014dc41dc5827f12fb04092507d60cd9aa8f4de33663b7cbaf3"
     },
     {
       "name": "svd",
+      "files": ["SR5E1.svd"],
       "sha256": "46d13872dd3d8d39eb5771624e4e577f1a3da6ae2e0eeedf2d7b42263af48e6f"
     }
   ]

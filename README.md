@@ -2,28 +2,58 @@
 
 主仓维护公共代码和单板清单。每个单板都是独立的 Git 仓库，由自己的 Makefile 选择 SDK、编译器和源文件。主仓用 [submodule.json](submodule.json) 管理这些仓库，无需执行 `git submodule` 命令。
 
-## 下载与构建
+## Windows 快速开始 · SR5E1E3
 
-在主仓根目录打开 PowerShell。下载需要 Git 2.23 或更新版本、GNU Make 和 Windows PowerShell 5.1。编译还需将所选单板的编译器及其构建工具加入 `PATH`。
+准备 64 位 Windows、Git for Windows 2.23+ 和 Windows PowerShell 5.1 或 PowerShell 7。建议使用较短且无空格的工程路径，例如 `D:\work`。无需预装 Make、StellarStudio 或 VS Code。
 
 ```powershell
-make download
+git clone https://github.com/qhr0727/LT_IntegratedElectronics.git
+Set-Location LT_IntegratedElectronics
+.\setup.ps1
+.\build.ps1
+```
+
+已有主仓时，从根目录运行最后两条命令即可。若 Windows PowerShell 提示禁止运行脚本，可在检查脚本并确认信任本仓库后，先执行 `Set-ExecutionPolicy -Scope Process RemoteSigned`，仅对当前窗口生效。
+
+首次运行 [setup.ps1](setup.ps1) 会按 [版本清单](tools/toolchain.json) 从 [GitHub Releases](https://github.com/qhr0727/LT_IntegratedElectronics/releases) 下载约 211 MiB，校验每个 ZIP 的 SHA-256，依次安装 Make 和配套命令、GNU Arm Embedded 10.3、OpenOCD、SVD。若缺少单板，会按 [单板清单](submodule.json) 下载 SR5E1E3 和随仓 SDK。已有可用单板时不会更新或重置代码。
+
+工具与缓存均保存在已被 Git 忽略的 `Toolchain/` 下。脚本只在构建期间临时配置 PATH。初始化后可在新开的 PowerShell 窗口里直接编译和烧录，两者均可离线运行。
+
+| 命令 | 用途 |
+| --- | --- |
+| `.\build.ps1` | 增量编译，输出 `SR5E1E3/build/sr5e1/Config/core1/Debug/fireware.elf` 和 BIN、HEX 等文件 |
+| `.\build.ps1 -Rebuild` | 强制重编译，适用于更换目录、SDK 或工具链后 |
+| `.\flash.ps1 -WhatIf` | 预览操作，不连接硬件 |
+| `.\flash.ps1` | 编译成功后经 J-Link（JTAG）烧录、校验并复位运行。可加 `-Rebuild` |
+
+**烧录前请确认目标板已供电、J-Link 接线正确、系统已安装兼容 OpenOCD 的 USB 驱动，并关闭正在使用探针的调试器。** 初始化不会安装驱动或写入开发板。
+
+### VS Code 调试（可选）
+
+用 VS Code 打开主仓根目录，安装推荐的 **Cortex-Debug** 扩展。在运行和调试中选择 **SR5E1E3: J-Link (OpenOCD)**，按 F5 自动编译、烧录并在 `main` 暂停。附加模式要求本地 ELF 与板上程序一致，**现有 OpenOCD 脚本在附加时仍会复位并清理部分 SRAM**。第三个配置使用可选的 SEGGER GDB Server，需另装支持 SR5E1 的版本并将 `JLinkGDBServerCL.exe` 所在目录加入 PATH。
+
+### 缓存、离线安装与工具升级
+
+- 重跑 `.\setup.ps1` 时会跳过版本一致且关键文件齐全的工具。需要重新解压可加 `-Repair`，旧目录会保留为 `Toolchain/<名称>.backup-*`。若校验失败，请移走提示的损坏 ZIP 后重试。
+- 离线时准备好主仓、`SR5E1E3/` 单板代码和同一版本的四个 ZIP。可直接复制 `Toolchain/release/<tag>/` 后运行 `.\setup.ps1 -Offline`，也可运行 `.\setup.ps1 -Offline -PackageDirectory D:\packages` 指向放有四个 ZIP 的目录。
+- 维护者发布新版本时运行 `.\tools\package-toolchain.ps1 -StudioRoot D:\StellarStudio-7.0 -Tag toolchain-win-v2`。检查 `Toolchain/release/toolchain-win-v2/`，将四个 ZIP 上传到同名 GitHub Release，将生成的 `toolchain.json` 复制到 `tools/` 并提交。每次发布使用新标签，避免覆盖旧项目依赖的附件。
+
+## 原有 Make 入口与其他单板
+
+上述 PowerShell 入口面向 SR5E1E3。现有 Make 流程仍可使用，需要在当前窗口提供 Make 和对应编译器。使用本仓工具时执行以下命令。
+
+```powershell
+$env:PATH = "$PWD\Toolchain\coreutils\bin;$PWD\Toolchain\arm-gcc\bin;$env:PATH"
+make download BOARD=SR5E1E3
 make all BOARD=SR5E1E3
 ```
 
-只需要 ST 工程时可以执行 `make download BOARD=SR5E1E3`。编译只使用本地文件，主仓会在所选目录执行 `make all`。SR5E1E3 统一编译 LAN8651 网络应用和片内 Flash。[src/main.c](src/main.c) 默认启动 LAN8651 和应用内的 [lwIP](app/lan8651/lwip/)，片内 Flash 保持未初始化。接收池配置和联调步骤见 [SPI 与 LAN8651 方案](docs/SPI_HAL_PORT_LAN8651_PLAN.md)。更换目录或 SDK 后，可用 `make -B all BOARD=SR5E1E3` 强制重编译。
+省略下载命令中的 `BOARD` 会同步所有单板。SR5E1E3 统一编译 LAN8651 网络应用和片内 Flash。[src/main.c](src/main.c) 默认启动 LAN8651 和应用内的 [lwIP](app/lan8651/lwip/)，片内 Flash 保持未初始化。接收池配置和联调步骤见 [SPI 与 LAN8651 方案](docs/SPI_HAL_PORT_LAN8651_PLAN.md)。
 
 | BOARD | 本地目录 | 说明 |
 | --- | --- | --- |
 | `SR5E1E3` | `SR5E1E3/` | 默认产物为 `build/sr5e1/Config/core1/Debug/fireware.elf`，路径相对单板目录 |
 | `S32K396` | `S32K396/` | 远端仓库名为 `S32K369_code.git`。空仓可以下载，待单板仓提供 Makefile 后即可构建 |
-
-ST 工程使用 GNU Arm Embedded 10.3、GNU Make 和 GNU 命令行工具。若本机工具随 StellarStudio 7.0 安装，可在当前 PowerShell 会话中运行以下命令。使用独立工具链时按实际安装路径调整。
-
-```powershell
-$tools = 'C:\StellarStudio-7.0\SDKS\TOOLS-1.4.0'
-$env:PATH = "$tools\HostTools\CoreUtils\bin;$tools\Toolchain\ARM\MINGW64_NT\10.3-2021.10\bin;$env:PATH"
-```
 
 ST 工程默认使用单板仓内的 `SDK/ZFEVB_SR5E1E3/`。DMA1 和 DMA2 的中断归属分别由这份 SDK 与父仓 HAL 处理，详见 [单板移植指南](SR5E1E3/PORTING.md)。
 

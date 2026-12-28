@@ -1,8 +1,6 @@
 {
-    // SR5E1E3 通过 J-Link（JTAG）调试，由 Cortex-Debug 驱动。两种 GDB Server 二选一：
-    // 1) OpenOCD：复用 StellarStudio 自带的 openocd.exe 与 board/sr5e1_evb_jlink.cfg，
-    //    不依赖 SEGGER 软件版本，本机开箱即用。调试期间 OpenOCD 的 telnet 4444 端口可并行读取内存。
-    // 2) J-Link GDB Server：需安装较新的 J-Link Software and Documentation Pack（设备名 SR5E1），
+    // 首次调试前在仓库根目录运行 .\setup.ps1，安装 Cortex-Debug 并连接 J-Link（JTAG）。
+    // 默认使用仓库内的 OpenOCD。两项 launch 配置都会先编译，再烧录。
     // 固件路径对应 README 中的默认产物；切换 Config 后请同步修改。
     "version": "0.2.0",
     "configurations": [
@@ -11,51 +9,53 @@
             "type": "cortex-debug",
             "request": "launch",
             "servertype": "openocd",
-            "serverpath": "C:/StellarStudio-7.0/openocd/bin/openocd.exe",
-            "searchDir": ["C:/StellarStudio-7.0/openocd/scripts"],
+            "serverpath": "${workspaceFolder}/Toolchain/openocd/bin/openocd.exe",
+            "searchDir": ["${workspaceFolder}/Toolchain/openocd/scripts"],
             "configFiles": ["board/sr5e1_evb_jlink.cfg"],
             "interface": "jtag",
             "cwd": "${workspaceFolder}/SR5E1E3",
             "executable": "${workspaceFolder}/SR5E1E3/build/sr5e1/Config/core1/Debug/fireware.elf",
-            "armToolchainPath": "C:/StellarStudio-7.0/SDKS/TOOLS-1.4.0/Toolchain/ARM/MINGW64_NT/10.3-2021.10/bin",
-            "svdFile": "C:/StellarStudio-7.0/SVDs/SR5E1.svd",
+            "armToolchainPath": "${workspaceFolder}/Toolchain/arm-gcc/bin",
+            "svdFile": "${workspaceFolder}/Toolchain/svd/SR5E1.svd",
             "rtos": "FreeRTOS",
             "runToEntryPoint": "main",
-            "preLaunchTask": "SR5E1E3: make all",
+            "preLaunchTask": "SR5E1E3: build",
             "showDevDebugOutput": "parsed"
         },
         {
-            // 不重新编译、不烧录：附加到板上正在运行的固件，只加载符号查看变量。
-            "name": "SR5E1E3: 附加到运行中的固件 (OpenOCD)",
+            // 使用与板上固件匹配的本地 ELF，不重新编译或烧录。
+            // target/sr5e1.cfg 在 gdb-attach 时执行 reset init，复位并清理部分 SRAM。
+            "name": "SR5E1E3: 附加调试 (OpenOCD，会复位并清理部分 SRAM)",
             "type": "cortex-debug",
             "request": "attach",
             "servertype": "openocd",
-            "serverpath": "C:/StellarStudio-7.0/openocd/bin/openocd.exe",
-            "searchDir": ["C:/StellarStudio-7.0/openocd/scripts"],
+            "serverpath": "${workspaceFolder}/Toolchain/openocd/bin/openocd.exe",
+            "searchDir": ["${workspaceFolder}/Toolchain/openocd/scripts"],
             "configFiles": ["board/sr5e1_evb_jlink.cfg"],
             "interface": "jtag",
             "cwd": "${workspaceFolder}/SR5E1E3",
             "executable": "${workspaceFolder}/SR5E1E3/build/sr5e1/Config/core1/Debug/fireware.elf",
-            "armToolchainPath": "C:/StellarStudio-7.0/SDKS/TOOLS-1.4.0/Toolchain/ARM/MINGW64_NT/10.3-2021.10/bin",
-            "svdFile": "C:/StellarStudio-7.0/SVDs/SR5E1.svd",
+            "armToolchainPath": "${workspaceFolder}/Toolchain/arm-gcc/bin",
+            "svdFile": "${workspaceFolder}/Toolchain/svd/SR5E1.svd",
             "rtos": "FreeRTOS",
             "showDevDebugOutput": "parsed"
         },
         {
+            // 可选。另装支持 SR5E1 的 SEGGER 软件包，将 JLinkGDBServerCL.exe 所在目录加入 PATH，
+            // 或在 VS Code 用户设置中指定 cortex-debug.JLinkGDBServerPath.windows。
             "name": "SR5E1E3: J-Link GDB Server",
             "type": "cortex-debug",
             "request": "launch",
             "servertype": "jlink",
-            "serverpath": "C:/Program Files/SEGGER/JLink/JLinkGDBServerCL.exe",
             "device": "SR5E1",
             "interface": "jtag",
             "cwd": "${workspaceFolder}/SR5E1E3",
             "executable": "${workspaceFolder}/SR5E1E3/build/sr5e1/Config/core1/Debug/fireware.elf",
-            "armToolchainPath": "C:/StellarStudio-7.0/SDKS/TOOLS-1.4.0/Toolchain/ARM/MINGW64_NT/10.3-2021.10/bin",
-            "svdFile": "C:/StellarStudio-7.0/SVDs/SR5E1.svd",
+            "armToolchainPath": "${workspaceFolder}/Toolchain/arm-gcc/bin",
+            "svdFile": "${workspaceFolder}/Toolchain/svd/SR5E1.svd",
             "rtos": "FreeRTOS",
             "runToEntryPoint": "main",
-            "preLaunchTask": "SR5E1E3: make all",
+            "preLaunchTask": "SR5E1E3: build",
             "showDevDebugOutput": "parsed"
         }
     ]

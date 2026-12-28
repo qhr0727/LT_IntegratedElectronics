@@ -2,7 +2,7 @@
 
 ## 文档状态
 
-父仓已接入 SPI HAL、SR5E1 port、Board、通用 SPI Driver 和 LAN8651 验证 APP。单板只需在父仓执行 `make all BOARD=SR5E1E3`。固件入口见 [main.c](../src/main.c)。移除 `Lan8651SpiTest_Init()` 或 `devices_storage_init()` 对应行即可停用该项。当前板只使用 SPI4，存储使用独立的片内 Data Flash。最终构建及实板结果待确认。
+父仓已接入 SPI HAL、SR5E1 port、Board、通用 SPI Driver 和 LAN8651 验证 APP。单板只需在父仓执行 `make all BOARD=SR5E1E3`。[main.c](../src/main.c) 调用 `Lan8651SpiTest_Init()` 启动 SPI4 验证，不初始化片内 Data Flash。移除该调用即可停用验证。最终构建及实板结果待确认。
 
 `s_spiTestInit == pdPASS` 表示 SPI 绑定和测试任务创建成功。任务执行 TC6 初始化，连续三次读取 DEVID，拒绝全零、全一及不一致的结果。成功时 HOST 串口会输出 `[SPI] LAN8651 passed DEVID=0x...`。验证结束后任务退出，不启动完整网络栈。
 

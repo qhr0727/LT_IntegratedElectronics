@@ -32,8 +32,7 @@
 #include "uart_channels.h"
 
 #if defined(BOARD_SR5E1E3)
-#include "devices.h"
-#include "lan8651_spi_test.h"
+#include "lan8651/lan8651_app.h"
 #endif
 
 #if (CONFIG_CYBERGEAR_ENABLE == 1)
@@ -57,12 +56,6 @@ typedef enum
 
 static volatile BootStage s_bootStage;
 
-#if defined(BOARD_SR5E1E3)
-/* Optional board services must not block the existing UART/CAN applications. */
-static volatile int s_storageInit;
-static volatile BaseType_t s_spiTestInit;
-#endif
-
 static bool Applications_Init(void)
 {
     s_bootStage = BOOT_UART_HOST;
@@ -77,14 +70,32 @@ static bool Applications_Init(void)
     {
         return false;
     }
-    s_bootStage = BOOT_APPLICATIONS;
-    return CyberGearApp_Init() == pdPASS;
 #else
     /* 台架应用自行初始化同一条 CAN 总线并安装测试过滤器。 */
     CanBench_Init();
-    s_bootStage = BOOT_APPLICATIONS;
-    return LabTest_Init() == pdPASS;
 #endif
+
+    s_bootStage = BOOT_APPLICATIONS;
+#if (CONFIG_CYBERGEAR_ENABLE == 1)
+    if (CyberGearApp_Init() != pdPASS)
+    {
+        return false;
+    }
+#else
+    if (LabTest_Init() != pdPASS)
+    {
+        return false;
+    }
+#endif
+
+#if defined(BOARD_SR5E1E3)
+    if (Lan8651App_Init() != pdPASS)
+    {
+        return false;
+    }
+#endif
+
+    return true;
 }
 
 int main(void)
@@ -92,10 +103,6 @@ int main(void)
     s_bootStage = BOOT_PLATFORM;
     if ((hal_platform_init() == HAL_STATUS_OK) && Applications_Init())
     {
-#if defined(BOARD_SR5E1E3)
-        s_storageInit = devices_storage_init();
-        s_spiTestInit = Lan8651SpiTest_Init();
-#endif
         s_bootStage = BOOT_SCHEDULER;
         vTaskStartScheduler();
         s_bootStage = BOOT_SCHEDULER_RETURNED;

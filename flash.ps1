@@ -1,8 +1,12 @@
 # This is the only PowerShell entry point which writes to the board.
 [CmdletBinding(SupportsShouldProcess)]
-param([switch]$Rebuild)
+param(
+    [Parameter(Position=0)][string]$Board,
+    [switch]$Rebuild
+)
 
 . "$PSScriptRoot\tools\toolchain.ps1"
-if ($PSCmdlet.ShouldProcess('SR5E1E3 via J-Link (JTAG)', 'Build, program Flash, verify and reset')) {
-    Invoke-BoardMake -Target install -Rebuild:$Rebuild
+$selected = Resolve-ToolchainBoard $Board
+if ($PSCmdlet.ShouldProcess($selected.name, 'Build, program Flash, verify and reset')) {
+    Invoke-BoardMake -Selected $selected -Target install -Rebuild:$Rebuild
 }

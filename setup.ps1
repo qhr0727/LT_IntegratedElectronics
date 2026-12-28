@@ -1,16 +1,21 @@
-# Windows PowerShell 5.1+. Install tools only. Board sources belong to make download.
+# Windows PowerShell 5.1+. Prepare one explicitly selected board and its tools.
 [CmdletBinding()]
 param(
-    [Parameter(Position=0)][string]$Board = 'SR5E1E3',
+    [Parameter(Position=0)][string]$Board,
     [string]$PackageDirectory,
     [switch]$Offline,
-    [switch]$Repair
+    [switch]$Repair,
+    [switch]$ForceBoard
 )
 
 . "$PSScriptRoot\tools\toolchain.ps1"
-# Accept the same BOARD=name spelling as Make, as well as -Board name.
-$Board = $Board -replace '^BOARD=', ''
-$packages = @(Get-BoardPackages $Board)
+$selected = Resolve-ToolchainBoard $Board
+if ($Offline -and $ForceBoard) { throw 'Cannot use -Offline with -ForceBoard.' }
+if ($Offline) {
+    Assert-BoardSource $selected
+} elseif (!(Get-Command git.exe -ErrorAction SilentlyContinue)) {
+    throw 'Install Git for Windows 2.23+ to synchronize board sources.'
+}
 Add-Type -AssemblyName System.IO.Compression.FileSystem
 $tag = $manifest.tag
 $releaseUrl = "https://github.com/$($manifest.repository)/releases/download/$tag"
@@ -123,11 +128,11 @@ function Install-ToolPackage($Package) {
     }
 }
 
-Write-Host "Setting up tools for $Board ($tag)"
+Write-Host "Setting up $($selected.name) ($tag)"
 [void][IO.Directory]::CreateDirectory($toolRoot)
-foreach ($package in $packages) { Install-ToolPackage $package }
-
-# Expose Make in this PowerShell session, without changing the user or system PATH.
-$makeBin = "$toolRoot\coreutils\bin"
-$env:PATH = (@($makeBin) + @($env:PATH -split ';' | Where-Object { $_ -ne $makeBin })) -join ';'
-Write-Host "Tools ready. To download or update board sources, run: make download BOARD=$Board"
+foreach ($package in $selected.packages) { Install-ToolPackage $package }
+if (!$Offline) {
+    & "$PSScriptRoot\tools\boards.ps1" -Action Download -BoardName $selected.name -Force:$ForceBoard
+    Assert-BoardSource $selected
+}
+Write-Host "Ready. Run .\build.ps1 BOARD=$($selected.name) or .\flash.ps1 BOARD=$($selected.name)"

@@ -6,19 +6,14 @@ else
 POWERSHELL ?= pwsh
 endif
 
-export BOARD
-BOARDS = "$(POWERSHELL)" -NoLogo -NoProfile -NonInteractive -ExecutionPolicy RemoteSigned -File tools/boards.ps1
-
-# Only an explicit command-line FORCE=1 may discard local changes.
-override DOWNLOAD_OPTIONS :=
-ifeq ($(origin FORCE):$(FORCE),command line:1)
-override DOWNLOAD_OPTIONS := -Force
+# Only the PowerShell setup entry point synchronizes sources. Never infer a target.
+ifneq ($(origin BOARD),command line)
+$(error Specify BOARD=<name> on the command line)
 endif
 
-.PHONY: download all install
-download:
-	@$(BOARDS) -Action Download $(DOWNLOAD_OPTIONS)
+BOARDS = "$(POWERSHELL)" -NoLogo -NoProfile -NonInteractive -ExecutionPolicy RemoteSigned -File tools/boards.ps1 -BoardName "$(BOARD)"
 
+.PHONY: all install
 all:
 	@$(BOARDS) -Action Build -MakeCommand "$(MAKE)"
 

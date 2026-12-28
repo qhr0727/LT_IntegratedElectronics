@@ -1,54 +1,16 @@
 param(
     [Parameter(Mandatory)][ValidateSet('Download', 'Build', 'Install')][string]$Action,
+    [string]$BoardName,
     [string]$MakeCommand = 'make',
     [switch]$Force
 )
 
 $ErrorActionPreference = 'Stop'
-Set-Location -LiteralPath (Split-Path -Parent $PSScriptRoot)
+. "$PSScriptRoot\board-config.ps1"
 
 function Invoke-Git {
     & git @args
     if ($LASTEXITCODE -ne 0) { throw "Git failed (exit $LASTEXITCODE) in $PWD." }
-}
-
-function Read-Boards {
-    $json = Get-Content -LiteralPath 'submodule.json' -Encoding UTF8 -Raw
-    if ($json -notmatch '^\s*\[') { throw 'submodule.json must contain an array.' }
-    $boards = ConvertFrom-Json -InputObject $json
-    $paths = @{}
-    foreach ($board in $boards) {
-        $name = $board.name
-        $path = $board.path
-        if ($name -isnot [string] -or $name -notmatch '^[a-z0-9_-]+$' -or $paths.ContainsKey($name)) {
-            throw "Invalid or duplicate board name '$name'."
-        }
-        if ($path -isnot [string] -or $path -notmatch '^[a-z0-9_][a-z0-9_.-]*(/[a-z0-9_][a-z0-9_.-]*)*$' -or $path -match '\.(/|$)') {
-            throw "[$name] Use a relative path inside the main repository, with forward slashes."
-        }
-        foreach ($other in $paths.Values) {
-            if ("$path/" -like "$other/*" -or "$other/" -like "$path/*") {
-                throw "Overlapping board paths '$path' and '$other'."
-            }
-        }
-        $paths[$name] = $path
-        $dir = $PWD.Path
-        foreach ($part in $path.Split('/')) {
-            $dir = Join-Path $dir $part
-            if ((Test-Path -LiteralPath $dir) -and
-                ((Get-Item -LiteralPath $dir -Force).Attributes -band [IO.FileAttributes]::ReparsePoint)) {
-                throw "[$name] Refusing linked directory '$dir'."
-            }
-        }
-        if ($board.url -isnot [string] -or !$board.url -or $board.url -match '^-|[\r\n]|^[\w-]+::' -or
-            $board.branch -isnot [string] -or !$board.branch -or $board.branch -match '^-') {
-            throw "[$name] Specify a repository URL and branch."
-        }
-        if ($board.commit -and ($board.commit -isnot [string] -or $board.commit -notmatch '^([0-9a-f]{7,40}|[0-9a-f]{64})$')) {
-            throw "[$name] Expected a Git commit hash."
-        }
-        $board
-    }
 }
 
 function Set-BoardToRemote($board, $head, $current, $target) {
@@ -164,28 +126,24 @@ function Sync-Board($board) {
     Write-Host "[$name] HEAD $(Invoke-Git -C $path rev-parse HEAD)"
 }
 
+Push-Location -LiteralPath (Split-Path -Parent $PSScriptRoot)
 try {
     if ($Force -and ($env:GIT_DIR -or $env:GIT_WORK_TREE -or $env:GIT_INDEX_FILE)) {
         throw 'Clear Git working tree and index overrides before forcing a download.'
     }
-    $boards = @(Read-Boards)
-    if ($env:BOARD) { $boards = @($boards | Where-Object { $_.name -eq $env:BOARD }) }
-    if (!$boards.Count) { throw "No board matches '$env:BOARD'. Check submodule.json." }
-
+    $selected = Get-BoardConfig $BoardName
     if ($Action -eq 'Download') {
-        foreach ($board in $boards) { Sync-Board $board }
+        Sync-Board $selected
     } else {
         $target = if ($Action -eq 'Install') { 'install' } else { 'all' }
-        if (!$env:BOARD) { throw "Specify a board, e.g. make $target BOARD=SR5E1E3" }
-        $path = $boards[0].path
+        $path = $selected.path
         if (!(Test-Path -LiteralPath "$path/Makefile" -PathType Leaf)) {
-            throw "Missing $path/Makefile. Run make download BOARD=$env:BOARD and check the board repository."
+            throw "Missing $path/Makefile. Run .\setup.ps1 BOARD=$BoardName first."
         }
         # Keep builds offline. GNU Make forwards command-line variables via MAKEFLAGS.
         & $MakeCommand -C $path $target
         exit $LASTEXITCODE
     }
-} catch {
-    [Console]::Error.WriteLine($_.Exception.Message)
-    exit 1
+} finally {
+    Pop-Location
 }

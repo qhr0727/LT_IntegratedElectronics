@@ -1,6 +1,7 @@
 # Shared by the Windows entry points. No persistent PATH changes.
 $ErrorActionPreference = 'Stop'
 if ($env:OS -ne 'Windows_NT') { throw 'This toolchain requires Windows.' }
+. "$PSScriptRoot\board-config.ps1"
 $projectRoot = Split-Path -Parent $PSScriptRoot
 $toolRoot = Join-Path $projectRoot 'Toolchain'
 $manifest = Get-Content -Raw -Encoding UTF8 -LiteralPath "$PSScriptRoot\toolchain.json" | ConvertFrom-Json
@@ -30,6 +31,32 @@ function Get-BoardPackages([string]$Board) {
     }
 }
 
+function Resolve-ToolchainBoard([string]$Selection) {
+    # Explicit validation avoids a mandatory-parameter prompt in interactive shells.
+    $name = $Selection -replace '^BOARD=', ''
+    if ([string]::IsNullOrWhiteSpace($name)) {
+        throw 'Specify BOARD=<name> on the command line. No board is selected by default.'
+    }
+    $packages = @(Get-BoardPackages $name)
+    $config = Get-BoardConfig $name
+    [pscustomobject]@{
+        name = $config.name
+        path = Join-Path $projectRoot $config.path
+        packages = $packages
+    }
+}
+
+function Assert-BoardSource($Selected) {
+    $name = $Selected.name
+    if (!(Test-Path -LiteralPath "$($Selected.path)\Makefile" -PathType Leaf)) {
+        throw "Missing $name. Run .\setup.ps1 BOARD=$name online first."
+    }
+    if ($name -eq 'SR5E1E3' -and
+        !(Test-Path -LiteralPath "$($Selected.path)\SDK\ZFEVB_SR5E1E3" -PathType Container)) {
+        throw "Missing $name SDK. Check the board checkout with .\setup.ps1 BOARD=$name."
+    }
+}
+
 function Test-PackageFiles($Package, $Directory) {
     foreach ($file in $Package.files) {
         if (![IO.File]::Exists((Join-Path $Directory $file))) { return $false }
@@ -44,28 +71,29 @@ function Test-InstalledPackage($Package) {
         (Test-PackageFiles $Package $dir)
 }
 
-function Invoke-BoardMake([ValidateSet('all','install')]$Target, [switch]$Rebuild) {
-    foreach ($package in (Get-BoardPackages 'SR5E1E3')) {
+function Invoke-BoardMake($Selected, [ValidateSet('all','install')]$Target, [switch]$Rebuild) {
+    $name = $Selected.name
+    Assert-BoardSource $Selected
+    foreach ($package in $Selected.packages) {
         if ($package.name -eq 'svd' -or ($package.name -eq 'openocd' -and $Target -eq 'all')) { continue }
-        if (!(Test-InstalledPackage $package)) { throw "Missing or outdated $($package.name). Run .\setup.ps1 BOARD=SR5E1E3 first." }
-    }
-    if (!(Test-Path -LiteralPath "$projectRoot\SR5E1E3\Makefile" -PathType Leaf)) {
-        throw 'Missing SR5E1E3. Run make download BOARD=SR5E1E3 first.'
-    }
-    if (!(Test-Path -LiteralPath "$projectRoot\SR5E1E3\SDK\ZFEVB_SR5E1E3" -PathType Container)) {
-        throw 'Missing SR5E1E3 SDK. Check the board checkout with make download BOARD=SR5E1E3.'
+        if (!(Test-InstalledPackage $package)) { throw "Missing or outdated $($package.name). Run .\setup.ps1 BOARD=$name first." }
     }
     $previousPath = $env:PATH
     $bin = "$toolRoot\coreutils\bin"
-    $gcc = "$toolRoot\arm-gcc\bin"
-    $ocd = "$toolRoot\openocd"
-    $makeArgs = @($Target, 'BOARD=SR5E1E3', 'PATH_SEPARATOR=;',
-        "STELLAR_E_SDK_TOOLCHAIN_PATH=$gcc", "STELLAR_OPENOCD=$ocd",
-        "OPENOCD=$ocd\bin\openocd.exe", "OPENOCD_SCRIPTS=$ocd\scripts") -replace '\\','/'
+    $paths = @($bin)
+    $makeArgs = @($Target, "BOARD=$name")
+    if ($name -eq 'SR5E1E3') {
+        $gcc = "$toolRoot\arm-gcc\bin"
+        $ocd = "$toolRoot\openocd"
+        $paths += $gcc
+        $makeArgs += @('PATH_SEPARATOR=;',
+            "STELLAR_E_SDK_TOOLCHAIN_PATH=$gcc", "STELLAR_OPENOCD=$ocd",
+            "OPENOCD=$ocd\bin\openocd.exe", "OPENOCD_SCRIPTS=$ocd\scripts") -replace '\\','/'
+    }
     if ($Rebuild) { $makeArgs += '-B' }
     Push-Location -LiteralPath $projectRoot
     try {
-        $env:PATH = "$bin;$gcc;$previousPath"
+        $env:PATH = ($paths + $previousPath) -join ';'
         & "$bin\make.exe" @makeArgs
         if ($LASTEXITCODE -ne 0) { throw "make $Target failed (exit $LASTEXITCODE)." }
     } finally {

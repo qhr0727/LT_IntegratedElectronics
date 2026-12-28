@@ -31,6 +31,11 @@
 #include "hal_platform.h"
 #include "uart_channels.h"
 
+#if defined(BOARD_SR5E1E3)
+#include "devices.h"
+#include "lan8651_spi_test.h"
+#endif
+
 #if (CONFIG_CYBERGEAR_ENABLE == 1)
 #include "cybergear/cybergear_app.h"
 #include "protocol/board_can.h"
@@ -51,6 +56,12 @@ typedef enum
 } BootStage;
 
 static volatile BootStage s_bootStage;
+
+#if defined(BOARD_SR5E1E3)
+/* Optional board services must not block the existing UART/CAN applications. */
+static volatile int s_storageInit;
+static volatile BaseType_t s_spiTestInit;
+#endif
 
 static bool Applications_Init(void)
 {
@@ -81,6 +92,10 @@ int main(void)
     s_bootStage = BOOT_PLATFORM;
     if ((hal_platform_init() == HAL_STATUS_OK) && Applications_Init())
     {
+#if defined(BOARD_SR5E1E3)
+        s_storageInit = devices_storage_init();
+        s_spiTestInit = Lan8651SpiTest_Init();
+#endif
         s_bootStage = BOOT_SCHEDULER;
         vTaskStartScheduler();
         s_bootStage = BOOT_SCHEDULER_RETURNED;

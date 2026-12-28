@@ -83,6 +83,24 @@ Invoke-SR5E1ModelTest -Name 'sr5e1_dma' -Flags @(
     'test/sr5e1_dma/test_sr5e1_dma.c'
 )
 
+Invoke-SR5E1ModelTest -Name 'sr5e1_dma_sdk_dma1' -Flags @(
+    '-DSR5E1_DMA_HOST_MODEL=1', '-DSR5E1_DMA1_SDK=1',
+    '-Itest/sr5e1_dma/mock', '-Ibsp/hal/sr5e1', '-Ibsp/hal/include'
+) -Sources @(
+    'bsp/hal/sr5e1/sr5e1_dma.c',
+    'test/sr5e1_dma/test_sr5e1_dma.c'
+)
+
+Invoke-SR5E1ModelTest -Name 'sr5e1_spi_port' -Flags @(
+    '-DSR5E1_SPI_HOST_MODEL=1', '-Itest/sr5e1_spi_port/model', '-Ibsp/hal/sr5e1', '-Ibsp/hal/include',
+    '-Ibsp/board/include', '-Ibsp/board/zfevb_sr5e1e3'
+) -Sources @(
+    'test/sr5e1_spi_port/test_spi_port.c',
+    'bsp/hal/sr5e1/sr5e1_spi_config.c',
+    'bsp/hal/sr5e1/sr5e1_spi_transfer.c',
+    'bsp/hal/sr5e1/sr5e1_spi_irq.c'
+)
+
 Invoke-SR5E1ModelTest -Name 'sr5e1_can' -Flags @(
     '-DSR5E1_CAN_REGISTER_MODEL=1', '-Itest/sr5e1_can/mock', '-Ibsp/hal/sr5e1', '-Ibsp/hal/include'
 ) -Sources @(

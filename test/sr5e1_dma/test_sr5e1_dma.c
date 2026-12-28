@@ -114,6 +114,25 @@ static void ClearModel(void)
     test_last_errors = 0U;
 }
 
+#if defined(SR5E1_DMA1_SDK)
+static void TestSdkDma1Reservation(void)
+{
+    hal_dma_capabilities_t caps;
+    hal_dma_t *dma = NULL;
+    for (uint16_t channel = 0U; channel < 8U; ++channel)
+    {
+        assert(hal_dma_get_capabilities(channel, &caps) == HAL_STATUS_INVALID_PARAM);
+        assert(hal_dma_init(channel, &dma) == HAL_STATUS_BUSY);
+        assert(dma == NULL);
+    }
+    for (uint16_t channel = 8U; channel < 16U; ++channel)
+    {
+        assert(hal_dma_get_capabilities(channel, &caps) == HAL_STATUS_OK);
+        assert(hal_dma_init(channel, &dma) == HAL_STATUS_OK);
+        assert(hal_dma_deinit(dma) == HAL_STATUS_OK);
+    }
+}
+#else
 static void TestCircularReceiveAndStop(void)
 {
     hal_dma_t *dma = NULL;
@@ -180,6 +199,7 @@ static void TestCircularReceiveAndStop(void)
     assert(hal_dma_unregister_callback(dma) == HAL_STATUS_OK);
     assert(hal_dma_deinit(dma) == HAL_STATUS_OK);
 }
+#endif
 
 static void TestErrorAndDma2Mapping(void)
 {
@@ -266,7 +286,11 @@ static void TestRequestDirectionValidation(void)
 int main(void)
 {
     ClearModel();
+#if defined(SR5E1_DMA1_SDK)
+    TestSdkDma1Reservation();
+#else
     TestCircularReceiveAndStop();
+#endif
     ClearModel();
     TestErrorAndDma2Mapping();
     ClearModel();

@@ -11,6 +11,7 @@
 
 static uint32_t s_uart_clock_hz;
 static uint32_t s_can_clock_hz;
+static uint32_t s_spi4_clock_hz;
 static bool s_time_ready;
 
 typedef struct
@@ -171,6 +172,89 @@ uint32_t SR5E1_CanClockHz(uint16_t instance)
     return (instance == 1U) ? s_can_clock_hz : 0U;
 }
 
+bool SR5E1_SpiBindClock(uint32_t spi4_clock_hz)
+{
+    if ((spi4_clock_hz == 0U) ||
+        ((s_spi4_clock_hz != 0U) && (s_spi4_clock_hz != spi4_clock_hz)))
+    {
+        return false;
+    }
+    s_spi4_clock_hz = spi4_clock_hz;
+    return true;
+}
+
+uint32_t SR5E1_SpiClockHz(uint16_t instance)
+{
+    return (instance == 4U) ? s_spi4_clock_hz : 0U;
+}
+
+bool SR5E1_SpiReady(uint16_t instance)
+{
+    if (SR5E1_SpiClockHz(instance) == 0U) { return false; }
+    const uint32_t key = SR5E1_Lock();
+    RCC->APB2LENR |= RCC_APB2LENR_SPI4;
+    SR5E1_Barrier();
+    const bool ready = (RCC->APB2LENR & RCC_APB2LENR_SPI4) != 0U;
+    SR5E1_Unlock(key);
+    return ready;
+}
+
+bool SR5E1_SpiReset(uint16_t instance)
+{
+    if (!SR5E1_SpiReady(instance)) { return false; }
+    const uint32_t key = SR5E1_Lock();
+    RCC->APB2LRSTR |= RCC_APB2LRSTR_SPI4;
+    SR5E1_Barrier();
+    RCC->APB2LRSTR &= ~RCC_APB2LRSTR_SPI4;
+    SR5E1_Barrier();
+    const bool released = (RCC->APB2LRSTR & RCC_APB2LRSTR_SPI4) == 0U;
+    SR5E1_Unlock(key);
+    return released;
+}
+
+void SR5E1_SpiChipSelect(bool asserted)
+{
+    /* PG8 is a software CS. BSRR keeps unrelated GPIO outputs intact. */
+    GPIOG->BSRR = asserted ? GPIO_BSRR_BR8 : GPIO_BSRR_BS8;
+    SR5E1_Barrier();
+}
+
+bool SR5E1_SpiConfigurePins(uint16_t instance)
+{
+    if (instance != 4U) { return false; }
+    const uint32_t key = SR5E1_Lock();
+    RCC->AHB2LENR |= RCC_AHB2LENR_GPIOG;
+    SR5E1_Barrier();
+    if ((RCC->AHB2LENR & RCC_AHB2LENR_GPIOG) == 0U)
+    {
+        SR5E1_Unlock(key);
+        return false;
+    }
+
+    /* Preload CS high before driving the pin or switching SCK to AF5. */
+    SR5E1_SpiChipSelect(false);
+    const uint32_t pins = (1UL << 5U) | (1UL << 6U) | (1UL << 7U) | (1UL << 8U);
+    const uint32_t fields = GPIO_MODER_MODE5 | GPIO_MODER_MODE6 |
+                            GPIO_MODER_MODE7 | GPIO_MODER_MODE8;
+    GPIOG->OTYPER &= ~pins;
+    GPIOG->OSPEEDR |= fields;
+    /* Keep the startup pull-up until the output driver is holding CS high. */
+    GPIOG->MODER = (GPIOG->MODER & ~GPIO_MODER_MODE8) | GPIO_MODER_MODE8_0;
+    GPIOG->PUPDR &= ~fields;
+    GPIOG->IHYSTR &= ~fields;
+    /* Only PG5 (SCK feedback) and PG6 (MISO) need their input paths. */
+    GPIOG->TRIGENR = (GPIOG->TRIGENR & ~pins) | GPIO_TRIGENR_TR5 | GPIO_TRIGENR_TR6;
+    GPIOG->SAFESELR &= ~pins;
+    GPIOG->SAFEVALR &= ~pins;
+    /* PG5..PG7 share AF5 and occupy the upper three nibbles of AFR[0]. */
+    GPIOG->AFR[0] = (GPIOG->AFR[0] & ~(0xFFFUL << 20U)) | (0x555UL << 20U);
+    GPIOG->MODER = (GPIOG->MODER & ~fields) | GPIO_MODER_MODE8_0 |
+                   GPIO_MODER_MODE5_1 | GPIO_MODER_MODE6_1 | GPIO_MODER_MODE7_1;
+    SR5E1_Barrier();
+    SR5E1_Unlock(key);
+    return true;
+}
+
 bool SR5E1_UartReady(uint16_t instance)
 {
     if ((instance != 3U) || (s_uart_clock_hz == 0U))
@@ -188,15 +272,19 @@ bool SR5E1_DmaReady(uint16_t logical_channel)
     {
         return false;
     }
-    RCC->AHB2LENR |= RCC_AHB2LENR_DMA1 | RCC_AHB2LENR_DMAMUX1;
-    RCC->AHB1LENR |= RCC_AHB1LENR_DMA2;
-    SR5E1_Barrier();
+    /* DMAMUX1 is shared. Leave the other controller's clock to its owner. */
     if (logical_channel < 8U)
     {
-        return (RCC->AHB2LENR & (RCC_AHB2LENR_DMA1 | RCC_AHB2LENR_DMAMUX1)) ==
-               (RCC_AHB2LENR_DMA1 | RCC_AHB2LENR_DMAMUX1);
+        const uint32_t gates = RCC_AHB2LENR_DMA1 | RCC_AHB2LENR_DMAMUX1;
+        RCC->AHB2LENR |= gates;
+        SR5E1_Barrier();
+        return (RCC->AHB2LENR & gates) == gates;
     }
-    return (RCC->AHB1LENR & RCC_AHB1LENR_DMA2) != 0U;
+    RCC->AHB2LENR |= RCC_AHB2LENR_DMAMUX1;
+    RCC->AHB1LENR |= RCC_AHB1LENR_DMA2;
+    SR5E1_Barrier();
+    return ((RCC->AHB1LENR & RCC_AHB1LENR_DMA2) != 0U) &&
+           ((RCC->AHB2LENR & RCC_AHB2LENR_DMAMUX1) != 0U);
 }
 
 bool SR5E1_CanReady(uint16_t instance)

@@ -60,6 +60,7 @@ struct hal_dma
     }
 
 static const sr5e1_dma_hw_t s_hardware[SR5E1_DMA_CHANNEL_COUNT] = {
+#if !defined(SR5E1_DMA1_SDK)
     SR5E1_DMA_HW(0U, DMA1, DMA1_Stream0, DMAMUX1_Channel0, DMA1_STREAM0_IRQn, 0U, false),
     SR5E1_DMA_HW(1U, DMA1, DMA1_Stream1, DMAMUX1_Channel1, DMA1_STREAM1_IRQn, 6U, false),
     SR5E1_DMA_HW(2U, DMA1, DMA1_Stream2, DMAMUX1_Channel2, DMA1_STREAM2_IRQn, 16U, false),
@@ -68,6 +69,7 @@ static const sr5e1_dma_hw_t s_hardware[SR5E1_DMA_CHANNEL_COUNT] = {
     SR5E1_DMA_HW(5U, DMA1, DMA1_Stream5, DMAMUX1_Channel5, DMA1_STREAM5_IRQn, 6U, true),
     SR5E1_DMA_HW(6U, DMA1, DMA1_Stream6, DMAMUX1_Channel6, DMA1_STREAM6_IRQn, 16U, true),
     SR5E1_DMA_HW(7U, DMA1, DMA1_Stream7, DMAMUX1_Channel7, DMA1_STREAM7_IRQn, 22U, true),
+#endif
     SR5E1_DMA_HW(8U, DMA2, DMA2_Stream0, DMAMUX1_Channel8, DMA2_STREAM0_IRQn, 0U, false),
     SR5E1_DMA_HW(9U, DMA2, DMA2_Stream1, DMAMUX1_Channel9, DMA2_STREAM1_IRQn, 6U, false),
     SR5E1_DMA_HW(10U, DMA2, DMA2_Stream2, DMAMUX1_Channel10, DMA2_STREAM2_IRQn, 16U, false),
@@ -435,7 +437,8 @@ static void Service(uint16_t channel)
 
 hal_status_t hal_dma_get_capabilities(uint16_t channel, hal_dma_capabilities_t *caps)
 {
-    if ((channel >= SR5E1_DMA_CHANNEL_COUNT) || (caps == NULL))
+    if ((channel >= SR5E1_DMA_CHANNEL_COUNT) || (caps == NULL) ||
+        (s_hardware[channel].stream == NULL))
     {
         return HAL_STATUS_INVALID_PARAM;
     }
@@ -463,6 +466,10 @@ hal_status_t hal_dma_init(uint16_t channel, hal_dma_t **handle)
     if ((channel >= SR5E1_DMA_CHANNEL_COUNT) || (handle == NULL))
     {
         return HAL_STATUS_INVALID_PARAM;
+    }
+    if (s_hardware[channel].stream == NULL)
+    {
+        return HAL_STATUS_BUSY;
     }
     key = SR5E1_Lock();
     hw = &s_hardware[channel];
@@ -534,6 +541,7 @@ hal_status_t hal_dma_config_channel(hal_dma_t *handle, const hal_dma_config_t *c
             void (*handler)(void) = NULL;
             switch ((uint16_t)(dma - s_channels))
             {
+#if !defined(SR5E1_DMA1_SDK)
             case 0U: handler = Vector6C; break;
             case 1U: handler = Vector70; break;
             case 2U: handler = Vector74; break;
@@ -542,6 +550,7 @@ hal_status_t hal_dma_config_channel(hal_dma_t *handle, const hal_dma_config_t *c
             case 5U: handler = Vector80; break;
             case 6U: handler = Vector84; break;
             case 7U: handler = Vector88; break;
+#endif
             case 8U: handler = Vector120; break;
             case 9U: handler = Vector124; break;
             case 10U: handler = Vector128; break;
@@ -863,6 +872,7 @@ hal_status_t hal_dma_unregister_callback(hal_dma_t *handle)
 #define SR5E1_DMA_HANDLER(name_, channel_) \
     void name_(void) { Service(channel_); }
 
+#if !defined(SR5E1_DMA1_SDK)
 SR5E1_DMA_HANDLER(SR5E1_DMA1_Stream0_IRQHandler, 0U)
 SR5E1_DMA_HANDLER(SR5E1_DMA1_Stream1_IRQHandler, 1U)
 SR5E1_DMA_HANDLER(SR5E1_DMA1_Stream2_IRQHandler, 2U)
@@ -871,6 +881,7 @@ SR5E1_DMA_HANDLER(SR5E1_DMA1_Stream4_IRQHandler, 4U)
 SR5E1_DMA_HANDLER(SR5E1_DMA1_Stream5_IRQHandler, 5U)
 SR5E1_DMA_HANDLER(SR5E1_DMA1_Stream6_IRQHandler, 6U)
 SR5E1_DMA_HANDLER(SR5E1_DMA1_Stream7_IRQHandler, 7U)
+#endif
 SR5E1_DMA_HANDLER(SR5E1_DMA2_Stream0_IRQHandler, 8U)
 SR5E1_DMA_HANDLER(SR5E1_DMA2_Stream1_IRQHandler, 9U)
 SR5E1_DMA_HANDLER(SR5E1_DMA2_Stream2_IRQHandler, 10U)
@@ -883,7 +894,8 @@ SR5E1_DMA_HANDLER(SR5E1_DMA2_Stream7_IRQHandler, 15U)
 /* These names are the external vector symbols used by the SDK GCC startup.
  * DMA1 starts at external IRQ 11 (0x6c byte offset in the full vector table),
  * while DMA2 starts at IRQ 56 (0x120). Keeping strong vector entries visible
- * makes a second SDK DMA handler a link-time conflict. */
+ * makes a second handler for an owned stream a link-time conflict. */
+#if !defined(SR5E1_DMA1_SDK)
 SR5E1_DMA_HANDLER(Vector6C, 0U)
 SR5E1_DMA_HANDLER(Vector70, 1U)
 SR5E1_DMA_HANDLER(Vector74, 2U)
@@ -892,6 +904,7 @@ SR5E1_DMA_HANDLER(Vector7C, 4U)
 SR5E1_DMA_HANDLER(Vector80, 5U)
 SR5E1_DMA_HANDLER(Vector84, 6U)
 SR5E1_DMA_HANDLER(Vector88, 7U)
+#endif
 SR5E1_DMA_HANDLER(Vector120, 8U)
 SR5E1_DMA_HANDLER(Vector124, 9U)
 SR5E1_DMA_HANDLER(Vector128, 10U)

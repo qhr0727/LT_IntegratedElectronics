@@ -1,0 +1,60 @@
+/**
+ * @file board_spi.h
+ * @brief SPI 逻辑通道的板级资源与默认通信参数。
+ */
+#ifndef BSP_BOARD_SPI_H
+#define BSP_BOARD_SPI_H
+
+#include <stdbool.h>
+#include "board.h"
+
+typedef enum
+{
+    BOARD_SPI_ROLE_MASTER = 0,
+    BOARD_SPI_ROLE_SLAVE
+} board_spi_role_t;
+
+/** @brief 时钟极性和相位，按 CPOL、CPHA 两位编码。 */
+typedef enum
+{
+    BOARD_SPI_MODE_0 = 0,
+    BOARD_SPI_MODE_1,
+    BOARD_SPI_MODE_2,
+    BOARD_SPI_MODE_3
+} board_spi_mode_t;
+
+typedef enum
+{
+    BOARD_SPI_MSB_FIRST = 0,
+    BOARD_SPI_LSB_FIRST
+} board_spi_bit_order_t;
+
+typedef struct
+{
+    uint8_t data_bits;               /**< 每帧的有效位数。 */
+    board_spi_bit_order_t bit_order; /**< 帧内位序。 */
+} board_spi_frame_config_t;
+
+/**
+ * @brief 每个表项绑定一个逻辑通道，实例号和表下标相互独立。
+ * @note TX/RX 分别配置 DMA 通道。BOARD_DMA_NONE 选择中断，0 是有效通道。
+ */
+typedef struct
+{
+    uint16_t instance;              /**< SPI 物理实例号。 */
+    board_pin_t sck_pin;
+    board_pin_t miso_pin;
+    board_pin_t mosi_pin;
+    board_pin_t cs_pin;
+    int16_t tx_dma_channel;
+    int16_t rx_dma_channel;
+    uint8_t irq_priority;           /**< SPI 及所用 DMA 通道的中断优先级。 */
+    uint32_t max_hz;                /**< SCK 频率上限，单位 Hz。 */
+    board_spi_role_t role;
+    board_spi_mode_t mode;
+    board_spi_frame_config_t frame;
+    bool cs_active_high;            /**< true 为高电平选中。 */
+    uint16_t dummy_data;            /**< 无发送缓冲区时的填充值。 */
+} board_spi_config_t;
+
+#endif /* BSP_BOARD_SPI_H */

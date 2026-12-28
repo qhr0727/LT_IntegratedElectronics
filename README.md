@@ -11,12 +11,12 @@ make download
 make all BOARD=SR5E1E3
 ```
 
-只需要 ST 工程时可以执行 `make download BOARD=SR5E1E3`。编译只使用本地文件，主仓会在所选目录执行 `make all`。子仓支持的选项可直接传入，例如 `make all BOARD=SR5E1E3 WITH_FRAM=1`。更换目录或 SDK 后，可用 `make -B all BOARD=SR5E1E3` 强制重编译。
+只需要 ST 工程时可以执行 `make download BOARD=SR5E1E3`。编译只使用本地文件，主仓会在所选目录执行 `make all`。SR5E1E3 统一编译 LAN8651 SPI 验证和片内 Flash。启动项在 [src/main.c](src/main.c) 中选择，详见 [SPI 方案](docs/SPI_HAL_PORT_LAN8651_PLAN.md)。更换目录或 SDK 后，可用 `make -B all BOARD=SR5E1E3` 强制重编译。
 
 | BOARD | 本地目录 | 说明 |
 | --- | --- | --- |
-| `SR5E1E3` | `SR5E1E3_code/` | 默认产物为 `build/sr5e1/Config/core1/Debug/fireware.elf`，路径相对单板目录 |
-| `S32K396` | `S32K396_code/` | 远端仓库名为 `S32K369_code.git`。空仓可以下载，待单板仓提供 Makefile 后即可构建 |
+| `SR5E1E3` | `SR5E1E3/` | 默认产物为 `build/sr5e1/Config/core1/Debug/fireware.elf`，路径相对单板目录 |
+| `S32K396` | `S32K396/` | 远端仓库名为 `S32K369_code.git`。空仓可以下载，待单板仓提供 Makefile 后即可构建 |
 
 ST 工程使用 GNU Arm Embedded 10.3、GNU Make 和 GNU 命令行工具。若本机工具随 StellarStudio 7.0 安装，可在当前 PowerShell 会话中运行以下命令。使用独立工具链时按实际安装路径调整。
 
@@ -25,7 +25,7 @@ $tools = 'C:\StellarStudio-7.0\SDKS\TOOLS-1.4.0'
 $env:PATH = "$tools\HostTools\CoreUtils\bin;$tools\Toolchain\ARM\MINGW64_NT\10.3-2021.10\bin;$env:PATH"
 ```
 
-ST 的 SDK 来源由单板仓的 `driver_code/platform.mk` 决定。提交 `851ed50` 默认使用本机安装的 StellarESDK 1.5.0。若要在没有该安装目录的机器上构建，需使用含仓内 SDK 和对应平台配置的单板版本。
+ST 工程默认使用单板仓内的 `SDK/ZFEVB_SR5E1E3/`。DMA1 和 DMA2 的中断归属分别由这份 SDK 与父仓 HAL 处理，详见 [单板移植指南](SR5E1E3/PORTING.md)。
 
 ## 强制更新单板代码
 

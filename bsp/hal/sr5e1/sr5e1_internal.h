@@ -19,6 +19,15 @@ bool SR5E1_PortInit(uint32_t uart_clock_hz,
                     uint32_t can_clock_hz,
                     uint32_t timer2_clock_hz);
 
+/** Bind the SPI4 kernel clock at startup, before initializing the controller. */
+bool SR5E1_SpiBindClock(uint32_t spi4_clock_hz);
+uint32_t SR5E1_SpiClockHz(uint16_t instance);
+bool SR5E1_SpiReady(uint16_t instance);
+bool SR5E1_SpiReset(uint16_t instance);
+/** SPI4 uses PG5/PG6/PG7 AF5 and active-low GPIO CS on PG8. */
+bool SR5E1_SpiConfigurePins(uint16_t instance);
+void SR5E1_SpiChipSelect(bool asserted);
+
 uint32_t SR5E1_Lock(void);
 void SR5E1_Unlock(uint32_t key);
 void SR5E1_Barrier(void);

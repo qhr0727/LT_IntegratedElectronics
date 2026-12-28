@@ -82,12 +82,14 @@ static bool SendStatus(struct netconn *conn)
     const unsigned long icmpTx = lwip_stats.icmp.xmit;
     const unsigned long udpTx = lwip_stats.udp.xmit;
     const unsigned long linkDrop = lwip_stats.link.drop;
+    const struct stats_mem pool = *lwip_stats.memp[MEMP_PBUF_POOL];
     taskEXIT_CRITICAL();
 
-    char reply[352];
+    char reply[384];
     const int n = snprintf(reply, sizeof(reply),
                            "\r\nip=%u.%u.%u.%u DEVID=0x%08lX ready=%u link=%u plca=%u\r\n"
                            "eth rx=%lu tx=%lu rx_errors=%lu rx_drops=%lu\r\n"
+                           "pbuf used=%lu/%lu peak=%lu alloc_fail=%lu\r\n"
                            "lwip arp_tx=%lu icmp_tx=%lu udp_tx=%lu link_drop=%lu\r\n"
                            "tcp rx=%lu tx=%lu drop=%lu chkerr=%lu lenerr=%lu\r\n" CLI_PROMPT,
                            (unsigned)status.ip[0], (unsigned)status.ip[1],
@@ -96,6 +98,8 @@ static bool SendStatus(struct netconn *conn)
                            (unsigned)status.linkUp, (unsigned)status.plcaSynced,
                            (unsigned long)status.rxFrames, (unsigned long)status.txFrames,
                            (unsigned long)status.rxErrors, (unsigned long)status.rxDrops,
+                           (unsigned long)pool.used, (unsigned long)pool.avail,
+                           (unsigned long)pool.max, (unsigned long)pool.err,
                            arpTx, icmpTx, udpTx, linkDrop, (unsigned long)tcp.recv,
                            (unsigned long)tcp.xmit, (unsigned long)tcp.drop,
                            (unsigned long)tcp.chkerr, (unsigned long)tcp.lenerr);

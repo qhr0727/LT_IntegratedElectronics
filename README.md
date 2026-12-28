@@ -11,7 +11,7 @@ make download
 make all BOARD=SR5E1E3
 ```
 
-只需要 ST 工程时可以执行 `make download BOARD=SR5E1E3`。编译只使用本地文件，主仓会在所选目录执行 `make all`。SR5E1E3 统一编译 LAN8651 SPI 验证和片内 Flash。启动项在 [src/main.c](src/main.c) 中选择，详见 [SPI 方案](docs/SPI_HAL_PORT_LAN8651_PLAN.md)。更换目录或 SDK 后，可用 `make -B all BOARD=SR5E1E3` 强制重编译。
+只需要 ST 工程时可以执行 `make download BOARD=SR5E1E3`。编译只使用本地文件，主仓会在所选目录执行 `make all`。SR5E1E3 统一编译 LAN8651 网络应用和片内 Flash。[src/main.c](src/main.c) 默认启动 LAN8651 和应用内的 [lwIP](app/lan8651/lwip/)，片内 Flash 保持未初始化。接收池配置和联调步骤见 [SPI 与 LAN8651 方案](docs/SPI_HAL_PORT_LAN8651_PLAN.md)。更换目录或 SDK 后，可用 `make -B all BOARD=SR5E1E3` 强制重编译。
 
 | BOARD | 本地目录 | 说明 |
 | --- | --- | --- |

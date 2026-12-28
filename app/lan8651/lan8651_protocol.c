@@ -1,7 +1,9 @@
 /** @file lan8651_protocol.c  LAN8651 的 OPEN Alliance TC6 协议适配。 */
 #include "lan8651_protocol.h"
 
-#include "hal_board.h"
+#include "FreeRTOS.h"
+#include "task.h"
+#include "gpio_channels.h"
 #include "spi_channels.h"
 #include "oa_tc6_port.h"
 #include "tc6-conf.h"
@@ -20,26 +22,46 @@ static int Transfer(uint8_t *tx, uint8_t *rx, uint16_t length)
     return ((status == SPI_OK) && (count == length)) ? 0 : -1;
 }
 
+static void DelayMs(uint32_t ms)
+{
+    const TickType_t ticks = pdMS_TO_TICKS(ms);
+    if (ms != 0U) { vTaskDelay((ticks != 0U) ? ticks : 1U); }
+}
+
+static bool IrqLevel(void)
+{
+    /* TC6 接收原始电平。未能采样时按非有效处理，避免伪造持续低电平。 */
+    bool high = true;
+    (void)Gpio_Read(APP_GPIO_LAN8651_IRQ, &high);
+    return high;
+}
+
 static const oa_tc6_spi_ops_t s_bus = {
     .spi_xfer = Transfer,
-    .delay_ms = hal_delay_ms,
-    .irq_level = hal_net_irq_level
+    .delay_ms = DelayMs,
+    .irq_level = IrqLevel
 };
 
 bool Lan8651_Init(const uint8_t mac[6], uint32_t *deviceId)
 {
     static bool pinsReady;
     if ((mac == NULL) || (deviceId == NULL) || (oa_tc6_port_init(&s_bus) != 0)) { return false; }
-    /* 先创建中断信号量。恢复通信时复用同一个 EXTI 回调和 TC6 实例。 */
+    /* 先创建中断信号量。恢复通信时复用同一个 GPIO 回调和 TC6 实例。 */
     if (!pinsReady)
     {
-        if (hal_net_io_init(oa_tc6_irq_notify) != 0) { return false; }
+        if (Gpio_InitHardware(APP_GPIO_LAN8651_RST, NULL) != GPIO_OK) { return false; }
+        if (Gpio_InitHardware(APP_GPIO_LAN8651_IRQ, oa_tc6_irq_notify) != GPIO_OK)
+        {
+            (void)Gpio_DeinitHardware(APP_GPIO_LAN8651_RST);
+            return false;
+        }
         pinsReady = true;
     }
-    hal_net_reset(true);
-    hal_delay_ms(10U);
-    hal_net_reset(false);
-    hal_delay_ms(100U);
+    /* RST 低有效，复位时序属于 LAN8651。 */
+    if (Gpio_Write(APP_GPIO_LAN8651_RST, false) != GPIO_OK) { return false; }
+    DelayMs(10U);
+    if (Gpio_Write(APP_GPIO_LAN8651_RST, true) != GPIO_OK) { return false; }
+    DelayMs(100U);
     if (oa_tc6_regs_init(mac, LAN8651_PLCA_ENABLE, LAN8651_PLCA_NODE_ID,
                          LAN8651_PLCA_NODE_COUNT) != 0)
     {
@@ -62,14 +84,14 @@ bool Lan8651_Init(const uint8_t mac[6], uint32_t *deviceId)
     return true;
 }
 
-bool Lan8651_Transmit(const uint8_t *frame, uint16_t length)
+void Lan8651_SetNetif(struct netif *netif)
 {
-    return oa_tc6_transmit(frame, length) == 0;
+    oa_tc6_set_netif(netif);
 }
 
-bool Lan8651_Receive(uint8_t *frame, uint16_t *length)
+bool Lan8651_Transmit(const struct pbuf *frame)
 {
-    return oa_tc6_receive(frame, length) == 0;
+    return oa_tc6_transmit(frame) == 0;
 }
 
 void Lan8651_Service(uint32_t timeoutMs)
@@ -91,9 +113,9 @@ bool Lan8651_PlcaSynced(void)
            ((value & PLCA_SYNC) != 0U);
 }
 
-void Lan8651_GetStats(uint32_t *txFrames, uint32_t *rxFrames, uint32_t *rxErrors)
+void Lan8651_GetStats(uint32_t *txFrames, uint32_t *rxFrames, uint32_t *rxErrors, uint32_t *rxDrops)
 {
-    oa_tc6_get_stats(txFrames, rxFrames, rxErrors);
+    oa_tc6_get_stats(txFrames, rxFrames, rxErrors, rxDrops);
 }
 
 bool Lan8651_ReadReg(uint8_t mms, uint16_t addr, uint32_t *value)

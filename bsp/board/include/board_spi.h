@@ -36,8 +36,10 @@ typedef struct
 } board_spi_frame_config_t;
 
 /**
- * @brief 每个表项绑定一个逻辑通道，实例号和表下标相互独立。
- * @note TX/RX 分别配置 DMA 通道。BOARD_DMA_NONE 选择中断，0 是有效通道。
+ * @brief 每个表项描述一个设备。共享 instance 的主机设备使用不同的 cs_pin。
+ * @note 同实例的三根总线引脚、角色、IRQ 优先级和两路 DMA 分配必须一致。
+ *       BOARD_DMA_NONE 选择中断，0 是有效 DMA 通道。max_hz 同时作为初值和调速上限。
+ *       板表可定义 BOARD_SPI_BUS_COUNT，按物理控制器数量预留静态收发资源。
  */
 typedef struct
 {

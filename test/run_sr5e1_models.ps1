@@ -91,14 +91,29 @@ Invoke-SR5E1ModelTest -Name 'sr5e1_dma_sdk_dma1' -Flags @(
     'test/sr5e1_dma/test_sr5e1_dma.c'
 )
 
-Invoke-SR5E1ModelTest -Name 'sr5e1_spi_port' -Flags @(
+$spiFlags = @(
     '-DSR5E1_SPI_HOST_MODEL=1', '-Itest/sr5e1_spi_port/model', '-Ibsp/hal/sr5e1', '-Ibsp/hal/include',
-    '-Ibsp/board/include', '-Ibsp/board/zfevb_sr5e1e3'
-) -Sources @(
+    '-Ibsp/board/include'
+)
+$spiSources = @(
     'test/sr5e1_spi_port/test_spi_port.c',
     'bsp/hal/sr5e1/sr5e1_spi_config.c',
     'bsp/hal/sr5e1/sr5e1_spi_transfer.c',
     'bsp/hal/sr5e1/sr5e1_spi_irq.c'
+)
+Invoke-SR5E1ModelTest -Name 'sr5e1_spi_port' -Flags ($spiFlags + '-Ibsp/board/zfevb_sr5e1e3') -Sources $spiSources
+
+$driverFlags = @('-Itest/spi_drivers/model', '-Idrivers/include', '-Ibsp/board/include', '-Ibsp/hal/include')
+$driverSources = @('drivers/spi/spi.c', 'drivers/spi/spi_hw.c', 'drivers/spi/spi_callbacks.c')
+Invoke-SR5E1ModelTest -Name 'spi_driver' -Flags $driverFlags -Sources ($driverSources + 'test/spi_drivers/test_spi.c')
+Invoke-SR5E1ModelTest -Name 'sr5e1_spi_driver' -Flags ($spiFlags + $driverFlags + @(
+    '-DSPI_DRIVER_INTEGRATION=1', '-DSR5E1_SPI_CAPACITY=1024', '-DSPI_TRANSFER_CAPACITY=1024'
+)) -Sources ($spiSources + $driverSources)
+
+Invoke-SR5E1ModelTest -Name 'sr5e1_gpio_driver' -Flags @(
+    '-Itest/gpio_drivers/model', '-Idrivers/include', '-Ibsp/board/include', '-Ibsp/hal/include', '-Ibsp/hal/sr5e1'
+) -Sources @(
+    'test/gpio_drivers/test_gpio.c', 'drivers/gpio/gpio_hw.c', 'bsp/hal/sr5e1/sr5e1_gpio.c'
 )
 
 Invoke-SR5E1ModelTest -Name 'sr5e1_can' -Flags @(

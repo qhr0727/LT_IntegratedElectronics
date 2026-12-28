@@ -312,6 +312,23 @@ bool SR5E1_CanReady(uint16_t instance)
     return ready;
 }
 
+static bool UartPin(uint16_t port, uint16_t pin)
+{
+    return (port == 4U) && ((pin == 9U) || (pin == 10U));
+}
+
+static bool CanPin(uint16_t port, uint16_t pin)
+{
+    return (port == 0U) && ((pin == 4U) || (pin == 5U));
+}
+
+bool SR5E1_IsBusPin(uint16_t port, uint16_t pin)
+{
+    /* PG8 is a software CS, so a MODER check alone cannot protect it. */
+    return UartPin(port, pin) || CanPin(port, pin) ||
+           ((port == 6U) && (pin >= 5U) && (pin <= 8U));
+}
+
 bool SR5E1_ConfigurePin(uint16_t port,
                         uint16_t pin,
                         uint8_t af,
@@ -323,8 +340,8 @@ bool SR5E1_ConfigurePin(uint16_t port,
         return false;
     }
     /* Only board routes validated for this PORT are exposed to HAL modules. */
-    const bool uart_pin = (port == 4U) && ((pin == 9U) || (pin == 10U)) && (af == 7U);
-    const bool can_pin = (port == 0U) && ((pin == 4U) || (pin == 5U)) && (af == 6U);
+    const bool uart_pin = UartPin(port, pin) && (af == 7U);
+    const bool can_pin = CanPin(port, pin) && (af == 6U);
     if (!uart_pin && !can_pin)
     {
         return false;

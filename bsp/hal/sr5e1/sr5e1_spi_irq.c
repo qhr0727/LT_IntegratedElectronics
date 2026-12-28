@@ -66,7 +66,7 @@ static void TryFinish(hal_spi_t *spi)
         return;
     }
     /* DMA completion and the last RX IRQ can arrive in either order. Start
-     * each subsequent burst exactly once, keeping CS low between bursts. */
+     * each subsequent burst exactly once, keeping CS asserted between bursts. */
     if ((spi->tx_dma != NULL) && (spi->rx_dma == NULL) &&
         (spi->sent < spi->length) && (spi->sent == spi->tx_dma_end) &&
         (spi->status.transferred == spi->sent))
@@ -102,7 +102,11 @@ static void TryFinish(hal_spi_t *spi)
     }
 
     SPI4->CR2 &= ~SR5E1_SPI_IRQ_DMA_MASK;
-    SR5E1_SpiChipSelect(false);
+    if (!SR5E1_SpiDriveCs(spi, false))
+    {
+        Fail(spi, HAL_SPI_ERR_TRANSFER);
+        return;
+    }
     SR5E1_SpiCompleteRx(spi);
     spi->status.state = HAL_SPI_STATE_COMPLETE;
     Notify(spi, HAL_SPI_EVENT_COMPLETE);

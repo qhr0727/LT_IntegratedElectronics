@@ -2,13 +2,13 @@
 
 ## 文档状态
 
-父仓已接入 SPI HAL、SR5E1 port、Board、通用 SPI Driver 和 LAN8651 验证 APP。单板只需在父仓执行 `make all BOARD=SR5E1E3`。[main.c](../src/main.c) 调用 `Lan8651SpiTest_Init()` 启动 SPI4 验证，不初始化片内 Data Flash。移除该调用即可停用验证。最终构建及实板结果待确认。
+在父仓执行 `make all BOARD=SR5E1E3`。[main.c](../src/main.c) 在 `Applications_Init()` 中调用 `Lan8651App_Init()`，默认启动 LAN8651 网络应用，片内 Data Flash 保持未初始化。可移除该调用以停用网络应用。最终构建、SRAM1 余量及实板结果待确认。
 
-`s_spiTestInit == pdPASS` 表示 SPI 绑定和测试任务创建成功。任务执行 TC6 初始化，连续三次读取 DEVID，拒绝全零、全一及不一致的结果。成功时 HOST 串口会输出 `[SPI] LAN8651 passed DEVID=0x...`。验证结束后任务退出，不启动完整网络栈。
+`Lan8651App_Init()` 返回 `pdPASS` 表示 SPI 绑定和网络任务创建成功。任务在调度开始后初始化 TC6，连续三次检查 DEVID，拒绝全零、全一及不一致的结果。启动 lwIP 后，HOST 串口上报 DEVID、IP 和 UDP 端口，任务持续处理网络收发。
 
-**SPI 沿用 UART 的板表配置方式。** 每个逻辑通道分别填写 `tx_dma_channel` 和 `rx_dma_channel`。`BOARD_DMA_NONE` 表示该方向用中断，有效的非负通道号表示用 DMA。SR5E1E3 的 LAN8651 验证默认收发均用中断。修改板表并重新编译可切换到 DMA，APP 调用保持不变。
+**SPI 沿用 UART 的板表配置方式。** 每个逻辑通道分别填写 `tx_dma_channel` 和 `rx_dma_channel`。`BOARD_DMA_NONE` 表示该方向用中断，有效的非负通道号表示用 DMA。SR5E1E3 的 LAN8651 默认收发均用中断。修改板表并重新编译可切换到 DMA，APP 调用保持不变。
 
-**SPI HAL 支持初始化后在总线空闲时调整 SCK 上限、时钟模式和帧格式。** Board 提供初始值，HAL 提供配置接口，当前验证 APP 使用板表初值。请求的频率上限与实际 SCK 分开查询。引脚、片选接线和 DMA 资源保持初始化时的绑定。
+**每个 SPI 逻辑通道代表一个设备，同一控制器可以绑定多个片选。** APP、Device 和 Service 使用 [SPI 驱动接口](../drivers/include/spi.h) 传输和调整参数，见 [多片选与读写示例](../drivers/spi/README.md)。LAN8651 使用板表初值。请求的频率上限与实际 SCK 分开查询。引脚、片选接线和 DMA 资源保持初始化时的绑定。
 
 ## 目标与边界
 
@@ -19,7 +19,7 @@
 - 参考旧驱动中已经用到的 SPI 行为和 SR5E1 硬件映射。硬件逻辑按父仓分层重新实现，不直接搬运旧 HAL。
 - HAL 不读取 Board 配置，不依赖 FreeRTOS。HAL 按 `hal_def.h` 的异步约定管理中断、完成事件和缓冲区。Drivers 负责任务同步和事务超时。
 - Board 只提供静态资源和默认参数。Drivers 负责逻辑通道到物理 SPI 实例的映射，并转换 Board 参数到 HAL 参数。
-- LAN8651 验证代码直接作为 `app/labs` 下的 APP，按父仓现有用法调用通用 SPI Driver。
+- LAN8651 应用及协议放在 `app/lan8651/`，通过通用 SPI 和 GPIO Driver 操作器件。
 - 第一轮硬件目标为 SR5E1E3 上的 LAN8651 网络端口。未映射或未测量的 SPI 实例不宣称可用。
 
 ## 当前硬件配置
@@ -29,15 +29,19 @@ LAN8651 当前使用 Mode 0、主机、8 位帧、MSB first、15 MHz 上限和 2
 ## 目标分层与文件落点
 
 ```text
-app/labs/lan8651_spi_test.*
+app/lan8651/lan8651_app.c + lan8651_cli.c  <->  app/lan8651/lwip/
               |
-drivers/include/spi.h + drivers/spi/*
-              |                    |
-bsp/board/.../board_spi_config.h  bsp/hal/include/hal_spi.h
-                                        |
-                               bsp/hal/sr5e1/sr5e1_spi*.c
-                                        |
-                          bsp/hal/sr5e1/sr5e1_port.c
+app/lan8651/lan8651_protocol.c + oa_tc6/
+              |
+        +-----+----------------------+
+        |                            |
+drivers/spi/                   drivers/gpio/
+    |       |                      |       |
+SPI 板表    hal_spi.h          GPIO 板表    hal_gpio.h
+            |                             |
+       sr5e1_spi*.c                  sr5e1_gpio.c
+            |                             |
+            +--------- sr5e1_port.c ------+
 ```
 
 各层的源码位置如下。
@@ -50,30 +54,43 @@ bsp/board/.../board_spi_config.h  bsp/hal/include/hal_spi.h
 | Board 公共类型 | `bsp/board/include/board_spi.h` |
 | SR5E1E3 板级表 | `bsp/board/zfevb_sr5e1e3/board_spi_config.h` |
 | 通用 SPI Drivers | `drivers/include/spi.h`、`drivers/spi/spi.c`、`drivers/spi/spi_hw.c`、`drivers/spi/spi_callbacks.c` 和 `drivers/spi/spi_internal.h`，按 UART/CAN 分层 |
-| APP 逻辑通道 | `app/spi_channels.h`，参照 `app/uart_channels.h` 定义应用使用的逻辑通道别名 |
-| LAN8651 验证 APP | `app/labs/lan8651_spi_test.c` 及头文件，直接使用 SPI Driver，按现有 APP 入口接入 |
+| GPIO HAL 与移植层 | [hal_gpio.h](../bsp/hal/include/hal_gpio.h)、[sr5e1_gpio.c](../bsp/hal/sr5e1/sr5e1_gpio.c) |
+| GPIO 板表与驱动 | [board_gpio.h](../bsp/board/include/board_gpio.h)、[board_gpio_config.h](../bsp/board/zfevb_sr5e1e3/board_gpio_config.h)、[gpio_driver.h](../drivers/include/gpio_driver.h)、[gpio_hw.c](../drivers/gpio/gpio_hw.c) |
+| APP 逻辑通道 | [spi_channels.h](../app/spi_channels.h)、[gpio_channels.h](../app/gpio_channels.h) |
+| LAN8651 应用与协议 | `app/lan8651/` 下的 `lan8651_app.*`、`lan8651_protocol.*`、`lan8651_cli.*` 和 `oa_tc6/` |
+| lwIP 2.2.0 | `app/lan8651/lwip/src/` 存放协议栈，`port/` 存放配置和 FreeRTOS 适配层，[lwip.mk](../app/lan8651/lwip/lwip.mk) 维护源文件和头文件目录清单 |
 | 主机寄存器模型 | `test/sr5e1_spi_port/`，并纳入 `test/run_sr5e1_models.ps1` |
-| 单板构建 | `SR5E1E3/Makefile`、`SR5E1E3/driver_code/platform.mk` 及源文件清单，接入父仓 SPI HAL/Driver 和 LAN8651 验证 APP |
+| 单板构建 | `SR5E1E3/Makefile`、`SR5E1E3/driver_code/platform.mk` 及源文件清单，接入父仓 SPI、GPIO、LAN8651 应用及其 lwIP |
 
-LAN8651 验证代码留在 `app/labs`，不新增 `device/` 层。它通过逻辑 SPI 通道访问 `drivers/include/spi.h`，不操作物理 SPI 实例，也不包含 SR5E1 SDK 头文件。此处沿用父仓 CAN/UART 的做法，由 APP 调用通用 Drivers。
+LAN8651 协议通过逻辑通道访问 SPI 和 GPIO。协议层使用 FreeRTOS 节拍换算毫秒，通过 `vTaskDelay()` 控制复位时序。APP 不包含子仓协议头或 SR5E1 SDK 头文件。
 
 ## 逻辑通道与物理实例的映射
 
 **Board 定义对应关系，Drivers 查表并绑定句柄，HAL 按物理实例操作硬件。** 板表下标是 APP 使用的逻辑通道号，表项的 `.instance` 是传给 HAL 的物理实例号。芯片 port 再将物理实例对应到寄存器、时钟和中断。沿用父仓的 [架构准则](架构准则.md)，无需增加映射模块或在 HAL 中维护第二份板表。
 
-SR5E1E3 构建通过 [platform.mk](../SR5E1E3/driver_code/platform.mk) 的 `PARENT_PORT_INCS` 选择 `bsp/board/zfevb_sr5e1e3/`。同一块板的三个例子如下。
+SR5E1E3 构建通过 [platform.mk](../SR5E1E3/driver_code/platform.mk) 的 `PARENT_PORT_INCS` 选择 `bsp/board/zfevb_sr5e1e3/`。独立 GPIO 以 `port` 和 `pin` 确定物理引脚。
 
 | 外设 | APP 逻辑通道 | 所选 Board 的表项 | Drivers 执行绑定的位置 | HAL 收到的物理实例 |
 | --- | --- | --- | --- | --- |
 | UART，已有 | [`APP_UART_HOST = 1U`](../app/uart_channels.h) | [`board_uart_configs[1].instance = 3U`](../bsp/board/zfevb_sr5e1e3/board_uart_config.h) | [`Uart_InitHardware`](../drivers/uart/uart_hw.c) | `3U`，UART3 |
 | CAN，已有 | [`CAN_INSTANCE_0`](../app/can_bench.c) | [`board_can_configs[0].instance = 1U`](../bsp/board/zfevb_sr5e1e3/board_can_config.h) | [`CanHw_Init`](../drivers/can/can_hw.c) | `1U`，FDCAN1 |
 | SPI，已有 | `APP_SPI_LAN8651 = 0U` | `board_spi_configs[0].instance = 4U` | `drivers/spi/spi_hw.c` 的 `Spi_InitHardware` | `4U`，SPI4，片选 PG8 |
+| GPIO，RST | `APP_GPIO_LAN8651_RST = 0U` | `board_gpio_configs[0].pin` | `Gpio_InitHardware` | PI1，推挽输出，初始高电平 |
+| GPIO，IRQ | `APP_GPIO_LAN8651_IRQ = 1U` | `board_gpio_configs[1].pin` | `Gpio_InitHardware` | PI0，上拉输入，下降沿，优先级 6 |
+
+### GPIO 配置与中断
+
+网络任务先建立 TC6 信号量，再初始化 RST 和 IRQ。IRQ 绑定失败时释放本次取得的 RST，下一轮可以重试。正常恢复通信时复用已绑定的引脚。协议层将 RST 拉低 10 ms，释放 100 ms 后初始化寄存器。IRQ 回调仅唤醒任务，任务仍读取实际电平，处理 IRQ 持续为低的情况。
+
+上层使用 `Gpio_InitHardwareEx` 为多路中断提供同一回调函数，按逻辑通道号和上下文区分来源。旧的无参回调继续使用 `Gpio_InitHardware`。通过 `Gpio_GetConfig` 和 `Gpio_SetConfig` 查询或修改电气配置。普通通道仅在板表允许 `allow_direction_change` 时可改变方向，中断输入固定方向，改配前先屏蔽中断。输出到输出保留锁存值，输入切换为输出时先装载初始值。`Gpio_Read` 读取引脚实际电平，`Gpio_GetOutput` 读取输出锁存值。见 [GPIO 接入与验证](../test/gpio_drivers/README.md)。
+
+SR5E1 核 1 的普通 GPIO 与扩展片选共用静态句柄池，`SR5E1_GPIO_HANDLE_COUNT` 默认 16 个。端口保留 UART3、CAN1 和 SPI4 的固定引脚，包括软件片选 PG8。SDK GPIO 仍执行上电配置，父仓 GPIO PORT 接管 EXTI0～15。不同端口同编号引脚不能同时占用同一条中断线。EXTI5～9 和 EXTI10～15 各共享一个向量，同组同时使能的引脚须使用相同优先级。
 
 ### SPI 初始化与后续访问
 
 1. APP 调用 `Spi_InitHardware(APP_SPI_LAN8651)`。首版仅配置 LAN8651，`BOARD_SPI_COUNT` 为 1，合法下标只有 0。把物理编号 4 当作逻辑通道传入时应在查表前拒绝。
 2. `spi_hw.c` 取 `board = &board_spi_configs[channel]`，逐项转换引脚、CS、速率和收发配置。能力查询和初始化都传 `board->instance`，即 `hal_spi_get_capabilities(4U, &caps)` 和 `hal_spi_init(4U, &config, &handle)`。这里的 4 是查表结果，通用驱动中不写死实例号。
-3. Drivers 按逻辑下标保存绑定，将该绑定作为回调上下文。后续 `Spi_Transfer(APP_SPI_LAN8651, …)` 和配置操作均按逻辑通道取回同一 HAL 句柄。完成回调核对句柄和上下文后通知所属通道，无需通过物理编号反查 APP。
+3. Drivers 按逻辑下标保存设备配置，以物理控制器的总线对象作为回调上下文。首次绑定申请硬件，后续同实例设备通过 `hal_spi_add_device` 注册各自的 CS。所有设备共享该总线的 HAL 句柄、互斥量、完成信号量和收发区。切换设备与传输之间由驱动保证独占，完成中断只通知当前事务。
 
 切换到另一块板时，在目标板表的相同下标填写该板实际使用的实例、引脚、片选和 DMA 资源。只要目标 port 已支持这些资源，APP 与通用 Drivers 均可沿用。SPI 逻辑通道 0、物理实例 4 和候选 DMA 通道 8/9 各自独立。
 
@@ -108,12 +125,12 @@ SPI 全双工每发一帧同时接收一帧。**搬运方式按方向选，片�
 | `tx_dma_channel` / `rx_dma_channel` | `BOARD_DMA_NONE` / `BOARD_DMA_NONE` |
 | `irq_priority` | 按本板 FreeRTOS 允许调用 FromISR 的优先级范围校验，SPI 及其 DMA 中断使用相同抢占优先级 |
 
-沿用 `drivers/uart/uart_hw.c` 和 `drivers/can/can_hw.c` 的做法，仅 `drivers/spi/spi_hw.c` 包含 `board_spi_config.h`。调度器启动前由 `Spi_InitHardware(channel)` 完成绑定。
+沿用 `drivers/uart/uart_hw.c` 和 `drivers/can/can_hw.c` 的做法，仅 `drivers/spi/spi_hw.c` 包含 `board_spi_config.h`。LAN8651 在调度器启动前由 `Spi_InitHardware(channel)` 完成绑定。驱动也支持运行时由任务在总线空闲时绑定或释放设备。
 
 1. 检查逻辑通道、板表项、引脚、速率和 IRQ 优先级。拒绝除 `BOARD_DMA_NONE` 外的负值，以及 TX、RX 共用同一非负通道号。
 2. 逐字段转换 Board 与 HAL 类型。按方向把 `BOARD_DMA_NONE` 映射成 `HAL_SPI_TRANSFER_INTERRUPT` 和 `HAL_SPI_DMA_NONE`，把非负通道号映射成 `HAL_SPI_TRANSFER_DMA` 和对应编号。独立填写 `tx_transfer`、`rx_transfer`。
 3. 查询实例能力，校验收发组合和速率，创建静态互斥量与完成信号量，初始化 HAL 并注册回调。只有全部成功才发布绑定。失败时撤销本次已申请的资源。
-4. 物理实例、引脚、CS 极性、主从角色、IRQ 优先级、TX/RX 搬运方式及 DMA 通道在初始化时绑定。调整这些资源需修改板表并重新编译。调整当前 SCK、时钟模式和帧格式可使用下节的 HAL 接口，不重新申请资源。
+4. 物理实例、引脚、CS 极性、主从角色、IRQ 优先级、TX/RX 搬运方式及 DMA 通道在初始化时绑定。调整这些资源需修改板表并重新编译。使用 `Spi_Configure` 或单项设置接口更新当前设备参数，不重新申请资源。
 
 ## SPI HAL 与 Driver 接口
 
@@ -127,6 +144,12 @@ SPI 全双工每发一帧同时接收一帧。**搬运方式按方向选，片�
 | `hal_spi_register_callback`、`hal_spi_unregister_callback`、`hal_spi_transfer_async` | 空闲时注册或注销回调。异步启动成功仅表示请求已受理，失败时不占用缓冲区、不派发回调 |
 | `hal_spi_get_status`、`hal_spi_abort`、`hal_spi_reset`、`hal_spi_deinit` | 查询进度与错误，中止或复位后确认硬件停止访问缓冲区。占用期间禁止释放 |
 | `Spi_Transfer` | Drivers 对 APP 提供同步接口，以逻辑通道、TX/RX、字节数和等待预算提交。返回 Driver 状态和已确认完成的字节数 |
+| `Spi_TransferSegments` | 同步发送命令并读取应答，多个数据段共用一个片选周期 |
+| `Spi_TransferAsync`、`Spi_Wait`、`Spi_Abort` | 启动后由提交任务等待并领取结果，或主动放弃。收尾前整条物理总线保留给此请求 |
+| `Spi_Configure`、`Spi_SetBaudrate`、`Spi_SetMode`、`Spi_SetFrame` | 在同一总线锁内选择设备并更新整组或部分参数，拒绝超过板表上限的频率 |
+| `Spi_GetConfig`、`Spi_GetBaudrate`、`Spi_GetState`、`Spi_GetStats` | 分别读取本设备请求参数、实际 SCK、状态和独立统计 |
+| `Spi_Reset`、`Spi_DeinitHardware` | 空闲时复位共享控制器，或只释放指定设备。最后一个设备释放控制器 |
+| `hal_spi_add_device`、`hal_spi_select_device`、`hal_spi_remove_device` | 仅由驱动调用，管理额外片选的占用和当前硬件配置 |
 
 ### 初始化后的配置接口
 
@@ -151,7 +174,7 @@ hal_status_t hal_spi_get_config(const hal_spi_t *handle, hal_spi_config_t *confi
 
 ### 配置生效与并发约束
 
-1. Drivers 串行化同一控制器上的修改和传输，按逻辑通道核对板级限制。LAN8651 保持 Mode 0、8 位、MSB first，调速上限为 15 MHz。APP 不持有 HAL 句柄，当前验证 APP 沿用 `Spi_InitHardware` 和 `Spi_Transfer`，不新增直接操作硬件的入口。
+1. Drivers 串行化同一控制器上的修改和传输，按逻辑通道核对板级限制。LAN8651 保持 Mode 0、8 位、MSB first，调速上限为 15 MHz。APP 通过 `Spi_InitHardware` 和 `Spi_Transfer` 调用通用驱动，不持有 HAL 句柄。
 2. 设置接口仅用于已初始化的空闲实例。TX/RX 仍在传输、CS 有效、DMA 未停稳、回调执行中或硬件 `BSY` 置位时立即返回 `HAL_STATUS_BUSY`，不打断当前事务。禁止在 ISR 或回调中修改配置。
 3. 先校验参数与完整组合，再改硬件。空指针、无效句柄、零频率或非法枚举返回 `HAL_STATUS_INVALID_PARAM`。合法但硬件或当前传输方式无法支持的配置返回 `HAL_STATUS_NOT_SUPPORTED`。拒绝请求时原配置和寄存器不变。
 4. 成功后从下一笔事务起使用新配置，保留回调和 DMA 绑定，不改写静态板表。`hal_spi_reset` 成功后恢复最近生效的配置。释放并重新初始化时使用本次初始化传入的参数。
@@ -196,24 +219,28 @@ SPI4 对应 `Vector110`。SDK 的 SPI 模块不参与构建。HAL 在初始化�
 3. 两个方向均完成且发送 FIFO 排空、接收数据已取走、`BSY` 清零后才释放 CS，整笔只报告一次成功。单路 DMA 完成只更新该方向进度。中断内禁止无限等待线路空闲。
 4. 发生错误或超时时，禁止继续发起传输，关闭对应中断和 DMA 请求，停止已启动的 DMA，清理残留状态并撤销 CS。`HAL_DMA_EVENT_ERROR_PENDING` 仍表示 DMA 持有缓冲区，由任务调用中止接口完成停稳确认。旧请求的迟到通知不得唤醒下一笔。
 
-## LAN8651 APP 验证设计
+## LAN8651 网络应用
 
-LAN8651 验证代码放在 `app/labs/lan8651_spi_test.c`。APP 通过 `drivers/include/spi.h` 的逻辑通道接口完成 SPI 操作，并通过现有 TC6 操作回调执行 LAN8651 初始化和器件 ID 读取。此验证代码只服务于 SPI 验收，不新增器件抽象层。
-
-### APP 初始化与验证顺序
-
-1. 由单板启动流程完成平台时钟和共享 SR5E1 port 初始化。
-2. 调度前调用 `Spi_InitHardware(APP_SPI_LAN8651)` 并创建静态验证任务，初始化失败时记录原因并停止验证。
-3. 调度启动后在任务中准备 OA TC6 port 的通知资源，再使能 LAN8651 的复位和 IRQ 接口。
-4. 运行 LAN8651 的硬件复位及官方 TC6 初始化序列。
-5. 读取并打印设备 ID，重复读取以确认连续 SPI 事务和 CS 周期正常。
-6. 若连有 T1S 对端，再执行 link/PLCA 状态和帧收发验证。无对端时，设备 ID 与初始化成功仍可作为 SPI 的独立验收结果。
+1. 调度前，[Lan8651App_Init()](../app/lan8651/lan8651_app.c) 调用 `Spi_InitHardware(APP_SPI_LAN8651)` 并创建网络任务。失败时父仓入口停在 `BOOT_APPLICATIONS`。
+2. 调度启动后，[Lan8651_Init()](../app/lan8651/lan8651_protocol.c) 准备通知资源、绑定 PI0 中断、用 PI1 复位器件并执行 TC6 初始化和 DEVID 检查。失败时等待 1 秒后重试。
+3. 网络任务启动一次 lwIP，通过 `tcpip_callback_wait()` 在 TCP/IP 线程注册网卡和 UDP 回显。先绑定 TC6 接收接口，再将网卡置为可用。实际 PHY 链路和 PLCA 同步状态单独读取。
+4. PI0 中断唤醒网络任务，超时 1 ms 也检查 TC6。每秒核对 DEVID，连续三次失联或读数不符时，由 TCP/IP 线程停发并解除接收绑定。复位成功后复用网卡、协议栈和服务。
 
 TC6 的 `spi_xfer` 对四种配置都调用同一个 `Spi_Transfer`。仅在返回成功且完成字节数等于 `len` 时报告成功。保留现有 `TC6_CB_OnSpiTransaction` 的失败清空 RX 和 `TC6_SpiBufferDone` 单次通知语义，SPI 中断不直接调用 TC6。
 
-首阶段的 APP 验证不把网络链路建立当成 SPI 验收前置条件。LAN8651 初始化失败时应分开报告 SPI 初始化、SPI 事务、设备 ID、TC6 配置和网络链路状态。
+### 共用 lwIP 接收池
 
-首个 SPI 验证以复位和寄存器读写为主。需要 PI1 复位或 PI0 IRQ 时，在 `app/labs` 中按当前单板已有 GPIO/EXTI 接口接入，不把 LAN8651 控制逻辑放进 SPI HAL 或通用 SPI Driver。
+[LAN8651 应用的 lwIP 配置](../app/lan8651/lwip/port/lwipopts.h) 保持 8 个 1536 字节的 `PBUF_POOL` 缓冲，网卡 MTU 为 1500。48 KiB FreeRTOS 堆和 SPI DMA 缓冲区仍在 SRAM1。网络任务、TCP/IP 线程和 TCP 诊断任务从现有堆分配栈，分别为 1280、1024、1024 个 32 位字，合计 13 KiB，另计任务控制块、邮箱和动态分配。
+
+- **接收**　[TC6 适配层](../app/lan8651/oa_tc6/oa_tc6_port.c) 在首片申请一个 `PBUF_RAW` 类型的池缓冲，使用 `pbuf_take_at()` 按偏移写入分片。帧尾核对长度后以 `pbuf_realloc()` 更新长度，直接调用 `tcpip_input()` 投递同一个缓冲。成功后由 lwIP 接管并释放。适配层最多持有一帧未组完的数据。
+- **回收**　申请失败时跳过当前帧，下一帧重新申请。错序、越界、帧尾校验失败、分片间隔超时（100 ms）、投递失败、复位或解绑时回收仍由 TC6 持有的缓冲。SPI 中断不分配或释放 pbuf。
+- **发送**　用 `pbuf_copy_partial()` 把链式 pbuf 拷入一个独立的 TC6 发送区。调用方保留原 pbuf，TC6 释放发送区引用后才能复用该区。
+
+### 内存和网络验证
+
+1. 在本次构建的 `fireware.map` 中核对 `ucHeap`、`memp_memory_PBUF_POOL_base` 和 SPI 缓冲。用 `__heap_end__ - __heap_base__` 查看链接后预留给 C 库堆的 SRAM1 空间。运行时另看 FreeRTOS 的 `xPortGetMinimumEverFreeHeapSize()`。
+2. 在同一 10BASE-T1S 网段验证 `ping 192.168.1.100` 和 UDP 5000 回显。默认静态地址为 `192.168.1.100/24`，网关为 `192.168.1.1`，使用 CSMA/CD。
+3. TCP 23 提供明文诊断，仅在可信网络使用。支持 `net`、`echo`、`help`、`exit` 和 `quit`。在持续收发前后执行 `net`，观察 `pbuf` 行的当前占用、峰值和分配失败计数。查询命令本身也可能占用一个接收缓冲。若 `rx_drops` 增加而 `alloc_fail` 不变，还应检查帧错误、超时和投递失败。
 
 ## 单板入口与验收
 
@@ -222,7 +249,7 @@ TC6 的 `spi_xfer` 对四种配置都调用同一个 `Spi_Transfer`。仅在返�
 | 1. Board 与接口 | 定义 `board_spi.h`、板表、`hal_spi.h` 和 `drivers/include/spi.h`。核对 SPI4 引脚、时钟和 DMA 映射 | Board 与 HAL 相互独立，均无 OS 依赖，APP 只使用逻辑通道 |
 | 2. SR5E1 port | 在 `test/sr5e1_spi_port/` 建立寄存器模型，纳入 `test/run_sr5e1_models.ps1`。覆盖 Mode 0～3、分频、片选、FIFO、DMA 完成先后顺序和硬件错误 | 四种配置均可测试，缺少任一方向完成或 `BSY` 仍置位时不得提前报告成功。现有 UART、DMA、CAN 模型通过 |
 | 3. Drivers | 测试板表四种映射、通道 0、非法负值、收发同号、资源冲突和第二路申请失败。模拟启动期间立即回调、中止失败和迟到中断 | 只申请配置了 DMA 的方向，无静默回退、资源泄漏、重复完成或提前复用缓冲区 |
-| 4. 验证镜像 | 通过 `SR5E1E3/Makefile` 和 `driver_code/platform.mk` 接入父仓 SPI 与 `app/labs` 验证 APP，核对链接 map 和向量表 | SPI4 与每路 DMA Stream 的中断向量均由唯一入口处理 |
+| 4. 验证镜像 | 通过 `SR5E1E3/Makefile` 和 `driver_code/platform.mk` 接入父仓 SPI 与 `app/lan8651/`，核对链接 map 和向量表 | SPI4 与每路 DMA Stream 的中断向量均由唯一入口处理 |
 | 5. 实板 | 同一 LAN8651 APP 依次用表中四组板表值重新编译，逐组核对实际启用的中断、DMA 请求及传输计数，执行下列测试 | 按组合记录实测结果和支持速率。未通过的组合不得宣称支持 |
 
 ### 逻辑通道映射验收
@@ -274,5 +301,7 @@ TC6 的 `spi_xfer` 对四种配置都调用同一个 `Spi_Transfer`。仅在返�
 - `SR5E1E3/SDK/ZFEVB_SR5E1E3/Modules/Drivers/Comms/SPI/include/spi.h`
 - `SR5E1E3/SDK/ZFEVB_SR5E1E3/Modules/Drivers/System/DMA/include/dmamux.h`
 - `SR5E1E3/SDK/ZFEVB_SR5E1E3/Modules/Platform/MCU/include/sr5e1/irq_numbers.h`
-- `SR5E1E3/device_code/lan8651/oa_tc6/oa_tc6_port.c`
-- `SR5E1E3/device_code/lan8651/lan8651.c`
+- `app/lan8651/oa_tc6/oa_tc6_port.c`
+- `app/lan8651/lan8651_protocol.c`
+- `app/lan8651/lan8651_app.c`
+- `app/lan8651/lan8651_cli.c`

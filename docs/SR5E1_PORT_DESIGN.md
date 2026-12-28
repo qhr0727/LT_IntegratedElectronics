@@ -100,11 +100,11 @@ LT_IntegratedElectronics/
 |---|---|---|
 | `src-gen/Config.h` 中 `DEBUG_UART_RX_E9_CFG`、`DEBUG_UART_TX_E10_CFG` | UART3 使用 PE9 RX、PE10 TX，AF7 | Board 写端口和引脚号。PORT 校验实例、方向、AF 和输入开关 |
 | 同文件中 `CAN1_RX_A4_CFG`、`CAN1_TX_A5_CFG` | CAN1 使用 PA4 RX、PA5 TX，AF6 | CAN1 对应 FDCAN1，板表中不出现 SDK 宏 |
-| `driver_code/uart_config.c` | 旧控制台 460800 Bd、8N1、IRQ 4，包含 SDK 接收环、`_write` 和 `_sbrk` | 只参考硬件参数。数据环和同步复用 Drivers，标准输出和堆钩子留给后续系统集成 |
-| `driver_code/can_config.c`、`protocol_code/can_protocol.h` | 旧 CAN1 使用经典 CAN、1 Mbit/s 和 IRQ 4 | HAL 负责帧和事件转换，现有 CAN Drivers 负责软件队列和回调分发 |
+| 原控制台配置 | UART3 使用 460800 Bd、8N1、IRQ 4 | HOST 收发由父仓 UART Driver 管理。`driver_code/syscalls.c` 提供 `_write` 和 `_sbrk` |
+| 原 CAN1 配置 | 经典 CAN、1 Mbit/s、IRQ 4 | 父仓 HAL 负责帧和事件转换，CAN Driver 负责软件队列和回调分发 |
 | `Modules/Drivers/Comms/UART/src/sr5e1/uart_dev.c`、`Modules/Drivers/System/DMA/include/dmamux.h` | UART3 的 DMAMUX1 请求号为 RX 28、TX 29 | 只有 PORT 解析请求源，Board 分配的是 DMA 逻辑通道 |
 | `Modules/Drivers/Comms/CAN/src/sr5e1/can_dev.c`、`Modules/Drivers/Comms/CAN/include/can.h` | 旧 SDK 默认将 16 KiB 共享 Message RAM 分成四份，每实例 4 KiB | 计算所需空间并校验目标实例的实际分区，不能清空其他控制器区域 |
-| `driver_code/board.c`、`driver_code/system_boot.c`、`driver_code/platform.mk` | 时钟、默认引脚、复位和启动环境已有 ST 实现 | 作为后续接入条件，本阶段不移入新 Board 或 HAL |
+| `driver_code/platform_init.c`、`driver_code/system_boot.c`、`driver_code/platform.mk` | 时钟、默认引脚、复位和启动环境已有 ST 实现 | 平台入口为 `hal_platform_init()`，独立 GPIO 由父仓 Drivers 按板表绑定 |
 
 ### 3.2 与 S32K396 的差异
 
@@ -274,11 +274,11 @@ LT_IntegratedElectronics/
 |---|---|---|
 | `src-gen/Config.h` 中 `DEBUG_UART_RX_E9_CFG`、`DEBUG_UART_TX_E10_CFG` | UART3 使用 PE9 RX、PE10 TX，AF7 | Board 写端口和引脚号。PORT 校验实例、方向、AF 和输入开关 |
 | 同文件中 `CAN1_RX_A4_CFG`、`CAN1_TX_A5_CFG` | CAN1 使用 PA4 RX、PA5 TX，AF6 | CAN1 对应 FDCAN1，板表中不出现 SDK 宏 |
-| `driver_code/uart_config.c` | 旧控制台 460800 Bd、8N1、IRQ 4，包含 SDK 接收环、`_write` 和 `_sbrk` | 只参考硬件参数。数据环和同步复用 Drivers，标准输出和堆钩子留给后续系统集成 |
-| `driver_code/can_config.c`、`protocol_code/can_protocol.h` | 旧 CAN1 使用经典 CAN、1 Mbit/s 和 IRQ 4 | HAL 负责帧和事件转换，现有 CAN Drivers 负责软件队列和回调分发 |
+| 原控制台配置 | UART3 使用 460800 Bd、8N1、IRQ 4 | HOST 收发由父仓 UART Driver 管理。`driver_code/syscalls.c` 提供 `_write` 和 `_sbrk` |
+| 原 CAN1 配置 | 经典 CAN、1 Mbit/s、IRQ 4 | 父仓 HAL 负责帧和事件转换，CAN Driver 负责软件队列和回调分发 |
 | `Modules/Drivers/Comms/UART/src/sr5e1/uart_dev.c`、`Modules/Drivers/System/DMA/include/dmamux.h` | UART3 的 DMAMUX1 请求号为 RX 28、TX 29 | 只有 PORT 解析请求源，Board 分配的是 DMA 逻辑通道 |
 | `Modules/Drivers/Comms/CAN/src/sr5e1/can_dev.c`、`Modules/Drivers/Comms/CAN/include/can.h` | 旧 SDK 默认将 16 KiB 共享 Message RAM 分成四份，每实例 4 KiB | 计算所需空间并校验目标实例的实际分区，不能清空其他控制器区域 |
-| `driver_code/board.c`、`driver_code/system_boot.c`、`driver_code/platform.mk` | 时钟、默认引脚、复位和启动环境已有 ST 实现 | 作为后续接入条件，本阶段不移入新 Board 或 HAL |
+| `driver_code/platform_init.c`、`driver_code/system_boot.c`、`driver_code/platform.mk` | 时钟、默认引脚、复位和启动环境已有 ST 实现 | 平台入口为 `hal_platform_init()`，独立 GPIO 由父仓 Drivers 按板表绑定 |
 
 ### 3.2 与 S32K396 的差异
 
@@ -584,7 +584,7 @@ UART 的 DMA 端点 ───────→ 方向、地址和请求源校验 �
 运行期           RX 任务启动接收，CAN 分发任务启动与挂接，业务按就绪状态访问
 ```
 
-图中运行期任务独立调度，应用不能假定两个外设的就绪先后。后续若需兼容旧 ST 工程，保留暖复位时钟恢复、`_sbrk` 和调度前日志。早期轮询输出应在 Drivers 接管 UART3 前完成交接，正常日志走 `UartTx_Submit`，同一路输入只由一个消费者读取。旧 `uart_protocol_*`、`canp_ops_t` 和 CLI 兼容转换放到后续集成任务，不引入当前 HAL。
+图中运行期任务独立调度，应用不能假定两个外设的就绪先后。单板保留暖复位时钟恢复和 C 库堆边界管理。调度器运行后，标准输出经 `UartTx_Submit` 非阻塞提交到 HOST 逻辑通道。单板不再创建额外的控制台收发任务，同一路输入只由一个消费者读取。
 
 ### 10.3 构建、OS 与内存检查
 
@@ -948,7 +948,7 @@ UART 的 DMA 端点 ───────→ 方向、地址和请求源校验 �
 运行期           RX 任务启动接收，CAN 分发任务启动与挂接，业务按就绪状态访问
 ```
 
-图中运行期任务独立调度，应用不能假定两个外设的就绪先后。后续若需兼容旧 ST 工程，保留暖复位时钟恢复、`_sbrk` 和调度前日志。早期轮询输出应在 Drivers 接管 UART3 前完成交接，正常日志走 `UartTx_Submit`，同一路输入只由一个消费者读取。旧 `uart_protocol_*`、`canp_ops_t` 和 CLI 兼容转换放到后续集成任务，不引入当前 HAL。
+图中运行期任务独立调度，应用不能假定两个外设的就绪先后。单板保留暖复位时钟恢复和 C 库堆边界管理。调度器运行后，标准输出经 `UartTx_Submit` 非阻塞提交到 HOST 逻辑通道。单板不再创建额外的控制台收发任务，同一路输入只由一个消费者读取。
 
 ### 10.3 构建、OS 与内存检查
 

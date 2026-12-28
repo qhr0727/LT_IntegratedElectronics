@@ -24,5 +24,6 @@ static const board_spi_config_t board_spi_configs[] = {
 };
 
 #define BOARD_SPI_COUNT (sizeof(board_spi_configs) / sizeof(board_spi_configs[0]))
+#define BOARD_SPI_BUS_COUNT 1U  /* 新增 SPI4 从设备只增加表项，共享锁、信号量和缓冲区。 */
 
 #endif /* BSP_BOARD_ZFEVB_SR5E1E3_SPI_CONFIG_H */

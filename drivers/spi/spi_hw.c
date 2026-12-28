@@ -5,11 +5,20 @@
 #include "spi_internal.h"
 #include "board_spi_config.h"
 
-static SpiBinding s_bindings[BOARD_SPI_COUNT];
+#ifndef BOARD_SPI_BUS_COUNT
+#define BOARD_SPI_BUS_COUNT BOARD_SPI_COUNT
+#endif
+_Static_assert(BOARD_SPI_BUS_COUNT > 0 && BOARD_SPI_BUS_COUNT <= BOARD_SPI_COUNT,
+               "Check the number of physical SPI controllers");
+_Static_assert(SPI_TRANSFER_CAPACITY > 0, "SPI requires a nonempty staging buffer");
 
-SpiBinding *SpiHw_Find(uint16_t channel)
+static SpiDevice s_devices[BOARD_SPI_COUNT];
+static SpiBus s_buses[BOARD_SPI_BUS_COUNT];
+static bool s_bindingChange; /* 仅串行化板表绑定/释放，其他总线仍能收发。 */
+
+SpiDevice *SpiHw_Find(uint16_t channel)
 {
-    return (channel < BOARD_SPI_COUNT) ? &s_bindings[channel] : NULL;
+    return (channel < BOARD_SPI_COUNT) ? &s_devices[channel] : NULL;
 }
 
 Spi_Status Spi_MapStatus(hal_status_t status)
@@ -88,71 +97,196 @@ static bool MapBoard(const board_spi_config_t *board, hal_spi_config_t *config)
     return true;
 }
 
-/** @brief 按能力掩码初筛，具体资源与组合交给 HAL 初始化时核实。 */
-static bool Supported(const hal_spi_config_t *config, const hal_spi_capabilities_t *caps)
+bool SpiHw_Reset(SpiBus *bus)
 {
-    return (caps->max_transfer_bytes != 0U) &&
-           ((caps->role_mask & (1UL << config->role)) != 0U) &&
-           ((caps->mode_mask & (1UL << config->mode)) != 0U) &&
-           (config->frame.data_bits < 32U) &&
-           ((caps->data_bits_mask & (1UL << config->frame.data_bits)) != 0U) &&
-           ((caps->bit_order_mask & (1UL << config->frame.bit_order)) != 0U) &&
-           ((caps->tx_transfer_mask & (1UL << config->tx_transfer)) != 0U) &&
-           ((caps->rx_transfer_mask & (1UL << config->rx_transfer)) != 0U) &&
-           (!config->cs_active_high || caps->cs_active_high);
+    bus->needsReset = hal_spi_reset(bus->hal) != HAL_STATUS_OK;
+    return !bus->needsReset;
 }
 
-Spi_Status Spi_InitHardware(uint16_t channel)
+Spi_Status SpiHw_Select(SpiBus *bus, const hal_spi_device_config_t *profile)
 {
-    SpiBinding *binding = SpiHw_Find(channel);
-    if (binding == NULL) { return SPI_INVALID_PARAM; }
-    if ((xPortIsInsideInterrupt() != pdFALSE) ||
-        (xTaskGetSchedulerState() != taskSCHEDULER_NOT_STARTED))
+    if (bus->needsReset && !SpiHw_Reset(bus)) { return SPI_ERROR; }
+    const hal_status_t status = hal_spi_select_device(bus->hal, profile);
+    if (status == HAL_STATUS_ERROR) { bus->needsReset = true; }
+    return Spi_MapStatus(status);
+}
+
+static bool SamePin(board_pin_t a, board_pin_t b)
+{
+    return (a.port == b.port) && (a.pin == b.pin);
+}
+
+static bool SameBus(const board_spi_config_t *a, const board_spi_config_t *b)
+{
+    return (a->role == BOARD_SPI_ROLE_MASTER) && (b->role == BOARD_SPI_ROLE_MASTER) &&
+           SamePin(a->sck_pin, b->sck_pin) && SamePin(a->miso_pin, b->miso_pin) &&
+           SamePin(a->mosi_pin, b->mosi_pin) && (a->irq_priority == b->irq_priority) &&
+           (a->tx_dma_channel == b->tx_dma_channel) && (a->rx_dma_channel == b->rx_dma_channel);
+}
+
+/* 仅绑定管理者调用。回调注册失败且 HAL 暂时无法释放时保留原实例，防止丢失句柄。 */
+static SpiBus *FindBus(uint16_t instance)
+{
+    SpiBus *available = NULL;
+    for (size_t i = 0U; i < BOARD_SPI_BUS_COUNT; ++i)
     {
-        return SPI_NOT_READY;
+        SpiBus *bus = &s_buses[i];
+        if (bus->hal == NULL) { available = bus; }
+        else if (bus->instance == instance) { return bus; }
     }
-    if (binding->mutex != NULL) { return SPI_BUSY; }
-    /* 上次注册失败且硬件未能释放，先重试回滚，不向任务发布未就绪的通道。 */
-    if (binding->hal != NULL)
+    return available;
+}
+
+static Spi_Status OpenBus(SpiBus *bus, uint16_t instance, const hal_spi_config_t *config)
+{
+    if (bus->hal != NULL)
     {
-        if (hal_spi_deinit(binding->hal) != HAL_STATUS_OK) { return SPI_ERROR; }
-        binding->hal = NULL;
+        if (hal_spi_deinit(bus->hal) != HAL_STATUS_OK) { return SPI_ERROR; }
+        bus->hal = NULL;
     }
 
-    const board_spi_config_t *board = &board_spi_configs[channel];
-    hal_spi_config_t config;
-    if (!MapBoard(board, &config)) { return SPI_INVALID_PARAM; }
     hal_spi_capabilities_t caps;
-    hal_status_t status = hal_spi_get_capabilities(board->instance, &caps);
+    hal_status_t status = hal_spi_get_capabilities(instance, &caps);
     if (status != HAL_STATUS_OK) { return Spi_MapStatus(status); }
-    if (!Supported(&config, &caps)) { return SPI_NOT_SUPPORTED; }
+    if (caps.max_transfer_bytes == 0U) { return SPI_NOT_SUPPORTED; }
 
-    SemaphoreHandle_t mutex = xSemaphoreCreateMutexStatic(&binding->mutexStorage);
-    if (mutex == NULL) { return SPI_ERROR; }
-    binding->done = xSemaphoreCreateBinaryStatic(&binding->doneStorage);
-    if (binding->done == NULL)
+    bus->instance = instance;
+    bus->maxBytes = caps.max_transfer_bytes;
+    bus->mutex = xSemaphoreCreateMutexStatic(&bus->mutexStorage);
+    if (bus->mutex == NULL) { return SPI_ERROR; }
+    bus->done = xSemaphoreCreateBinaryStatic(&bus->doneStorage);
+    if (bus->done == NULL)
     {
-        vSemaphoreDelete(mutex);
+        vSemaphoreDelete(bus->mutex);
+        bus->mutex = NULL;
         return SPI_ERROR;
     }
-    status = hal_spi_init(board->instance, &config, &binding->hal);
+
+    /* HAL 在申请硬件前检查完整配置，驱动只做板表转换、RTOS 限制和设备冲突检查。 */
+    status = hal_spi_init(instance, config, &bus->hal);
     if (status == HAL_STATUS_OK)
     {
-        status = hal_spi_register_callback(binding->hal, Spi_OnEvent, binding);
+        status = hal_spi_register_callback(bus->hal, Spi_OnEvent, bus);
         if (status != HAL_STATUS_OK)
         {
-            if (hal_spi_deinit(binding->hal) == HAL_STATUS_OK) { binding->hal = NULL; }
+            if (hal_spi_deinit(bus->hal) == HAL_STATUS_OK) { bus->hal = NULL; }
             else { status = HAL_STATUS_ERROR; }
         }
     }
     if (status != HAL_STATUS_OK)
     {
-        vSemaphoreDelete(binding->done);
-        binding->done = NULL;
-        vSemaphoreDelete(mutex);
-        return Spi_MapStatus(status);
+        vSemaphoreDelete(bus->done);
+        vSemaphoreDelete(bus->mutex);
+        bus->done = NULL;
+        bus->mutex = NULL;
     }
-    binding->maxBytes = caps.max_transfer_bytes;
-    binding->mutex = mutex;
+    return Spi_MapStatus(status);
+}
+
+static Spi_Status Attach(SpiBus *bus, const board_spi_config_t *board, SpiDevice *next)
+{
+    hal_spi_config_t cfg;
+    if (!MapBoard(board, &cfg)) { return SPI_INVALID_PARAM; }
+    for (size_t i = 0U; i < BOARD_SPI_COUNT; ++i)
+    {
+        const board_spi_config_t *peer = &board_spi_configs[i];
+        if (s_devices[i].bus == NULL) { continue; }
+        if (SamePin(peer->cs_pin, board->cs_pin)) { return SPI_BUSY; }
+        if ((s_devices[i].bus == bus) && !SameBus(board, peer)) { return SPI_INVALID_PARAM; }
+    }
+
+    *next = (SpiDevice){
+        .bus = bus, .limitHz = cfg.max_hz,
+        .profile = {
+            .cs_pin = cfg.cs_pin, .cs_active_high = cfg.cs_active_high,
+            .mode = cfg.mode, .frame = cfg.frame, .max_hz = cfg.max_hz, .dummy_data = cfg.dummy_data
+        }
+    };
+    if (bus->mutex == NULL) { return OpenBus(bus, board->instance, &cfg); }
+    if (bus->releasing) { return SPI_NOT_READY; }
+    if (bus->needsReset && !SpiHw_Reset(bus)) { return SPI_ERROR; }
+    return Spi_MapStatus(hal_spi_add_device(bus->hal, &next->profile));
+}
+
+static Spi_Status Detach(SpiBus *bus, SpiDevice *dev)
+{
+    if (bus->needsReset && !SpiHw_Reset(bus)) { return SPI_ERROR; }
+    for (size_t i = 0U; i < BOARD_SPI_COUNT; ++i)
+    {
+        SpiDevice *peer = &s_devices[i];
+        if ((peer == dev) || (peer->bus != bus)) { continue; }
+        /* 移除当前设备前切换到保留的片选，移除失败时两路绑定都仍然有效。 */
+        const Spi_Status status = SpiHw_Select(bus, &peer->profile);
+        if (status != SPI_OK) { return status; }
+        return Spi_MapStatus(hal_spi_remove_device(bus->hal, dev->profile.cs_pin));
+    }
+    const hal_status_t result = hal_spi_deinit(bus->hal);
+    if (result != HAL_STATUS_OK)
+    {
+        /* BUSY 既可能是硬件暂忙，也可能是释放部分 DMA 后失败。后者只允许重试释放。 */
+        hal_spi_status_t current;
+        bus->releasing = (result != HAL_STATUS_BUSY) ||
+                         (hal_spi_get_status(bus->hal, &current) != HAL_STATUS_OK) ||
+                         (current.state == HAL_SPI_STATE_ERROR);
+        return Spi_MapStatus(result);
+    }
+    vSemaphoreDelete(bus->done);
+    vSemaphoreDelete(bus->mutex);
+    bus->mutex = NULL;
+    bus->done = NULL;
+    bus->hal = NULL;
+    bus->releasing = false;
     return SPI_OK;
+}
+
+/* 临界区只保护绑定发布和用户计数。创建内核对象、切换/释放片选均在临界区外。 */
+static Spi_Status ChangeBinding(uint16_t channel, bool attach)
+{
+    SpiDevice *dev = SpiHw_Find(channel);
+    if (dev == NULL) { return SPI_INVALID_PARAM; }
+    if (xPortIsInsideInterrupt() != pdFALSE) { return SPI_NOT_READY; }
+    const BaseType_t scheduler = xTaskGetSchedulerState();
+    if ((scheduler != taskSCHEDULER_NOT_STARTED) && (scheduler != taskSCHEDULER_RUNNING))
+    {
+        return SPI_NOT_READY;
+    }
+    const bool running = scheduler == taskSCHEDULER_RUNNING;
+    const board_spi_config_t *board = &board_spi_configs[channel];
+    Spi_Status status = SPI_OK;
+    SpiBus *bus = NULL;
+    if (running) { taskENTER_CRITICAL(); }
+    if (s_bindingChange || (attach && (dev->bus != NULL))) { status = SPI_BUSY; }
+    else if (!attach && (dev->bus == NULL)) { status = SPI_NOT_INITIALIZED; }
+    else
+    {
+        bus = attach ? FindBus(board->instance) : dev->bus;
+        if (bus == NULL) { status = SPI_NOT_SUPPORTED; }
+        else if ((bus->users != 0U) || (bus->asyncDevice != NULL)) { status = SPI_BUSY; }
+        else
+        {
+            bus->managing = true;
+            s_bindingChange = true;
+        }
+    }
+    if (running) { taskEXIT_CRITICAL(); }
+    if (status != SPI_OK) { return status; }
+
+    SpiDevice next = {0};
+    status = attach ? Attach(bus, board, &next) : Detach(bus, dev);
+    if (running) { taskENTER_CRITICAL(); }
+    if (status == SPI_OK) { *dev = next; }
+    bus->managing = false;
+    s_bindingChange = false;
+    if (running) { taskEXIT_CRITICAL(); }
+    return status;
+}
+
+Spi_Status Spi_InitHardware(uint16_t channel)
+{
+    return ChangeBinding(channel, true);
+}
+
+Spi_Status Spi_DeinitHardware(uint16_t channel)
+{
+    return ChangeBinding(channel, false);
 }

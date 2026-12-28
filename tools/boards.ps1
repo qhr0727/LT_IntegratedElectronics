@@ -1,5 +1,5 @@
 param(
-    [Parameter(Mandatory)][ValidateSet('Download', 'Build')][string]$Action,
+    [Parameter(Mandatory)][ValidateSet('Download', 'Build', 'Install')][string]$Action,
     [string]$MakeCommand = 'make',
     [switch]$Force
 )
@@ -175,13 +175,14 @@ try {
     if ($Action -eq 'Download') {
         foreach ($board in $boards) { Sync-Board $board }
     } else {
-        if (!$env:BOARD) { throw 'Specify a board, e.g. make all BOARD=SR5E1E3' }
+        $target = if ($Action -eq 'Install') { 'install' } else { 'all' }
+        if (!$env:BOARD) { throw "Specify a board, e.g. make $target BOARD=SR5E1E3" }
         $path = $boards[0].path
         if (!(Test-Path -LiteralPath "$path/Makefile" -PathType Leaf)) {
             throw "Missing $path/Makefile. Run make download BOARD=$env:BOARD and check the board repository."
         }
         # Keep builds offline. GNU Make forwards command-line variables via MAKEFLAGS.
-        & $MakeCommand -C $path all
+        & $MakeCommand -C $path $target
         exit $LASTEXITCODE
     }
 } catch {

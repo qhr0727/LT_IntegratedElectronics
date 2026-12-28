@@ -4,16 +4,33 @@
 
 #include "hal_spi.h"
 #include "hal_dma.h"
+#include "hal_gpio.h"
 #include "sr5e1_internal.h"
 #include "sr5e1xx.h"
 
 #define SR5E1_SPI_INSTANCE 4U
+#ifndef SR5E1_SPI_CAPACITY
 #define SR5E1_SPI_CAPACITY 544U
+#endif
+_Static_assert(SR5E1_SPI_CAPACITY > 0U && SR5E1_SPI_CAPACITY <= UINT16_MAX,
+               "SPI4 buffer size must fit a DMA transfer");
+#ifndef SR5E1_SPI_MAX_DEVICES
+#define SR5E1_SPI_MAX_DEVICES 8U
+#endif
+_Static_assert(SR5E1_SPI_MAX_DEVICES >= 1U, "SPI4 requires at least one chip select");
 /* Leave headroom in the receive FIFO when the CPU must drain 8-bit frames. */
 #define SR5E1_SPI_RX_WINDOW 3U
 #define SR5E1_SPI_IRQ_DMA_MASK (SPI_CR2_TXEIE | SPI_CR2_RXNEIE | SPI_CR2_ERRIE | \
                                  SPI_CR2_TXDMAEN | SPI_CR2_RXDMAEN)
 #define SR5E1_SPI_ERRORS (SPI_SR_OVR | SPI_SR_MODF | SPI_SR_FRE)
+
+typedef struct
+{
+    hal_pin_t pin;
+    hal_gpio_t *gpio;    /* PG8 is permanently reserved and driven by the port. */
+    bool active_high;
+    bool bound;
+} sr5e1_spi_cs_t;
 
 struct hal_spi
 {
@@ -22,6 +39,8 @@ struct hal_spi
     bool releasing;
     hal_spi_config_t config;
     uint32_t actual_hz;
+    sr5e1_spi_cs_t devices[SR5E1_SPI_MAX_DEVICES];
+    sr5e1_spi_cs_t *selected;
     hal_dma_t *tx_dma;
     hal_dma_t *rx_dma;
     hal_spi_callback_t callback;
@@ -54,6 +73,7 @@ static inline bool SR5E1_SpiBusy(const hal_spi_t *spi)
 }
 
 hal_status_t SR5E1_SpiRestore(hal_spi_t *spi);
+bool SR5E1_SpiDriveCs(const hal_spi_t *spi, bool asserted);
 void SR5E1_SpiDmaCallback(hal_dma_t *dma, hal_dma_event_t event,
                           uint32_t errors, void *context);
 void SR5E1_SpiCompleteRx(hal_spi_t *spi);

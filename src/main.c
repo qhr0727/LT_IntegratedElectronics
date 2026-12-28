@@ -31,9 +31,7 @@
 #include "hal_platform.h"
 #include "uart_channels.h"
 
-#if defined(BOARD_SR5E1E3)
 #include "lan8651/lan8651_app.h"
-#endif
 
 #if (CONFIG_CYBERGEAR_ENABLE == 1)
 #include "cybergear/cybergear_app.h"
@@ -88,12 +86,10 @@ static bool Applications_Init(void)
     }
 #endif
 
-#if defined(BOARD_SR5E1E3)
     if (Lan8651App_Init() != pdPASS)
     {
         return false;
     }
-#endif
 
     return true;
 }

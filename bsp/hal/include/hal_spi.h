@@ -6,6 +6,11 @@
  * 一次请求共用时钟和片选，发送和接收字节数相同。TX/RX 分别选择中断或 DMA 搬运方式，
  * 选择 DMA 时由 HAL 独占指定通道，调用方不得另行操作该通道。
  *
+ * @par 多片选
+ * 每个物理控制器只初始化一次。init 绑定首个设备并装载其配置。共享控制器时用 add_device
+ * 预先绑定其他片选，select_device 在所有片选无效时装载目标设备的通信参数。片选只在
+ * transfer_async 受理后有效。调用方须串行化选择、传输及终止处理的整个过程。
+ *
  * @par 异步缓冲区
  * 提交前须注册回调。受理后保持发送区不变、接收区独占，两区不可重叠。
  * 返回 HAL_STATUS_OK 仅表示受理，结果由一次回调报告。终止或成功中止前不得修改 TX、
@@ -90,6 +95,17 @@ typedef struct
     uint16_t dummy_data;                  /**< 无发送缓冲时输出的帧值。 */
     uint32_t max_hz;                      /**< SCK 请求上限，单位 Hz，必须大于 0。 */
 } hal_spi_config_t;
+
+/** @brief 同一控制器上可切换的从设备参数。片选引脚和极性在绑定时确定。 */
+typedef struct
+{
+    hal_pin_t cs_pin;
+    hal_spi_mode_t mode;
+    hal_spi_frame_config_t frame;
+    uint32_t max_hz;        /**< SCK 上限，单位 Hz。 */
+    uint16_t dummy_data;    /**< 无发送缓冲时的填充值。 */
+    bool cs_active_high;
+} hal_spi_device_config_t;
 
 /** @brief 实例能力，初始化前可查询。掩码第 n 位表示支持枚举值 n，data_bits_mask 按实际位数索引。 */
 typedef struct
@@ -181,10 +197,30 @@ hal_status_t hal_spi_get_capabilities(uint16_t instance, hal_spi_capabilities_t 
 hal_status_t hal_spi_init(uint16_t instance, const hal_spi_config_t *config, hal_spi_t **handle);
 
 /**
- * @brief 空闲时释放控制器、回调和 DMA。成功后原句柄失效。
+ * @brief 独占额外片选并置为无效电平，校验通信参数，保留当前选中设备及总线配置。
+ * @return 片选已绑定、资源耗尽或控制器忙返回 HAL_STATUS_BUSY。合法但无法支持的配置
+ *         返回 HAL_STATUS_NOT_SUPPORTED。各片选可用的极性还受具体引脚限制。
+ */
+hal_status_t hal_spi_add_device(hal_spi_t *handle, const hal_spi_device_config_t *device);
+
+/**
+ * @brief 空闲时选择已绑定的片选并同时应用 mode、frame、max_hz 和 dummy_data。
+ * @note 调用方保留各设备的通信参数，每次选择提供完整参数。本操作不产生片选脉冲。
+ * @return 未绑定或极性不符返回 HAL_STATUS_INVALID_PARAM，传输中返回 HAL_STATUS_BUSY。
+ */
+hal_status_t hal_spi_select_device(hal_spi_t *handle, const hal_spi_device_config_t *device);
+
+/**
+ * @brief 空闲时释放非当前设备的片选。当前设备须先切换到其他设备，最后一路用 deinit 释放。
+ * @return 未绑定返回 HAL_STATUS_INVALID_PARAM，当前设备或控制器忙返回 HAL_STATUS_BUSY。
+ */
+hal_status_t hal_spi_remove_device(hal_spi_t *handle, hal_pin_t cs_pin);
+
+/**
+ * @brief 空闲时释放控制器、所有片选、回调和 DMA。成功后原句柄失效。
  * @param[in] handle 已初始化的实例。
  * @return 成功返回 HAL_STATUS_OK。仍有在途访问或回调时返回 HAL_STATUS_BUSY。
- * @note 若释放 DMA 时失败并进入 ERROR，只能重试 deinit，不能复位后继续传输。
+ * @note 若释放 DMA 或片选时失败并进入 ERROR，只能重试 deinit，不能复位后继续传输。
  */
 hal_status_t hal_spi_deinit(hal_spi_t *handle);
 

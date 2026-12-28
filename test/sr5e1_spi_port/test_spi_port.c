@@ -4,9 +4,16 @@
 #include <string.h>
 #include "board_spi_config.h"
 #include "hal_dma.h"
+#include "hal_gpio.h"
 #include "hal_spi.h"
 #include "sr5e1_internal.h"
 #include "sr5e1xx.h"
+#include "sr5e1_spi_internal.h"
+#if defined(SPI_DRIVER_INTEGRATION)
+#include "spi.h"
+#include "task.h"
+#include "semphr.h"
+#endif
 
 enum { RX_DMA = 8, TX_DMA = 9, PRIORITY = 4 };
 SPI_TypeDef test_spi4;
@@ -41,7 +48,7 @@ bool SR5E1_SpiReset(uint16_t instance)
     return true;
 }
 
-void SR5E1_SpiChipSelect(bool asserted)
+static void RecordCs(bool asserted)
 {
     if (asserted)
     {
@@ -57,6 +64,54 @@ void SR5E1_SpiChipSelect(bool asserted)
         assert((SPI4->SR & (SPI_SR_BSY | SPI_SR_FTLVL)) == 0U);
     }
     s_selected = asserted;
+}
+
+/* PG8 and GPIO-backed selects share one SCK. Assert that only the intended
+ * device is being driven, including during stop and reset recovery. */
+struct hal_gpio
+{
+    bool owned;
+    hal_gpio_level_t idle;
+    hal_gpio_level_t level;
+};
+
+static hal_gpio_t s_gpio[16];
+static hal_gpio_t *s_active_gpio;
+static bool s_fail_write;
+
+void SR5E1_SpiChipSelect(bool asserted)
+{
+    assert(s_active_gpio == NULL);
+    RecordCs(asserted);
+}
+
+hal_status_t hal_gpio_init(hal_pin_t pin, const hal_gpio_config_t *config, hal_gpio_t **gpio)
+{
+    if ((pin.port != 7U) || (pin.pin >= 16U)) { return HAL_STATUS_INVALID_PARAM; }
+    if (s_gpio[pin.pin].owned) { return HAL_STATUS_BUSY; }
+    assert(config->direction == HAL_GPIO_OUTPUT && config->type == HAL_GPIO_PUSH_PULL);
+    *gpio = &s_gpio[pin.pin];
+    **gpio = (hal_gpio_t){ .owned = true, .idle = config->initial_level, .level = config->initial_level };
+    return HAL_STATUS_OK;
+}
+
+hal_status_t hal_gpio_deinit(hal_gpio_t *gpio)
+{
+    assert(gpio->owned && gpio != s_active_gpio && gpio->level == gpio->idle);
+    gpio->owned = false;
+    return HAL_STATUS_OK;
+}
+
+hal_status_t hal_gpio_write(hal_gpio_t *gpio, hal_gpio_level_t level)
+{
+    assert(gpio->owned);
+    if (s_fail_write) { return HAL_STATUS_ERROR; }
+    const bool asserted = level != gpio->idle;
+    if (s_selected) { assert(s_active_gpio == gpio); }
+    RecordCs(asserted);
+    s_active_gpio = asserted ? gpio : NULL;
+    gpio->level = level;
+    return HAL_STATUS_OK;
 }
 
 bool SR5E1_EnableIrq(int32_t irq, void (*handler)(void), uint8_t priority)
@@ -324,12 +379,12 @@ static void Close(hal_spi_t *spi)
 {
     assert(hal_spi_deinit(spi) == HAL_STATUS_OK);
     assert(!s_selected && s_irq == NULL);
-    for (size_t i = 0U; i < 16U; ++i) assert(!s_dma[i].allocated);
+    for (size_t i = 0U; i < 16U; ++i) assert(!s_dma[i].allocated && !s_gpio[i].owned);
 }
 
 static void CheckBoard(void)
 {
-    assert(BOARD_SPI_COUNT == 1U);
+    assert(BOARD_SPI_COUNT >= 1U);
     const board_spi_config_t *board = &board_spi_configs[0];
     assert(board->instance == 4U && board->irq_priority == PRIORITY);
     assert(board->sck_pin.port == 6U && board->sck_pin.pin == 5U);
@@ -347,6 +402,7 @@ static void CheckInit(void)
     hal_spi_capabilities_t caps;
     assert(hal_spi_get_capabilities(3U, &caps) == HAL_STATUS_INVALID_PARAM);
     assert(hal_spi_get_capabilities(4U, &caps) == HAL_STATUS_OK);
+    assert(caps.cs_active_high);
     assert((caps.mode_mask & 0xFU) == 0xFU && (caps.data_bits_mask & (1U << 8U)) != 0U);
     assert((caps.tx_transfer_mask & 3U) == 3U && (caps.rx_transfer_mask & 3U) == 3U);
 
@@ -425,6 +481,109 @@ static void CheckConfig(void)
     assert(((SPI4->CR1 & SPI_CR1_BR) >> SPI_CR1_BR_Pos) == 4U);
     Close(spi);
     s_clock = 150000000U;
+}
+
+static void CheckDevices(void)
+{
+    hal_spi_t *spi = Open(false, false);
+    const hal_spi_device_config_t first = {
+        .cs_pin = {6U, 8U}, .mode = HAL_SPI_MODE_0, .frame = {8U, HAL_SPI_MSB_FIRST},
+        .max_hz = 15000000U, .dummy_data = 0xAAU
+    };
+    const hal_spi_device_config_t other = {
+        .cs_pin = {7U, 1U}, .mode = HAL_SPI_MODE_3, .frame = {8U, HAL_SPI_LSB_FIRST},
+        .max_hz = 5000000U, .dummy_data = 0x21U, .cs_active_high = true
+    };
+    const unsigned pulses = s_pulses;
+    const uint32_t saved = SPI4->CR1;
+    hal_spi_config_t cfg;
+    hal_spi_device_config_t invalid = first;
+    invalid.cs_active_high = true;
+    assert(hal_spi_add_device(spi, &invalid) == HAL_STATUS_NOT_SUPPORTED);
+    assert(hal_spi_add_device(spi, &first) == HAL_STATUS_BUSY);
+    assert(hal_spi_select_device(spi, &other) == HAL_STATUS_INVALID_PARAM);
+    s_gpio[1].owned = true;       /* An independent GPIO user already owns PH1. */
+    assert(hal_spi_add_device(spi, &other) == HAL_STATUS_BUSY);
+    assert(s_gpio[1].owned);
+    s_gpio[1].owned = false;
+    assert(hal_spi_add_device(spi, &other) == HAL_STATUS_OK);
+    assert(hal_spi_add_device(spi, &other) == HAL_STATUS_BUSY);
+    assert(s_gpio[1].owned && s_gpio[1].level == HAL_GPIO_LOW && SPI4->CR1 == saved);
+    invalid = other;
+    invalid.cs_active_high = false;
+    assert(hal_spi_select_device(spi, &invalid) == HAL_STATUS_INVALID_PARAM);
+    invalid = other;
+    invalid.frame.data_bits = 16U;
+    assert(hal_spi_select_device(spi, &invalid) == HAL_STATUS_NOT_SUPPORTED);
+    assert(hal_spi_get_config(spi, &cfg) == HAL_STATUS_OK && cfg.cs_pin.pin == 8U);
+    assert(hal_spi_select_device(spi, &other) == HAL_STATUS_OK);
+    assert(hal_spi_get_config(spi, &cfg) == HAL_STATUS_OK && cfg.cs_pin.pin == 1U);
+    assert(cfg.cs_active_high && cfg.mode == HAL_SPI_MODE_3 && cfg.dummy_data == 0x21U);
+    const uint32_t mode3 = SPI_CR1_CPOL | SPI_CR1_CPHA | SPI_CR1_LSBFIRST;
+    assert((SPI4->CR1 & mode3) == mode3 && ((SPI4->CR1 & SPI_CR1_BR) >> SPI_CR1_BR_Pos) == 4U);
+    assert(s_pulses == pulses && !s_selected);
+    assert(hal_spi_remove_device(spi, other.cs_pin) == HAL_STATUS_BUSY);
+
+    uint8_t rx = 0U;
+    assert(hal_spi_transfer_async(spi, NULL, &rx, 1U) == HAL_STATUS_OK);
+    assert(s_active_gpio == &s_gpio[1] && s_gpio[1].level == HAL_GPIO_HIGH);
+    assert(hal_spi_select_device(spi, &first) == HAL_STATUS_BUSY);
+    assert(hal_spi_remove_device(spi, first.cs_pin) == HAL_STATUS_BUSY);
+    SPI4->SR = SPI_SR_TXE;
+    s_irq();
+    assert(SPI4->DR == other.dummy_data);
+    SPI4->DR = 0xACU;
+    SPI4->SR = SPI_SR_RXNE;
+    s_irq();
+    assert(!s_selected && s_pulses == pulses + 1U && s_gpio[1].level == HAL_GPIO_LOW && rx == 0xACU);
+    assert(hal_spi_select_device(spi, &first) == HAL_STATUS_OK && SPI4->CR1 == saved);
+    assert(hal_spi_transfer_async(spi, NULL, &rx, 1U) == HAL_STATUS_OK);
+    assert(s_selected && s_active_gpio == NULL && s_gpio[1].level == HAL_GPIO_LOW);
+    assert(hal_spi_abort(spi) == HAL_STATUS_OK && !s_selected);
+    assert(hal_spi_remove_device(spi, other.cs_pin) == HAL_STATUS_OK && !s_gpio[1].owned);
+    assert(hal_spi_select_device(spi, &other) == HAL_STATUS_INVALID_PARAM);
+    /* Reuse the free slot and then detach the original device. A new owner
+     * of the same slot must not inherit a stale selection or a stale GPIO. */
+    assert(hal_spi_add_device(spi, &other) == HAL_STATUS_OK);
+    assert(hal_spi_select_device(spi, &other) == HAL_STATUS_OK);
+    assert(hal_spi_remove_device(spi, first.cs_pin) == HAL_STATUS_OK);
+    assert(hal_spi_select_device(spi, &first) == HAL_STATUS_INVALID_PARAM);
+    hal_spi_device_config_t third = first;
+    third.cs_pin = (hal_pin_t){7U, 2U};
+    assert(hal_spi_add_device(spi, &third) == HAL_STATUS_OK && s_gpio[2].level == HAL_GPIO_HIGH);
+    assert(hal_spi_select_device(spi, &third) == HAL_STATUS_OK);
+    assert(hal_spi_transfer_async(spi, NULL, &rx, 1U) == HAL_STATUS_OK);
+    assert(s_active_gpio == &s_gpio[2] && s_gpio[2].level == HAL_GPIO_LOW);
+    assert(s_gpio[1].level == HAL_GPIO_LOW);
+    assert(hal_spi_abort(spi) == HAL_STATUS_OK && !s_selected && s_gpio[2].level == HAL_GPIO_HIGH);
+    Close(spi);
+
+    /* An ordinary GPIO can also be the first device. Do not leak it on init failure. */
+    cfg = Config(true, true);
+    cfg.cs_pin = other.cs_pin;
+    spi = NULL;
+    s_fail_reset = true;
+    assert(hal_spi_init(4U, &cfg, &spi) == HAL_STATUS_NOT_READY && !s_gpio[1].owned);
+    s_fail_reset = false;
+    assert(hal_spi_init(4U, &cfg, &spi) == HAL_STATUS_OK && s_gpio[1].level == HAL_GPIO_HIGH);
+    assert(hal_spi_register_callback(spi, Notify, &s_events) == HAL_STATUS_OK);
+    assert(hal_spi_add_device(spi, &first) == HAL_STATUS_OK);
+    s_fail_write = true;
+    assert(hal_spi_transfer_async(spi, NULL, &rx, 1U) == HAL_STATUS_ERROR && !s_selected);
+    assert((SPI4->CR2 & (SPI_CR2_TXDMAEN | SPI_CR2_RXDMAEN)) == 0U);
+    s_fail_write = false;
+    assert(hal_spi_reset(spi) == HAL_STATUS_OK);
+    assert(hal_spi_transfer_async(spi, NULL, &rx, 1U) == HAL_STATUS_OK);
+    assert(s_active_gpio == &s_gpio[1] && s_gpio[1].level == HAL_GPIO_LOW);
+    s_fail_write = true;
+    DmaEvent(RX_DMA, HAL_DMA_EVENT_COMPLETE);
+    DmaEvent(TX_DMA, HAL_DMA_EVENT_COMPLETE);
+    assert(s_selected && s_last.event == HAL_SPI_EVENT_ERROR_PENDING);
+    assert(hal_spi_select_device(spi, &first) == HAL_STATUS_BUSY);
+    s_fail_write = false;
+    assert(hal_spi_reset(spi) == HAL_STATUS_OK && !s_selected && s_gpio[1].level == HAL_GPIO_HIGH);
+    assert(hal_spi_select_device(spi, &first) == HAL_STATUS_OK);
+    Close(spi);
 }
 
 static void CheckTransfer(bool tx_dma, bool rx_dma, bool rx_first)
@@ -715,7 +874,7 @@ static void CheckDmaBuffers(void)
     hal_spi_t *spi = Open(true, true);
     hal_spi_capabilities_t caps;
     assert(hal_spi_get_capabilities(4U, &caps) == HAL_STATUS_OK);
-    uint8_t data[545U] = {0};
+    uint8_t data[SR5E1_SPI_CAPACITY + 1U] = {0};
     assert(caps.max_transfer_bytes == sizeof(data) - 1U);
     const unsigned initial = s_pulses;
     assert(hal_spi_transfer_async(spi, NULL, data, sizeof(data)) != HAL_STATUS_OK);
@@ -734,11 +893,78 @@ static void CheckDmaBuffers(void)
     Close(spi);
 }
 
+#if defined(SPI_DRIVER_INTEGRATION)
+/* Test the public driver against real SPI4 code. Only RTOS timing, the wire
+ * and physical resources are modelled. PH8 is a fictitious second device. */
+bool in_isr;
+unsigned critical_depth;
+BaseType_t scheduler = taskSCHEDULER_NOT_STARTED;
+TickType_t ticks;
+TaskHandle_t current_task = &ticks;
+
+BaseType_t xSemaphoreTake(SemaphoreHandle_t sem, TickType_t wait)
+{
+    assert(sem && !in_isr);
+    if (!sem->available && wait)
+    {
+        assert(!sem->mutex && !critical_depth);
+        assert(s_selected && s_active_gpio == &s_gpio[8]);
+        in_isr = true;
+        SPI4->SR = SPI_SR_TXE;
+        s_irq();
+        assert(SPI4->DR == 0x91U);
+        const uint8_t reply[] = {0U, 0x12U, 0x34U};
+        for (unsigned i = 0; i < sizeof(reply); ++i)
+        {
+            if (i != 0U) { assert(SPI4->DR == 0xffU); }
+            ReceiveFifo(&reply[i], 1U);
+        }
+        in_isr = false;
+        assert(!s_selected);
+    }
+    if (!sem->available) { return pdFALSE; }
+    sem->available = false;
+    return pdTRUE;
+}
+
+static void CheckDriver(void)
+{
+    const unsigned initial = s_pulses;
+    assert(Spi_InitHardware(1U) == SPI_OK);
+    assert(Spi_InitHardware(0U) == SPI_OK);
+    scheduler = taskSCHEDULER_RUNNING;
+    uint32_t hz;
+    assert(Spi_GetBaudrate(0U, &hz) == SPI_OK && hz == 9375000U);
+    assert(Spi_GetBaudrate(1U, &hz) == SPI_OK && hz == 4687500U);
+    assert(Spi_SetBaudrate(1U, 1U) == SPI_NOT_SUPPORTED);
+    assert(s_pulses == initial);
+    const uint8_t command = 0x91U;
+    uint8_t bytes[2] = {0};
+    const Spi_Segment read[] = {{&command, NULL, 1U}, {NULL, bytes, 2U}};
+    for (unsigned i = 0; i < 2; ++i)
+    {
+        assert(Spi_TransferAsync(0U, &command, NULL, 1U) == SPI_OK);
+        assert(s_selected && !s_active_gpio && s_gpio[8].level == HAL_GPIO_LOW);
+        assert((SPI4->CR1 & (SPI_CR1_CPOL | SPI_CR1_CPHA | SPI_CR1_LSBFIRST)) == 0U);
+        assert(Spi_SetMode(1U, SPI_MODE_0) == SPI_BUSY);
+        assert(Spi_Wait(0U, 0U, NULL) == SPI_TIMEOUT && !s_selected);
+        size_t n = 0U;
+        assert(Spi_TransferSegments(1U, read, 2U, 10U, &n) == SPI_OK);
+        assert(n == 3U && bytes[0] == 0x12U && bytes[1] == 0x34U);
+        const uint32_t mode = SPI_CR1_CPOL | SPI_CR1_CPHA | SPI_CR1_LSBFIRST;
+        assert((SPI4->CR1 & mode) == mode && s_pulses == initial + 2U * (i + 1U));
+    }
+    assert(Spi_DeinitHardware(1U) == SPI_OK && !s_gpio[8].owned);
+    assert(Spi_DeinitHardware(0U) == SPI_OK && !s_irq && !critical_depth);
+}
+#endif
+
 int main(void)
 {
     CheckBoard();
     CheckInit();
     CheckConfig();
+    CheckDevices();
     CheckTransfer(false, false, false);
     CheckTransfer(false, true, false);
     CheckTransfer(true, false, false);
@@ -757,6 +983,9 @@ int main(void)
     CheckDmaRecovery();
     CheckDrain();
     CheckDmaBuffers();
+#if defined(SPI_DRIVER_INTEGRATION)
+    CheckDriver();
+#endif
     puts("SR5E1 SPI register-model checks passed");
     return 0;
 }

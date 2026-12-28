@@ -70,8 +70,9 @@ bool SR5E1_SpiStop(hal_spi_t *spi)
             return false;
         }
     }
-    SR5E1_SpiChipSelect(false);
-    return true;
+    if (SR5E1_SpiDriveCs(spi, false)) { return true; }
+    spi->status.errors |= HAL_SPI_ERR_TRANSFER;
+    return false;
 }
 
 static hal_status_t StopDma(hal_dma_t *dma)
@@ -139,6 +140,17 @@ hal_status_t hal_spi_transfer_async(hal_spi_t *spi, const void *tx, void *rx, si
     const hal_status_t result = ArmDma(spi, length);
     if (result == HAL_STATUS_OK)
     {
+        /* Keep SCK and DMA requests gated until the selected line is driven. */
+        if (!SR5E1_SpiDriveCs(spi, true))
+        {
+            spi->status = (hal_spi_status_t){
+                .state = HAL_SPI_STATE_ERROR_PENDING, .errors = HAL_SPI_ERR_TRANSFER
+            };
+            (void)StopDma(spi->tx_dma);
+            (void)StopDma(spi->rx_dma);
+            SR5E1_Unlock(key);
+            return HAL_STATUS_ERROR;
+        }
         spi->tx = tx;
         spi->rx = rx;
         spi->length = length;
@@ -147,7 +159,6 @@ hal_status_t hal_spi_transfer_async(hal_spi_t *spi, const void *tx, void *rx, si
         spi->drain_attempts = 0U;
         spi->status = (hal_spi_status_t){ .state = HAL_SPI_STATE_BUSY };
         SPI4->CR2 |= SPI_CR2_ERRIE | (spi->rx_dma != NULL ? SPI_CR2_RXDMAEN : SPI_CR2_RXNEIE);
-        SR5E1_SpiChipSelect(true);
         SPI4->CR2 |= spi->tx_dma != NULL ? SPI_CR2_TXDMAEN : SPI_CR2_TXEIE;
         SR5E1_Barrier();
     }

@@ -15,9 +15,12 @@ ifeq ($(origin FORCE):$(FORCE),command line:1)
 override DOWNLOAD_OPTIONS := -Force
 endif
 
-.PHONY: download all
+.PHONY: download all install
 download:
 	@$(BOARDS) -Action Download $(DOWNLOAD_OPTIONS)
 
 all:
 	@$(BOARDS) -Action Build -MakeCommand "$(MAKE)"
+
+install:
+	@$(BOARDS) -Action Install -MakeCommand "$(MAKE)"

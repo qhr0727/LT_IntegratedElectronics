@@ -6,9 +6,9 @@
 
 void Spi_OnEvent(hal_spi_t *handle, const hal_spi_event_info_t *info, void *userData)
 {
-    SpiBinding *binding = userData;
-    if ((binding == NULL) || (handle == NULL) || (binding->hal != handle) ||
-        (info == NULL) || !binding->waiting)
+    SpiBus *bus = userData;
+    if ((bus == NULL) || (handle == NULL) || (bus->hal != handle) ||
+        (info == NULL) || !bus->waiting)
     {
         return;
     }
@@ -20,11 +20,11 @@ void Spi_OnEvent(hal_spi_t *handle, const hal_spi_event_info_t *info, void *user
         case HAL_SPI_EVENT_ERROR_PENDING: state = HAL_SPI_STATE_ERROR_PENDING; break;
         default: return;
     }
-    binding->result = (hal_spi_status_t){
+    bus->result = (hal_spi_status_t){
         .state = state, .transferred = info->transferred, .errors = info->errors
     };
-    binding->waiting = false;
+    bus->waiting = false;
     BaseType_t woken = pdFALSE;
-    (void)xSemaphoreGiveFromISR(binding->done, &woken);
+    (void)xSemaphoreGiveFromISR(bus->done, &woken);
     portYIELD_FROM_ISR(woken);
 }

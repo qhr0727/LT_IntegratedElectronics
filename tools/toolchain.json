@@ -2,7 +2,7 @@
   "repository": "qhr0727/LT_IntegratedElectronics",
   "tag": "toolchain-win-v1",
   "boards": {
-    "SR5E1E3": ["coreutils", "arm-gcc", "openocd", "svd"]
+    "SR5E1E3": ["coreutils", "arm-gcc", "svd"]
   },
   "packages": [
     {

@@ -17,24 +17,27 @@ Set-Location LT_IntegratedElectronics
 
 **安装、编译和烧录时都必须指定单板。** 三个脚本均支持 `BOARD=SR5E1E3` 或 `-Board SR5E1E3`。省略单板参数会报错。若 Windows PowerShell 提示禁止运行脚本，可在检查脚本并确认信任本仓库后执行 `Set-ExecutionPolicy -Scope Process RemoteSigned`，仅对当前窗口生效。
 
-[setup.ps1](setup.ps1) 按 [工具清单](tools/toolchain.json) 从 [GitHub Releases](https://github.com/qhr0727/LT_IntegratedElectronics/releases) 下载工具包（约 211 MiB），校验各 ZIP 的 SHA-256，依次安装 Make 和配套命令、GNU Arm Embedded 10.3、OpenOCD、SVD。随后按 [单板清单](submodule.json) 下载或更新所选单板的代码和随仓 SDK。工具与缓存均保存在 Git 忽略的 `Toolchain/` 下，无需手动设置 PATH。
+[setup.ps1](setup.ps1) 按 [工具清单](tools/toolchain.json) 从 [GitHub Releases](https://github.com/qhr0727/LT_IntegratedElectronics/releases) 下载工具包（约 209 MiB），校验各 ZIP 的 SHA-256，依次安装 Make 和配套命令、GNU Arm Embedded 10.3、SVD。随后按 [单板清单](submodule.json) 下载或更新所选单板的代码和随仓 SDK。工具与缓存均保存在 Git 忽略的 `Toolchain/` 下，无需手动设置 PATH。
 
 ### 日常编译与烧录
 
-初始化完成后，即可在主仓根目录离线编译和烧录。换一个 PowerShell 窗口也无需重新初始化。需要更新单板代码或依赖时，再次运行 `.\setup.ps1 BOARD=SR5E1E3`。
+初始化完成后即可离线编译。烧录和调试需另装支持 `SR5E1E3` 的 SEGGER J-Link Software Pack 及原厂 USB 驱动。脚本先从 PATH 查找 `JLinkGDBServerCL.exe`，再查 SEGGER 安装程序写入的注册表。
 
 | 命令 | 用途 |
 | --- | --- |
 | `.\build.ps1 BOARD=SR5E1E3` | 增量编译，输出 `SR5E1E3/build/sr5e1/Config/core1/Debug/fireware.elf` 和 BIN、HEX 等文件 |
 | `.\build.ps1 BOARD=SR5E1E3 -Rebuild` | 强制重编译，适用于更换目录、SDK 或工具链后 |
 | `.\flash.ps1 BOARD=SR5E1E3 -WhatIf` | 预览操作，不连接硬件 |
-| `.\flash.ps1 BOARD=SR5E1E3` | 编译成功后经 J-Link（JTAG）烧录、校验并复位运行。可加 `-Rebuild` |
+| `.\flash.ps1 BOARD=SR5E1E3` 或 `.\build.ps1 BOARD=SR5E1E3 -Flash` | 编译成功后通过 J-Link GDB Server（JTAG 4000 kHz）烧录、校验并复位运行。均可加 `-Rebuild` 或 `-WhatIf` |
 
-**烧录前请确认目标板已供电、J-Link 接线正确、系统已安装兼容 OpenOCD 的 USB 驱动，并关闭正在使用探针的调试器。** 初始化不会安装驱动或写入开发板。
+**烧录前请确认目标板已供电，J-Link 接线正确，并关闭占用探针的调试器。** 脚本会自动启动本机 GDB Server（端口 2331），由工程自带的 GDB 下载 ELF，结束后关闭本次服务。直接执行 `make install` 仍走单板仓原有的 OpenOCD 流程。
 
 ### VS Code 调试（可选）
 
-用 VS Code 打开主仓根目录，安装推荐的 **Cortex-Debug** 扩展。在运行和调试中选择 **SR5E1E3: J-Link (OpenOCD)**，按 F5 自动编译、烧录并在 `main` 暂停。附加模式要求本地 ELF 与板上程序一致，**现有 OpenOCD 脚本在附加时仍会复位并清理部分 SRAM**。第三个配置使用可选的 SEGGER GDB Server，需另装支持 SR5E1 的版本并将 `JLinkGDBServerCL.exe` 所在目录加入 PATH。
+用 VS Code 打开主仓根目录，安装推荐的 **Cortex-Debug** 扩展。[工作区设置](.vscode/settings.json) 指向 J-Link V9.62，安装目录不同时请修改 `cortex-debug.JLinkGDBServerPath.windows`。
+
+- 选择 **SR5E1E3: J-Link 烧录调试** 并按 F5，先编译，再由 Cortex-Debug 下载、校验并在 `main` 暂停。
+- **J-Link 附加调试** 使用与板上程序匹配的本地 ELF，跳过编译和烧录，连接时暂停 CPU。即使指定了 `-noreset` 和 `-noir`，[SEGGER 的 SR5E1 说明](https://kb.segger.com/ST_SR5E1)仍提示连接时可能初始化从 `0x24000000` 开始的 32 KiB ECC RAM。需要保留运行现场时请注意这一限制。
 
 ### 缓存、离线安装与工具升级
 

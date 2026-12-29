@@ -14,7 +14,7 @@ static const board_spi_config_t board_spi_configs[] = {
         .tx_dma_channel = BOARD_DMA_NONE,
         .rx_dma_channel = BOARD_DMA_NONE,
         .irq_priority   = 4U,
-        .max_hz         = 15000000U,
+        .max_hz         = 20000000U,
         .role           = BOARD_SPI_ROLE_MASTER,
         .mode           = BOARD_SPI_MODE_0,
         .frame          = { .data_bits = 8U, .bit_order = BOARD_SPI_MSB_FIRST },

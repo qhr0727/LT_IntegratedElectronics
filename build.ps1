@@ -1,9 +1,15 @@
-# Build offline. Use -Rebuild after moving the project or changing SDKs.
-[CmdletBinding()]
+# Keep the default build probe-free for Cortex-Debug's preLaunchTask.
+[CmdletBinding(SupportsShouldProcess)]
 param(
     [Parameter(Position=0)][string]$Board,
-    [switch]$Rebuild
+    [switch]$Rebuild,
+    [switch]$Flash
 )
+
+if ($Flash) {
+    & "$PSScriptRoot\flash.ps1" -Board $Board -Rebuild:$Rebuild
+    return
+}
 
 . "$PSScriptRoot\tools\toolchain.ps1"
 # The S32K396 checkout supplies the SDK and startup for the CMake build.
@@ -28,4 +34,6 @@ if ($Board -match '^(BOARD=)?S32K396$') {
 }
 
 $selected = Resolve-ToolchainBoard $Board
-Invoke-BoardMake -Selected $selected -Target all -Rebuild:$Rebuild
+if ($PSCmdlet.ShouldProcess($selected.name, 'Build firmware')) {
+    Invoke-BoardBuild -Selected $selected -Rebuild:$Rebuild
+}

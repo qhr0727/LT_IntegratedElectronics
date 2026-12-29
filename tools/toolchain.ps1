@@ -72,31 +72,28 @@ function Test-InstalledPackage($Package) {
         (Test-PackageFiles $Package $dir)
 }
 
-function Invoke-BoardMake($Selected, [ValidateSet('all','install')]$Target, [switch]$Rebuild) {
+function Invoke-BoardBuild($Selected, [switch]$Rebuild) {
     $name = $Selected.name
     Assert-BoardSource $Selected
     foreach ($package in $Selected.packages) {
-        if ($package.name -eq 'svd' -or ($package.name -eq 'openocd' -and $Target -eq 'all')) { continue }
+        if ($package.name -eq 'svd') { continue }
         if (!(Test-InstalledPackage $package)) { throw "Missing or outdated $($package.name). Run .\setup.ps1 BOARD=$name first." }
     }
     $previousPath = $env:PATH
     $bin = "$toolRoot\coreutils\bin"
     $paths = @($bin)
-    $makeArgs = @($Target, "BOARD=$name")
+    $makeArgs = @('all', "BOARD=$name")
     if ($name -eq 'SR5E1E3') {
         $gcc = "$toolRoot\arm-gcc\bin"
-        $ocd = "$toolRoot\openocd"
         $paths += $gcc
-        $makeArgs += @('PATH_SEPARATOR=;',
-            "STELLAR_E_SDK_TOOLCHAIN_PATH=$gcc", "STELLAR_OPENOCD=$ocd",
-            "OPENOCD=$ocd\bin\openocd.exe", "OPENOCD_SCRIPTS=$ocd\scripts") -replace '\\','/'
+        $makeArgs += @('PATH_SEPARATOR=;', "STELLAR_E_SDK_TOOLCHAIN_PATH=$gcc") -replace '\\','/'
     }
     if ($Rebuild) { $makeArgs += '-B' }
     Push-Location -LiteralPath $projectRoot
     try {
         $env:PATH = ($paths + $previousPath) -join ';'
         & "$bin\make.exe" @makeArgs
-        if ($LASTEXITCODE -ne 0) { throw "make $Target failed (exit $LASTEXITCODE)." }
+        if ($LASTEXITCODE -ne 0) { throw "make all failed (exit $LASTEXITCODE)." }
     } finally {
         $env:PATH = $previousPath
         Pop-Location

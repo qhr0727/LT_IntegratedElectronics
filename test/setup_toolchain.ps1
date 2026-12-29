@@ -100,6 +100,7 @@ try {
     $gcc = "$root\Toolchain\arm-gcc\bin\arm-none-eabi-gcc.exe"
     if (![IO.File]::Exists($gcc)) { throw 'BOARD=SR5E1E3 did not install GCC.' }
     Invoke-Fixture 'flash.ps1' @('BOARD=SR5E1E3','-WhatIf')
+    Invoke-Fixture 'build.ps1' @('-Board','SR5E1E3','-Flash','-Rebuild','-WhatIf')
     foreach ($part in 'Makefile', 'SDK\ZFEVB_SR5E1E3') {
         $path = "$root\SR5E1E3\$part"
         if ((Resolve-Path -LiteralPath $path).Path -ne $path) { throw "Invalid fixture path: $path" }

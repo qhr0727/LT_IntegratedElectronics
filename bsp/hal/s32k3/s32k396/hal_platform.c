@@ -22,14 +22,14 @@ hal_status_t hal_platform_init(void)
     if ((S32_SCB->VTOR != 0x20000000UL) ||
         ((IP_MC_ME->PRTN1_COFB0_STAT & gates) != gates) ||
         (Clock_Ip_GetClockFrequency(STM0_CLK) != 16000000U) ||
-        (Clock_Ip_GetClockFrequency(LPSPI1_CLK) != 40000000U))
+        (Clock_Ip_GetClockFrequency(LPSPI0_CLK) != 80000000U))
     {
         return HAL_STATUS_NOT_READY;
     }
 
-    /* 停驻的 M7_2 不能冻结由 M7_0 使用的 eDMA 和 LPSPI1。保留 M7_0 自身的调试冻结行为。 */
+    /* 停驻的 M7_2 不能冻结由 M7_0 使用的 eDMA 和 LPSPI0。保留 M7_0 自身的调试冻结行为。 */
     IP_DCM_GPR->DCMRWD12 |= DCM_GPR_DCMRWD12_EDMA_DBG_DIS_CM7_2_MASK |
-                            DCM_GPR_DCMRWD12_LPSPI1_DBG_DIS_CM7_2_MASK;
+                            DCM_GPR_DCMRWD12_LPSPI0_DBG_DIS_CM7_2_MASK;
     IP_EDMA_0->CSR &= ~(DMA_CSR_HALT_MASK | DMA_CSR_HAE_MASK);
     IP_STM_0->CR = STM_CR_FRZ_MASK | STM_CR_CPS(15U) | STM_CR_TEN_MASK;
     S32_Barrier();

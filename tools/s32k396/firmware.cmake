@@ -29,8 +29,11 @@ add_executable(s32k396_lan8651
     ${tc6}/oa_tc6_port.c ${tc6}/libtc6/tc6.c ${tc6}/libtc6/tc6-regs.c
     ${lwip_src})
 set_target_properties(s32k396_lan8651 PROPERTIES SUFFIX ".elf" LINK_DEPENDS "${ld}")
+# 20 MHz 实板冷启动时开启 D-Cache 会读错 PHY ID，排查期间仅此固件保留开关。
+option(S32K396_LAN_DCACHE "为 S32K396 LAN8651 固件开启 M7 数据缓存" OFF)
 target_compile_definitions(s32k396_lan8651 PRIVATE
-    GCC CPU_CORTEX_M7 ENABLE_FPU MPU_ENABLE D_CACHE_ENABLE I_CACHE_ENABLE)
+    GCC CPU_CORTEX_M7 ENABLE_FPU MPU_ENABLE I_CACHE_ENABLE
+    $<$<BOOL:${S32K396_LAN_DCACHE}>:D_CACHE_ENABLE>)
 target_compile_options(s32k396_lan8651 PRIVATE
     "$<$<COMPILE_LANGUAGE:ASM>:-x;assembler-with-cpp>"
     "$<$<COMPILE_LANGUAGE:C>:-Wall;-Wextra;-Werror=implicit-function-declaration>")

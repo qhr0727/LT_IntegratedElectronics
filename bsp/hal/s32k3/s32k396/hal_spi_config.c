@@ -1,25 +1,46 @@
 /**
  * @file hal_spi_config.c
- * @brief S32K396 176 LQFP 的 LPSPI1 主机、时钟、引脚及软件片选。
+ * @brief S32K396 176 LQFP 的 LPSPI0/1 主机、时钟、引脚及软件片选。
  */
 #include "s32k396_spi.h"
 #include "S32K39_MC_ME.h"
 #include "S32K39_SIUL2.h"
 
+#ifndef S32K396_AIPS_PLAT_HZ
+#define S32K396_AIPS_PLAT_HZ 80000000U
+#endif
 #ifndef S32K396_AIPS_SLOW_HZ
 #define S32K396_AIPS_SLOW_HZ 40000000U
 #endif
 
-enum { SOUT_PAD = 18, SCK_PAD = 19, SIN_PAD = 20, SIN_INPUT = 239, OUTPUT_ALT = 4 };
 #define SPI_PAD_MUX (SIUL2_MSCR_SSS_0_MASK | SIUL2_MSCR_SSS_1_MASK | \
                      SIUL2_MSCR_SSS_2_MASK | SIUL2_MSCR_SSS_3_MASK)
 
-hal_spi_t S32_Spi1;
+hal_spi_t S32_Spi[SPI_BUS_COUNT];
+
+static void Spi0Irq(void) { S32_SpiInterrupt(&S32_Spi[0]); }
+static void Spi1Irq(void) { S32_SpiInterrupt(&S32_Spi[1]); }
+
+/* 176 LQFP。LPSPI0 选 Fast 焊盘并回读 SCK，LPSPI1 保留原有 PTA 路由。 */
+static const SpiRoute s_routes[SPI_BUS_COUNT] = {
+    {
+        .base = IP_LPSPI_0, .clockHz = S32K396_AIPS_PLAT_HZ, .maxHz = 20000000U,
+        .gate = MC_ME_PRTN1_COFB2_STAT_BLOCK86_MASK, .irq = LPSPI0_IRQn, .isr = Spi0Irq,
+        .sck = 107U, .sin = 106U, .sout = 108U, .outputAlt = 6U,
+        .sinInput = 230U, .sinSelect = 4U, .sckInput = 229U, .sckSelect = 5U
+    },
+    {
+        .base = IP_LPSPI_1, .clockHz = S32K396_AIPS_SLOW_HZ, .maxHz = 10000000U,
+        .gate = MC_ME_PRTN1_COFB2_STAT_BLOCK87_MASK, .irq = LPSPI1_IRQn, .isr = Spi1Irq,
+        .sck = 19U, .sin = 20U, .sout = 18U, .outputAlt = 4U,
+        .sinInput = 239U, .sinSelect = 3U
+    }
+};
 
 hal_status_t hal_spi_get_capabilities(uint16_t instance, hal_spi_capabilities_t *caps)
 {
     if ((instance >= LPSPI_INSTANCE_COUNT) || (caps == NULL)) { return HAL_STATUS_INVALID_PARAM; }
-    if (instance != 1U) { return HAL_STATUS_NOT_SUPPORTED; }
+    if (instance >= SPI_BUS_COUNT) { return HAL_STATUS_NOT_SUPPORTED; }
     *caps = (hal_spi_capabilities_t){
         .role_mask = 1U << HAL_SPI_ROLE_MASTER, .mode_mask = 0xFU,
         .data_bits_mask = 1U << 8U,
@@ -31,10 +52,10 @@ hal_status_t hal_spi_get_capabilities(uint16_t instance, hal_spi_capabilities_t 
     return HAL_STATUS_OK;
 }
 
-bool S32_SpiClockReady(void)
+bool S32_SpiClockReady(const SpiRoute *route)
 {
     return ((IP_MC_ME->PRTN1_COFB1_STAT & MC_ME_PRTN1_COFB1_STAT_BLOCK42_MASK) != 0U) &&
-           ((IP_MC_ME->PRTN1_COFB2_STAT & MC_ME_PRTN1_COFB2_STAT_BLOCK87_MASK) != 0U);
+           ((IP_MC_ME->PRTN1_COFB2_STAT & route->gate) != 0U);
 }
 
 static bool ValidDirection(hal_spi_transfer_t method, int16_t channel)
@@ -43,7 +64,12 @@ static bool ValidDirection(hal_spi_transfer_t method, int16_t channel)
            ((method == HAL_SPI_TRANSFER_DMA) && (channel >= 0));
 }
 
-static hal_status_t ValidateBus(const hal_spi_config_t *cfg)
+static bool MatchPad(hal_pin_t pin, uint16_t pad)
+{
+    return (pin.port == pad / 32U) && (pin.pin == pad % 32U);
+}
+
+static hal_status_t ValidateBus(const SpiRoute *route, const hal_spi_config_t *cfg)
 {
     if (((unsigned)cfg->role > HAL_SPI_ROLE_SLAVE) || !S32_ValidPriority(cfg->irq_priority) ||
         !ValidDirection(cfg->tx_transfer, cfg->tx_dma_channel) ||
@@ -55,9 +81,8 @@ static hal_status_t ValidateBus(const hal_spi_config_t *cfg)
     if ((cfg->role != HAL_SPI_ROLE_MASTER) ||
         (cfg->tx_transfer != HAL_SPI_TRANSFER_INTERRUPT) ||
         (cfg->rx_transfer != HAL_SPI_TRANSFER_INTERRUPT) ||
-        (cfg->sck_pin.port != 0U) || (cfg->sck_pin.pin != SCK_PAD) ||
-        (cfg->miso_pin.port != 0U) || (cfg->miso_pin.pin != SIN_PAD) ||
-        (cfg->mosi_pin.port != 0U) || (cfg->mosi_pin.pin != SOUT_PAD))
+        !MatchPad(cfg->sck_pin, route->sck) || !MatchPad(cfg->miso_pin, route->sin) ||
+        !MatchPad(cfg->mosi_pin, route->sout))
     {
         return HAL_STATUS_NOT_SUPPORTED;
     }
@@ -65,7 +90,7 @@ static hal_status_t ValidateBus(const hal_spi_config_t *cfg)
 }
 
 /* S32K39 用 CCR1 分别设置两个半周期。向上取整总分频，避免整数截断导致超频。 */
-static hal_status_t MakeTiming(const hal_spi_config_t *cfg, SpiTiming *timing)
+static hal_status_t MakeTiming(const SpiRoute *route, const hal_spi_config_t *cfg, SpiTiming *timing)
 {
     if ((cfg->max_hz == 0U) || ((unsigned)cfg->mode > HAL_SPI_MODE_3) ||
         (cfg->frame.data_bits == 0U) || ((unsigned)cfg->frame.bit_order > HAL_SPI_LSB_FIRST) ||
@@ -75,77 +100,94 @@ static hal_status_t MakeTiming(const hal_spi_config_t *cfg, SpiTiming *timing)
     }
     if (cfg->frame.data_bits != 8U) { return HAL_STATUS_NOT_SUPPORTED; }
 
-    uint32_t divider = 1U + (S32K396_AIPS_SLOW_HZ - 1U) / cfg->max_hz;
-    if (divider < 2U) { divider = 2U; }
+    const uint32_t limit = (cfg->max_hz < route->maxHz) ? cfg->max_hz : route->maxHz;
+    uint32_t divider = 1U + (route->clockHz - 1U) / limit;
     uint32_t prescale = 0U;
-    while (divider > 257U)
+    while (divider > 256U)
     {
         if (prescale == 7U) { return HAL_STATUS_NOT_SUPPORTED; }
         divider = (divider + 1U) / 2U;
         ++prescale;
     }
-    const uint32_t setup = (divider - 1U) / 2U;
-    const uint32_t hold = (divider - 2U) / 2U;
+    /* 取偶数分频保证 50% 占空比。表 50 要求 PCSSCK 和 SCKPCS 至少为 3。 */
+    divider += divider & 1U;
+    const uint32_t half = divider / 2U - 1U;
+    const uint32_t pcs = (half < 3U) ? 3U : half;
     *timing = (SpiTiming){
-        .ccr = LPSPI_CCR_PCSSCK(setup) | LPSPI_CCR_SCKPCS(hold),
-        .ccr1 = LPSPI_CCR1_SCKSET(setup) | LPSPI_CCR1_SCKHLD(hold) |
-                LPSPI_CCR1_PCSPCS(hold) | LPSPI_CCR1_SCKSCK(divider - 2U),
+        .ccr = LPSPI_CCR_PCSSCK(pcs) | LPSPI_CCR_SCKPCS(pcs),
+        .ccr1 = LPSPI_CCR1_SCKSET(half) | LPSPI_CCR1_SCKHLD(half) |
+                LPSPI_CCR1_PCSPCS(half) | LPSPI_CCR1_SCKSCK(divider - 2U),
         .tcr = LPSPI_TCR_PRESCALE(prescale) | LPSPI_TCR_FRAMESZ(7U) |
                LPSPI_TCR_CPOL((unsigned)cfg->mode >> 1U) | LPSPI_TCR_CPHA((unsigned)cfg->mode & 1U) |
                LPSPI_TCR_LSBF(cfg->frame.bit_order == HAL_SPI_LSB_FIRST),
-        .actualHz = S32K396_AIPS_SLOW_HZ / (divider << prescale)
+        .actualHz = route->clockHz / (divider << prescale)
     };
     return HAL_STATUS_OK;
 }
 
 /* 采用 RTD 7.0.1 的整模块复位方式清空 FIFO。软件 CS 覆盖整个请求，硬件逐字节结束帧。 */
-bool S32_SpiProgram(const SpiTiming *timing)
+bool S32_SpiProgram(const SpiRoute *route, const SpiTiming *timing)
 {
-    IP_LPSPI_1->IER = 0U;
-    IP_LPSPI_1->CR = LPSPI_CR_RST_MASK;
-    IP_LPSPI_1->CR = 0U;
-    IP_LPSPI_1->DER = 0U;
-    IP_LPSPI_1->CFGR1 = LPSPI_CFGR1_MASTER_MASK;
-    IP_LPSPI_1->FCR = 0U;
-    IP_LPSPI_1->CCR = timing->ccr;
-    IP_LPSPI_1->CCR1 = timing->ccr1;
-    IP_LPSPI_1->CR = LPSPI_CR_MEN_MASK;
-    IP_LPSPI_1->TCR = timing->tcr;
+    LPSPI_Type *const base = route->base;
+    const uint32_t cfgr1 = LPSPI_CFGR1_MASTER_MASK |
+        ((route->sckSelect != 0U) ? LPSPI_CFGR1_SAMPLE_MASK : 0U);
+    base->IER = 0U;
+    base->CR = LPSPI_CR_RST_MASK;
+    base->CR = 0U;
+    base->DER = 0U;
+    base->CFGR1 = cfgr1;
+    base->FCR = 0U;
+    base->CCR = timing->ccr;
+    base->CCR1 = timing->ccr1;
+    base->CR = LPSPI_CR_MEN_MASK;
+    base->TCR = timing->tcr;
     S32_Barrier();
-    return ((IP_LPSPI_1->CR & LPSPI_CR_MEN_MASK) != 0U) &&
-           (IP_LPSPI_1->CCR1 == timing->ccr1) &&
-           ((IP_LPSPI_1->SR & (LPSPI_SR_REF_MASK | LPSPI_SR_TEF_MASK)) == 0U);
+    return ((base->CR & LPSPI_CR_MEN_MASK) != 0U) &&
+           (base->CFGR1 == cfgr1) && (base->CCR1 == timing->ccr1) &&
+           ((base->SR & (LPSPI_SR_REF_MASK | LPSPI_SR_TEF_MASK)) == 0U);
 }
 
-static bool OutputAvailable(uint32_t pad)
+static bool OutputAvailable(uint32_t pad, uint16_t alt)
 {
     return ((pad & SIUL2_MSCR_SMC_MASK) == 0U) &&
-           (((pad & SIUL2_MSCR_OBE_MASK) == 0U) || ((pad & SPI_PAD_MUX) == OUTPUT_ALT));
+           (((pad & SIUL2_MSCR_OBE_MASK) == 0U) || ((pad & SPI_PAD_MUX) == alt));
 }
 
 static bool ConnectPads(hal_spi_t *spi)
 {
-    spi->oldSck = IP_SIUL2->MSCR[SCK_PAD];
-    spi->oldSin = IP_SIUL2->MSCR[SIN_PAD];
-    spi->oldSout = IP_SIUL2->MSCR[SOUT_PAD];
-    spi->oldInput = IP_SIUL2->IMCR[SIN_INPUT];
-    IP_SIUL2->MSCR[SIN_PAD] = SIUL2_MSCR_IBE_MASK;
-    IP_SIUL2->IMCR[SIN_INPUT] = (spi->oldInput & ~SIUL2_IMCR_SSS_MASK) | SIUL2_IMCR_SSS(3U);
-    IP_SIUL2->MSCR[SOUT_PAD] = SIUL2_MSCR_OBE_MASK | OUTPUT_ALT;
-    IP_SIUL2->MSCR[SCK_PAD] = SIUL2_MSCR_OBE_MASK | OUTPUT_ALT;
+    const SpiRoute *const r = spi->route;
+    const bool feedback = r->sckSelect != 0U;
+    const uint32_t out = SIUL2_MSCR_OBE_MASK | r->outputAlt | (feedback ? SIUL2_MSCR_DSE_MASK : 0U);
+    const uint32_t clock = out | (feedback ? SIUL2_MSCR_IBE_MASK : 0U);
+    spi->oldSck = IP_SIUL2->MSCR[r->sck];
+    spi->oldSin = IP_SIUL2->MSCR[r->sin];
+    spi->oldSout = IP_SIUL2->MSCR[r->sout];
+    spi->oldInput = IP_SIUL2->IMCR[r->sinInput];
+    IP_SIUL2->MSCR[r->sin] = SIUL2_MSCR_IBE_MASK;
+    IP_SIUL2->IMCR[r->sinInput] = (spi->oldInput & ~SIUL2_IMCR_SSS_MASK) | SIUL2_IMCR_SSS(r->sinSelect);
+    if (feedback)
+    {
+        spi->oldClockInput = IP_SIUL2->IMCR[r->sckInput];
+        IP_SIUL2->IMCR[r->sckInput] = (spi->oldClockInput & ~SIUL2_IMCR_SSS_MASK) |
+                                    SIUL2_IMCR_SSS(r->sckSelect);
+    }
+    IP_SIUL2->MSCR[r->sout] = out;
+    IP_SIUL2->MSCR[r->sck] = clock;
     S32_Barrier();
-    return (IP_SIUL2->MSCR[SCK_PAD] == (SIUL2_MSCR_OBE_MASK | OUTPUT_ALT)) &&
-           (IP_SIUL2->MSCR[SOUT_PAD] == (SIUL2_MSCR_OBE_MASK | OUTPUT_ALT)) &&
-           (IP_SIUL2->MSCR[SIN_PAD] == SIUL2_MSCR_IBE_MASK) &&
-           ((IP_SIUL2->IMCR[SIN_INPUT] & SIUL2_IMCR_SSS_MASK) == SIUL2_IMCR_SSS(3U));
+    return (IP_SIUL2->MSCR[r->sck] == clock) && (IP_SIUL2->MSCR[r->sout] == out) &&
+           (IP_SIUL2->MSCR[r->sin] == SIUL2_MSCR_IBE_MASK) &&
+           ((IP_SIUL2->IMCR[r->sinInput] & SIUL2_IMCR_SSS_MASK) == SIUL2_IMCR_SSS(r->sinSelect)) &&
+           (!feedback || ((IP_SIUL2->IMCR[r->sckInput] & SIUL2_IMCR_SSS_MASK) == SIUL2_IMCR_SSS(r->sckSelect)));
 }
 
 static void RestorePads(const hal_spi_t *spi)
 {
-    IP_SIUL2->MSCR[SCK_PAD] = spi->oldSck;
-    IP_SIUL2->MSCR[SOUT_PAD] = spi->oldSout;
-    IP_SIUL2->IMCR[SIN_INPUT] = spi->oldInput;
-    IP_SIUL2->MSCR[SIN_PAD] = spi->oldSin;
+    const SpiRoute *const r = spi->route;
+    IP_SIUL2->MSCR[r->sck] = spi->oldSck;
+    IP_SIUL2->MSCR[r->sout] = spi->oldSout;
+    IP_SIUL2->IMCR[r->sinInput] = spi->oldInput;
+    IP_SIUL2->MSCR[r->sin] = spi->oldSin;
+    if (r->sckSelect != 0U) { IP_SIUL2->IMCR[r->sckInput] = spi->oldClockInput; }
     S32_Barrier();
 }
 
@@ -184,34 +226,38 @@ static hal_status_t Bind(hal_spi_t *spi, const hal_spi_config_t *cfg)
     return HAL_STATUS_BUSY;
 }
 
-static hal_status_t Open(hal_spi_t *spi, const hal_spi_config_t *cfg, const SpiTiming *timing)
+static hal_status_t Open(uint16_t instance, const hal_spi_config_t *cfg, const SpiTiming *timing)
 {
+    hal_spi_t *const spi = &S32_Spi[instance];
+    const SpiRoute *const route = &s_routes[instance];
+    LPSPI_Type *const base = route->base;
     if (spi->selected != NULL) { return HAL_STATUS_BUSY; }
-    if (!S32_SpiClockReady()) { return HAL_STATUS_NOT_READY; }
-    if (((IP_LPSPI_1->CR & LPSPI_CR_MEN_MASK) != 0U) || (IP_LPSPI_1->IER != 0U) ||
-        (IP_LPSPI_1->DER != 0U) || !OutputAvailable(IP_SIUL2->MSCR[SCK_PAD]) ||
-        !OutputAvailable(IP_SIUL2->MSCR[SOUT_PAD]) ||
-        ((IP_SIUL2->MSCR[SIN_PAD] & (SIUL2_MSCR_OBE_MASK | SIUL2_MSCR_SMC_MASK)) != 0U))
+    if (!S32_SpiClockReady(route)) { return HAL_STATUS_NOT_READY; }
+    if (((base->CR & LPSPI_CR_MEN_MASK) != 0U) || (base->IER != 0U) ||
+        (base->DER != 0U) || !OutputAvailable(IP_SIUL2->MSCR[route->sck], route->outputAlt) ||
+        !OutputAvailable(IP_SIUL2->MSCR[route->sout], route->outputAlt) ||
+        ((IP_SIUL2->MSCR[route->sin] & (SIUL2_MSCR_OBE_MASK | SIUL2_MSCR_SMC_MASK)) != 0U))
     {
         return HAL_STATUS_BUSY;
     }
-    if (!S32_TryEnableIrq(LPSPI1_IRQn, cfg->irq_priority, S32_Spi1_Irq))
+    if (!S32_TryEnableIrq(route->irq, cfg->irq_priority, route->isr))
     {
         return HAL_STATUS_NOT_READY;
     }
     const hal_status_t status = Bind(spi, cfg);
     if (status != HAL_STATUS_OK)
     {
-        S32_DisableIrq(LPSPI1_IRQn);
+        S32_DisableIrq(route->irq);
         return status;
     }
-    const bool programmed = S32_SpiProgram(timing);
+    spi->route = route;
+    const bool programmed = S32_SpiProgram(route, timing);
     if (!programmed || !ConnectPads(spi))
     {
         if (programmed) { RestorePads(spi); }
-        IP_LPSPI_1->CR = LPSPI_CR_RST_MASK;
-        IP_LPSPI_1->CR = 0U;
-        S32_DisableIrq(LPSPI1_IRQn);
+        base->CR = LPSPI_CR_RST_MASK;
+        base->CR = 0U;
+        S32_DisableIrq(route->irq);
         (void)hal_gpio_deinit(spi->selected->gpio);
         *spi = (hal_spi_t){0};
         return HAL_STATUS_ERROR;
@@ -227,15 +273,16 @@ hal_status_t hal_spi_init(uint16_t instance, const hal_spi_config_t *cfg, hal_sp
     {
         return HAL_STATUS_INVALID_PARAM;
     }
-    if (instance != 1U) { return HAL_STATUS_NOT_SUPPORTED; }
+    if (instance >= SPI_BUS_COUNT) { return HAL_STATUS_NOT_SUPPORTED; }
     SpiTiming timing;
-    hal_status_t status = ValidateBus(cfg);
+    const SpiRoute *const route = &s_routes[instance];
+    hal_status_t status = ValidateBus(route, cfg);
     if (status != HAL_STATUS_OK) { return status; }
-    status = MakeTiming(cfg, &timing);
+    status = MakeTiming(route, cfg, &timing);
     if (status != HAL_STATUS_OK) { return status; }
     const uint32_t key = S32_Lock();
-    status = Open(&S32_Spi1, cfg, &timing);
-    if (status == HAL_STATUS_OK) { *handle = &S32_Spi1; }
+    status = Open(instance, cfg, &timing);
+    if (status == HAL_STATUS_OK) { *handle = &S32_Spi[instance]; }
     S32_Unlock(key);
     return status;
 }
@@ -246,15 +293,17 @@ hal_status_t hal_spi_deinit(hal_spi_t *spi)
     const uint32_t key = S32_Lock();
     hal_status_t status = HAL_STATUS_OK;
     if (Spi_Busy(spi)) { status = HAL_STATUS_BUSY; }
-    else if (!S32_SpiClockReady()) { status = HAL_STATUS_NOT_READY; }
+    else if (!S32_SpiClockReady(spi->route)) { status = HAL_STATUS_NOT_READY; }
     else
     {
         if (!spi->releasing)
         {
-            IP_LPSPI_1->IER = 0U;
-            S32_DisableIrq(LPSPI1_IRQn);
-            IP_LPSPI_1->CR = LPSPI_CR_RST_MASK;
-            IP_LPSPI_1->CR = 0U;
+            const SpiRoute *const route = spi->route;
+            LPSPI_Type *const base = route->base;
+            base->IER = 0U;
+            S32_DisableIrq(route->irq);
+            base->CR = LPSPI_CR_RST_MASK;
+            base->CR = 0U;
             RestorePads(spi);
             spi->releasing = true;
         }
@@ -284,14 +333,15 @@ static hal_status_t Editable(const hal_spi_t *spi)
 static hal_status_t Apply(hal_spi_t *spi, const hal_spi_config_t *cfg, bool add)
 {
     SpiTiming timing;
-    const hal_status_t status = MakeTiming(cfg, &timing);
+    const SpiRoute *const route = spi->route;
+    const hal_status_t status = MakeTiming(route, cfg, &timing);
     if (status != HAL_STATUS_OK) { return status; }
-    if (!S32_SpiClockReady()) { return HAL_STATUS_NOT_READY; }
+    if (!S32_SpiClockReady(route)) { return HAL_STATUS_NOT_READY; }
     if (add) { return Bind(spi, cfg); }
     SpiSelect *cs = Find(spi, cfg->cs_pin);
     if ((cs == NULL) || (cs->activeHigh != cfg->cs_active_high)) { return HAL_STATUS_INVALID_PARAM; }
     if (((timing.ccr1 != spi->timing.ccr1) || (timing.tcr != spi->timing.tcr)) &&
-        !S32_SpiProgram(&timing))
+        !S32_SpiProgram(route, &timing))
     {
         spi->status.state = HAL_SPI_STATE_ERROR;
         spi->status.errors |= HAL_SPI_ERR_TRANSFER;

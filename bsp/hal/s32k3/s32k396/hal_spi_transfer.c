@@ -1,6 +1,6 @@
 /**
  * @file hal_spi_transfer.c
- * @brief LPSPI1 全双工中断收发。仅在持有片选期间向 TDR 送数据，不在 ISR 等待线路。
+ * @brief LPSPI0/1 全双工中断收发。仅在持有片选期间向 TDR 送数据，不在 ISR 等待线路。
  */
 #include "s32k396_spi.h"
 
@@ -30,7 +30,7 @@ static void Fill(hal_spi_t *spi)
 {
     while ((spi->queued < spi->length) && ((spi->queued - spi->status.transferred) < 3U))
     {
-        IP_LPSPI_1->TDR = (spi->tx == NULL) ? spi->config.dummy_data : spi->tx[spi->queued];
+        spi->route->base->TDR = (spi->tx == NULL) ? spi->config.dummy_data : spi->tx[spi->queued];
         ++spi->queued;
     }
 }
@@ -51,15 +51,15 @@ hal_status_t hal_spi_transfer_async(hal_spi_t *spi, const void *tx, void *rx, si
     hal_status_t result = HAL_STATUS_OK;
     if (Spi_Busy(spi)) { result = HAL_STATUS_BUSY; }
     else if ((spi->callback == NULL) || spi->releasing || (spi->status.state == HAL_SPI_STATE_ERROR) ||
-             !S32_SpiClockReady())
+             !S32_SpiClockReady(spi->route))
     {
         result = HAL_STATUS_NOT_READY;
     }
-    else if ((Errors(IP_LPSPI_1->SR) != 0U) || ((IP_LPSPI_1->CR & LPSPI_CR_MEN_MASK) == 0U) ||
-             ((IP_LPSPI_1->FSR & LPSPI_FSR_RXCOUNT_MASK) != 0U) || !DriveCs(spi, true))
+    else if ((Errors(spi->route->base->SR) != 0U) || ((spi->route->base->CR & LPSPI_CR_MEN_MASK) == 0U) ||
+             ((spi->route->base->FSR & LPSPI_FSR_RXCOUNT_MASK) != 0U) || !DriveCs(spi, true))
     {
         spi->status = (hal_spi_status_t){ .state = HAL_SPI_STATE_ERROR,
-            .errors = Errors(IP_LPSPI_1->SR) | HAL_SPI_ERR_TRANSFER };
+            .errors = Errors(spi->route->base->SR) | HAL_SPI_ERR_TRANSFER };
         result = HAL_STATUS_ERROR;
     }
     else
@@ -69,9 +69,9 @@ hal_status_t hal_spi_transfer_async(hal_spi_t *spi, const void *tx, void *rx, si
         spi->rx = rx;
         spi->length = length;
         spi->queued = 0U;
-        IP_LPSPI_1->SR = SPI_END_FLAGS;
+        spi->route->base->SR = SPI_END_FLAGS;
         Fill(spi);
-        IP_LPSPI_1->IER = SPI_ERROR_IRQS | LPSPI_IER_RDIE_MASK;
+        spi->route->base->IER = SPI_ERROR_IRQS | LPSPI_IER_RDIE_MASK;
         S32_Barrier();
     }
     S32_Unlock(key);
@@ -87,18 +87,18 @@ hal_status_t hal_spi_get_status(const hal_spi_t *spi, hal_spi_status_t *status)
     return HAL_STATUS_OK;
 }
 
-static void Stop(void)
+static void Stop(const hal_spi_t *spi)
 {
-    IP_LPSPI_1->IER = 0U;
-    IP_LPSPI_1->CR = LPSPI_CR_RST_MASK;
-    IP_LPSPI_1->CR = 0U;
+    spi->route->base->IER = 0U;
+    spi->route->base->CR = LPSPI_CR_RST_MASK;
+    spi->route->base->CR = 0U;
     S32_Barrier();
 }
 
 static void Finish(hal_spi_t *spi, uint32_t errors)
 {
-    IP_LPSPI_1->IER = 0U;
-    if (errors != 0U) { Stop(); }
+    spi->route->base->IER = 0U;
+    if (errors != 0U) { Stop(spi); }
     if (!DriveCs(spi, false)) { errors |= HAL_SPI_ERR_TRANSFER; }
     spi->tx = NULL;
     spi->rx = NULL;
@@ -113,17 +113,16 @@ static void Finish(hal_spi_t *spi, uint32_t errors)
     spi->notifying = false;
 }
 
-void S32_Spi1_Irq(void)
+void S32_SpiInterrupt(hal_spi_t *spi)
 {
-    hal_spi_t *spi = &S32_Spi1;
     if (spi->status.state != HAL_SPI_STATE_BUSY) { return; }
-    const uint32_t sr = IP_LPSPI_1->SR;
+    const uint32_t sr = spi->route->base->SR;
     if (Errors(sr) != 0U)
     {
         Finish(spi, Errors(sr));
         return;
     }
-    const size_t count = (IP_LPSPI_1->FSR & LPSPI_FSR_RXCOUNT_MASK) >> LPSPI_FSR_RXCOUNT_SHIFT;
+    const size_t count = (spi->route->base->FSR & LPSPI_FSR_RXCOUNT_MASK) >> LPSPI_FSR_RXCOUNT_SHIFT;
     if (count > (spi->queued - spi->status.transferred))
     {
         Finish(spi, HAL_SPI_ERR_OVERRUN);
@@ -131,7 +130,7 @@ void S32_Spi1_Irq(void)
     }
     for (size_t i = 0U; i < count; ++i)
     {
-        const uint8_t value = (uint8_t)IP_LPSPI_1->RDR;
+        const uint8_t value = (uint8_t)spi->route->base->RDR;
         if (spi->rx != NULL) { spi->rx[spi->status.transferred] = value; }
         ++spi->status.transferred;
     }
@@ -143,11 +142,11 @@ void S32_Spi1_Irq(void)
 
     /* 最后一个 RDR 可早于最后的 SCK 边沿。清掉前一帧的 TCF 后再检查 MBF，
      * 让检查与开中断之间到达的新 TCF 保持待决。 */
-    IP_LPSPI_1->SR = SPI_END_FLAGS;
-    const uint32_t last = IP_LPSPI_1->SR;
+    spi->route->base->SR = SPI_END_FLAGS;
+    const uint32_t last = spi->route->base->SR;
     if ((Errors(last) == 0U) && ((last & LPSPI_SR_MBF_MASK) != 0U))
     {
-        IP_LPSPI_1->IER = SPI_ERROR_IRQS | LPSPI_IER_TCIE_MASK;
+        spi->route->base->IER = SPI_ERROR_IRQS | LPSPI_IER_TCIE_MASK;
         S32_Barrier();
         return;
     }
@@ -161,12 +160,12 @@ static hal_status_t Cancel(hal_spi_t *spi, bool reset)
     hal_status_t result = HAL_STATUS_OK;
     if (spi->notifying) { result = HAL_STATUS_BUSY; }
     else if (spi->releasing || (!reset && !Spi_Busy(spi))) { result = HAL_STATUS_NOT_READY; }
-    else if (!S32_SpiClockReady()) { result = HAL_STATUS_ERROR; }
+    else if (!S32_SpiClockReady(spi->route)) { result = HAL_STATUS_ERROR; }
     else
     {
-        spi->status.errors |= Errors(IP_LPSPI_1->SR);
-        Stop();
-        if (!DriveCs(spi, false) || !S32_SpiProgram(&spi->timing))
+        spi->status.errors |= Errors(spi->route->base->SR);
+        Stop(spi);
+        if (!DriveCs(spi, false) || !S32_SpiProgram(spi->route, &spi->timing))
         {
             spi->status.errors |= HAL_SPI_ERR_TRANSFER;
             spi->status.state = HAL_SPI_STATE_ERROR_PENDING;

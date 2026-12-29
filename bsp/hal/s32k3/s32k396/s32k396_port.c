@@ -27,7 +27,7 @@ typedef struct
 static IrqSlot s_irqs[] = {
     { .irq = SIUL_0_IRQn }, { .irq = SIUL_1_IRQn },
     { .irq = SIUL_2_IRQn }, { .irq = SIUL_3_IRQn },
-    { .irq = LPSPI1_IRQn },
+    { .irq = LPSPI0_IRQn }, { .irq = LPSPI1_IRQn },
     { .irq = LPUART0_IRQn, .entry = S32_Uart0_Irq },
     { .irq = LPUART1_IRQn, .entry = S32_Uart1_Irq },
     { .irq = LPUART2_IRQn, .entry = S32_Uart2_Irq },
@@ -173,7 +173,8 @@ static void DisableSlot(IrqSlot *slot)
 bool S32_TryEnableIrq(uint32_t irq, uint8_t priority, void (*entry)(void))
 {
     if ((entry == NULL) || !S32_ValidPriority(priority) ||
-        ((irq != LPSPI1_IRQn) && ((irq < SIUL_0_IRQn) || (irq > SIUL_3_IRQn))))
+        ((irq != LPSPI0_IRQn) && (irq != LPSPI1_IRQn) &&
+         ((irq < SIUL_0_IRQn) || (irq > SIUL_3_IRQn))))
     {
         return false;
     }
@@ -197,8 +198,8 @@ bool S32_IsBusPin(uint16_t port, uint16_t pin)
             return pin <= 1U;
         case 2U: /* LPUART3 */
             return (pin == 19U) || (pin == 20U);
-        case 3U: /* LPUART1，LPUART2 */
-            return (pin <= 1U) || (pin == 7U) || (pin == 8U);
+        case 3U: /* LPUART1，LPUART2，LPSPI0 */
+            return (pin <= 1U) || (pin == 7U) || (pin == 8U) || ((pin >= 10U) && (pin <= 12U));
         default:
             return false;
     }

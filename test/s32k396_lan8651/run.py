@@ -19,14 +19,17 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "s32k396_uart"))
 from emu import call, r8, r32, run_irq, symbols, uc, w8, w16, w32
 
 # Independent addresses from S32K39_LPSPI.h and S32K39_SIUL2.h.
-SPI, SIUL = 0x4035C000, 0x40290000
+SPI, SIUL = 0x40358000, 0x40290000
 CR, SR, IER = SPI + 0x10, SPI + 0x14, SPI + 0x18
+CFGR1, CCR, CCR1 = SPI + 0x24, SPI + 0x40, SPI + 0x44
 FSR, TCR, TDR, RDR = SPI + 0x5C, SPI + 0x60, SPI + 0x64, SPI + 0x74
 DISR, DIRER, RISE, FALL = SIUL + 0x10, SIUL + 0x18, SIUL + 0x28, SIUL + 0x30
 CS, RESET, INT = SIUL + 0x1316, SIUL + 0x1315, SIUL + 0x152C
 MSCR, IMCR = SIUL + 0x240, SIUL + 0xA40
+SIN, SCK, SOUT = (MSCR + 4 * pad for pad in (106, 107, 108))
+SCK_IN, SIN_IN = IMCR + 4 * 229, IMCR + 4 * 230
 MBF, TCF, REF, TEF, RDF = 1 << 24, 0x400, 0x1000, 0x800, 2
-SPI_IRQ, GPIO_IRQ = 166, 56
+SPI_IRQ, GPIO_IRQ = 165, 56
 OK, ERROR, BUSY, TIMEOUT, INVALID, NOT_READY, UNSUPPORTED = 0, 1, 2, 3, 4, 6, 7
 TX, RX, OUT = 0x20470000, 0x20471000, 0x20472000  # simulator scratch
 
@@ -37,6 +40,19 @@ def enabled(irq):
 
 def vector(irq):
     return 0x20000000 + 4 * (irq + 16)
+
+
+def reject_old_bus(cpu, access, addr, size, value, data):
+    raise AssertionError(f"Unexpected write to LPSPI1 or its routing at {addr:#010x}")
+
+
+def check_spi():
+    assert r32(CR) & 1 and r32(CFGR1) == 3  # Master, delayed SCK input sample
+    assert r32(TCR) == 7  # Mode 0, 8-bit MSB first, prescaler 1
+    assert r32(CCR) == 0x03030000 and r32(CCR1) == 0x02010101
+    assert (r32(SIN), r32(SCK), r32(SOUT)) == (0x00080000, 0x00280106, 0x00200106)
+    assert (r32(SCK_IN), r32(SIN_IN)) == (5, 4)
+    assert enabled(SPI_IRQ) and not enabled(166)
 
 
 class Peripherals:
@@ -95,6 +111,10 @@ class Peripherals:
 
 
 dev = Peripherals()
+for base, end in ((0x4035C000, 0x4035FFFF), (MSCR + 4 * 18, MSCR + 4 * 21 - 1),
+                  (IMCR + 4 * 238, IMCR + 4 * 240 - 1), (vector(166), vector(166) + 3),
+                  (0xE000E400 + 166, 0xE000E400 + 166)):
+    uc.hook_add(UC_HOOK_MEM_WRITE, reject_old_bus, begin=base, end=end)
 for base, end in ((SPI, SPI + 0x77), (DISR, DISR + 3), (CS, CS)):
     uc.hook_add(UC_HOOK_MEM_READ | UC_HOOK_MEM_WRITE, dev.mmio, begin=base, end=end)
 
@@ -118,15 +138,22 @@ print("PASS: raw reset flags and MC_ME functional reset request")
 # Missing gate, unrouted interrupt and an occupied pad must leave a retryable bus.
 gate = 0x402DC318
 w32(MSCR + 22 * 4, 9)  # PTA22 reset mux on the 176-pin package
-w32(gate, r32(gate) & ~(1 << 23))
+saved = {SIN: 0x4000, SCK: 0x0800, SOUT: 0x2000, SCK_IN: 3, SIN_IN: 1}
+for addr, value in saved.items():
+    w32(addr, value)
+w32(gate, r32(gate) & ~(1 << 22))
 assert call("probe_init") == NOT_READY
-w32(gate, r32(gate) | 1 << 23)
+# The former LPSPI1 clock and interrupt route remain unavailable.
+w32(gate, (r32(gate) | (1 << 22)) & ~(1 << 23))
+w16(0x40260880 + 2 * 166, 0)
 w16(0x40260880 + 2 * SPI_IRQ, 0)
 assert call("probe_init") == NOT_READY
 w16(0x40260880 + 2 * SPI_IRQ, 1)
-w32(MSCR + 19 * 4, 0x200005)
-assert call("probe_init") == BUSY and r32(MSCR + 19 * 4) == 0x200005
-w32(MSCR + 19 * 4, 0)
+for pad in (SCK, SIN, SOUT):
+    w32(pad, 0x200005)
+    assert call("probe_init") == BUSY and r32(pad) == 0x200005
+    w32(pad, saved[pad])
+    assert all(r32(addr) == value for addr, value in saved.items())
 assert not enabled(SPI_IRQ) and not dev.cs
 for irq in (SPI_IRQ, GPIO_IRQ):
     w32(vector(irq), 0x401001)
@@ -140,18 +167,23 @@ for irq in (SPI_IRQ, GPIO_IRQ):
     assert enabled(irq) and r8(0xE000E400 + irq) == 0x60
     assert r32(vector(irq)) & 1 and r32(vector(irq)) != 0x401001
 
-for pad in (18, 19):
-    assert r32(MSCR + 4 * pad) & 0x20000F == 0x200004
-assert r32(MSCR + 4 * 20) & 0x280000 == 0x80000 and r32(IMCR + 4 * 239) == 3
+check_spi()
 assert all(r32(MSCR + 4 * pad) & 0x20000F == 0x200000 for pad in (21, 22))
 assert r8(CS) == r8(RESET) == 1
-assert r32(SPI + 0x24) & 1 and r32(TCR) & 0xC0800FFF == 7
 assert call("Spi_GetBaudrate", 0, OUT) == OK
-ccr1 = r32(SPI + 0x44)
+ccr1 = r32(CCR1)
 divider = ((ccr1 & 255) + ((ccr1 >> 8) & 255) + 2) << ((r32(TCR) >> 27) & 7)
-assert r32(OUT) == 40_000_000 // divider == 5_000_000
-assert call("Spi_SetBaudrate", 0, 5_000_001) == UNSUPPORTED
-print("PASS: board binding, clock/IRQ/pad conflicts, mode 0, 8-bit MSB-first,", r32(OUT), "Hz")
+assert divider == 4 and r32(OUT) == 80_000_000 // divider == 20_000_000
+assert call("Spi_SetBaudrate", 0, 20_000_001) == UNSUPPORTED
+for limit, actual, expected_ccr1 in ((5_000_000, 5_000_000, 0x0E070707),
+                                     (15_000_000, 13_333_333, 0x04020202),
+                                     (20_000_000, 20_000_000, 0x02010101)):
+    assert call("Spi_SetBaudrate", 0, limit) == OK
+    assert call("Spi_GetBaudrate", 0, OUT) == OK and r32(OUT) == actual
+    assert r32(CFGR1) == 3 and r32(CCR1) == expected_ccr1
+    print(f"PASS: LPSPI0 limit {limit} Hz, actual {actual} Hz")
+check_spi()
+print("PASS: LPSPI0, clock/IRQ/pad conflicts, delayed SCK sample, mode 0, 8-bit MSB-first,", r32(OUT), "Hz")
 
 assert r32(MSCR + 4 * 47) & 0x282800 == 0x82800 and r32(IMCR + 4 * 45) == 1
 assert r32(FALL) == r32(DIRER) == 1 << 29 and not r32(RISE)
@@ -219,14 +251,17 @@ for fault in (REF, TEF):
     assert call("Spi_Wait", 0, 0, OUT) == ERROR and r32(OUT) == 0
     assert r8(CS) == 1 and not r32(IER) and not dev.tx
 exchange(12)
+check_spi()
 assert call("Spi_GetStats", 0, OUT) == OK
 assert [r32(OUT + i * 4) for i in range(5)] == [5, 2, 2, 1, 639]
 print("PASS: sync/async timeout, partial RX, abort, late IRQ, RX/TX error recovery and stats")
 
 assert call("Gpio_DeinitHardware", 1) == call("Gpio_DeinitHardware", 0) == OK
 assert call("Spi_DeinitHardware", 0) == OK
-assert r32(MSCR + 4 * 22) == 9 and not r32(IMCR + 4 * 45) and not r32(IMCR + 4 * 239)
-assert all(not r32(MSCR + 4 * pad) for pad in (18, 19, 20, 21, 47))
+assert not r32(CR) and not r32(IER) and not enabled(166)
+assert all(r32(addr) == value for addr, value in saved.items())
+assert r32(MSCR + 4 * 22) == 9 and not r32(IMCR + 4 * 45)
+assert all(not r32(MSCR + 4 * pad) for pad in (21, 47))
 for irq in (SPI_IRQ, GPIO_IRQ):
     assert not enabled(irq) and r32(vector(irq)) == 0x401001 and r8(0xE000E400 + irq) == 0x80
 print("PASS: release restores vectors, priorities and saved pad state")

@@ -21,7 +21,7 @@ bool S32_ValidPriority(uint8_t priority);
 bool S32_UartReady(uint16_t instance);
 bool S32_DmaReady(uint8_t physical);
 
-/** 调用者持锁。仅接管尚未占用的 LPSPI1 与 SIUL2 分组向量。 */
+/** 调用者持锁。仅接管尚未占用的 LPSPI0/1 与 SIUL2 分组向量。 */
 bool S32_TryEnableIrq(uint32_t irq, uint8_t priority, void (*entry)(void));
 /** 由固定总线路由占用的引脚不能作为独立 GPIO。软件片选由 GPIO 管理。 */
 bool S32_IsBusPin(uint16_t port, uint16_t pin);

@@ -83,7 +83,7 @@ try {
     if ((Test-Path "$root\TEST") -or (Test-Path "$root\SR5E1E3")) { throw 'Expected only S32K396 to be cloned.' }
     Invoke-Fixture 'setup.ps1' @('BOARD=S32K396','-Offline')
     if (Test-Path "$root\Toolchain") { throw 'S32K396 setup must skip toolchain installation.' }
-    Invoke-Fixture 'build.ps1' @('BOARD=S32K396') 'No toolchain configured'
+    Invoke-Fixture 'build.ps1' @('BOARD=S32K396') 'Missing S32K396 SDK'
     Invoke-Fixture 'flash.ps1' @('BOARD=S32K396','-WhatIf') 'No toolchain configured'
 
     $local = @('BOARD=SR5E1E3', '-PackageDirectory', $root)

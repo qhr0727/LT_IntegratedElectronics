@@ -7,6 +7,8 @@
 #include "s32k396_internal.h"
 #include "s32k396_can_platform.h"
 #include <stddef.h>
+#include "hal_platform.h"
+#include "S32K39_MC_RGM.h"
 #include "S32K39_MC_ME.h"
 #include "S32K39_MSCM.h"
 #include "S32K39_NVIC.h"
@@ -23,6 +25,9 @@ typedef struct
 } IrqSlot;
 
 static IrqSlot s_irqs[] = {
+    { .irq = SIUL_0_IRQn }, { .irq = SIUL_1_IRQn },
+    { .irq = SIUL_2_IRQn }, { .irq = SIUL_3_IRQn },
+    { .irq = LPSPI1_IRQn },
     { .irq = LPUART0_IRQn, .entry = S32_Uart0_Irq },
     { .irq = LPUART1_IRQn, .entry = S32_Uart1_Irq },
     { .irq = LPUART2_IRQn, .entry = S32_Uart2_Irq },
@@ -165,6 +170,40 @@ static void DisableSlot(IrqSlot *slot)
     S32_Barrier();
 }
 
+bool S32_TryEnableIrq(uint32_t irq, uint8_t priority, void (*entry)(void))
+{
+    if ((entry == NULL) || !S32_ValidPriority(priority) ||
+        ((irq != LPSPI1_IRQn) && ((irq < SIUL_0_IRQn) || (irq > SIUL_3_IRQn))))
+    {
+        return false;
+    }
+    IrqSlot *slot = Slot(irq);
+    if ((slot == NULL) || slot->active || !SlotReady(slot))
+    {
+        return false;
+    }
+    slot->entry = entry;
+    EnableSlot(slot, priority);
+    return true;
+}
+
+bool S32_IsBusPin(uint16_t port, uint16_t pin)
+{
+    switch (port)
+    {
+        case 0U: /* CAN0，LPSPI1 */
+            return (pin == 6U) || (pin == 7U) || ((pin >= 18U) && (pin <= 20U));
+        case 1U: /* LPUART0 */
+            return pin <= 1U;
+        case 2U: /* LPUART3 */
+            return (pin == 19U) || (pin == 20U);
+        case 3U: /* LPUART1，LPUART2 */
+            return (pin <= 1U) || (pin == 7U) || (pin == 8U);
+        default:
+            return false;
+    }
+}
+
 void S32_EnableIrq(uint32_t irq, uint8_t priority)
 {
     EnableSlot(Slot(irq), priority);
@@ -240,4 +279,29 @@ bool S32_TimeReady(void)
 uint32_t S32_NowUs(void)
 {
     return IP_STM_0->CNT;
+}
+
+hal_status_t hal_platform_get_reset_flags(hal_platform_reset_flags_t *flags)
+{
+    if (flags == NULL)
+    {
+        return HAL_STATUS_INVALID_PARAM;
+    }
+    flags->functional = IP_MC_RGM->FES;
+    flags->destructive = IP_MC_RGM->DES;
+    return HAL_STATUS_OK;
+}
+
+hal_status_t hal_platform_reset(void)
+{
+    /* 按 MC_ME 功能复位序列写入模式更新请求与连续的控制键。 */
+    const uint32_t key = S32_Lock();
+    S32_Barrier();
+    IP_MC_ME->MODE_CONF = MC_ME_MODE_CONF_FUNC_RST_MASK;
+    IP_MC_ME->MODE_UPD = MC_ME_MODE_UPD_MODE_UPD_MASK;
+    IP_MC_ME->CTL_KEY = MC_ME_CTL_KEY_KEY(0x5AF0U);
+    IP_MC_ME->CTL_KEY = MC_ME_CTL_KEY_KEY(0xA50FU);
+    S32_Barrier();
+    S32_Unlock(key);
+    return HAL_STATUS_OK;
 }

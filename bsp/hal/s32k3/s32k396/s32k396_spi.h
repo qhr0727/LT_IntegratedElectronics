@@ -1,0 +1,65 @@
+/**
+ * @file s32k396_spi.h
+ * @brief LPSPI1 中断收发与配置共用的私有状态。
+ */
+#ifndef BSP_S32K396_SPI_H
+#define BSP_S32K396_SPI_H
+
+#include "hal_spi.h"
+#include "hal_gpio.h"
+#include "s32k396_internal.h"
+#include "S32K39_LPSPI.h"
+
+enum { SPI_DEVICE_COUNT = 4, SPI_MAX_BYTES = UINT16_MAX };
+
+typedef struct
+{
+    hal_gpio_t *gpio;
+    hal_pin_t pin;
+    bool activeHigh;
+} SpiSelect;
+
+typedef struct
+{
+    uint32_t ccr;
+    uint32_t ccr1;
+    uint32_t tcr;
+    uint32_t actualHz;
+} SpiTiming;
+
+struct hal_spi
+{
+    hal_spi_config_t config;
+    SpiTiming timing;
+    SpiSelect devices[SPI_DEVICE_COUNT];
+    SpiSelect *selected;
+    uint32_t oldSck, oldSin, oldSout, oldInput;
+    hal_spi_callback_t callback;
+    void *context;
+    hal_spi_status_t status;
+    const uint8_t *tx;
+    uint8_t *rx;
+    size_t queued;
+    size_t length;
+    bool notifying;
+    bool releasing;
+};
+
+extern hal_spi_t S32_Spi1;
+
+static inline bool Spi_Valid(const hal_spi_t *spi)
+{
+    return (spi == &S32_Spi1) && (spi->selected != NULL);
+}
+
+static inline bool Spi_Busy(const hal_spi_t *spi)
+{
+    return spi->notifying || (spi->status.state == HAL_SPI_STATE_BUSY) ||
+           (spi->status.state == HAL_SPI_STATE_ERROR_PENDING);
+}
+
+bool S32_SpiClockReady(void);
+bool S32_SpiProgram(const SpiTiming *timing);
+void S32_Spi1_Irq(void);
+
+#endif /* BSP_S32K396_SPI_H */

@@ -47,7 +47,7 @@ Set-Location LT_IntegratedElectronics
 
 `setup.ps1` 按 [单板清单](submodule.json) 选择单板。有工具链配置时先安装依赖，再同步代码。没有配置时跳过安装，只同步代码。例如，在主仓根目录运行 `.\setup.ps1 BOARD=S32K396` 即可下载或更新 `S32K396/`。加 `-Offline` 可仅检查本地源码。
 
-已安装 Make 时，也可以用 `make download BOARD=S32K396` 只同步代码。此命令对所有单板都跳过工具链安装。`build.ps1` 和 `flash.ps1` 仍要求单板配置工具链，目前仅支持 SR5E1E3。
+已安装 Make 时，也可以用 `make download BOARD=S32K396` 只同步代码。此命令对所有单板都跳过工具链安装。S32K396 使用本机 CMake、Ninja 和 Arm GCC。执行 `.\build.ps1 BOARD=S32K396` 可构建 [S32K396 LAN8651 固件](docs/S32K396_LAN8651.md)。`flash.ps1` 目前仅支持 SR5E1E3。
 
 为新板添加依赖时，在 [工具清单](tools/toolchain.json) 的 `boards` 下按板名列出包名，首项为 `coreutils`。各板可复用同一个包，独有的工具在 `packages` 中登记 ZIP 主文件名、SHA-256 及关键文件列表 `files`。新工具包还需加入打包脚本并上传到对应 Release。
 
@@ -56,7 +56,7 @@ SR5E1E3 统一编译 LAN8651 网络应用和片内 Flash。[src/main.c](src/main
 | BOARD | 本地目录 | 说明 |
 | --- | --- | --- |
 | `SR5E1E3` | `SR5E1E3/` | 默认产物为 `build/sr5e1/Config/core1/Debug/fireware.elf`，路径相对单板目录 |
-| `S32K396` | `S32K396/` | 远端仓库名为 `S32K369_code.git`，初始化时只同步代码 |
+| `S32K396` | `S32K396/` | 远端仓库名为 `S32K369_code.git`，初始化只同步代码，构建产物在 `build/s32k396/` |
 
 ST 工程默认使用单板仓内的 `SDK/ZFEVB_SR5E1E3/`。DMA1 和 DMA2 的中断归属分别由这份 SDK 与父仓 HAL 处理，详见 [单板移植指南](SR5E1E3/PORTING.md)。
 

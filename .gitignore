@@ -1,3 +1,5 @@
 SR5E1E3/
-S32K396/
+/S32K396/
 Toolchain/
+/build/s32k396/
+/tmp/**/s32k396/*.obj

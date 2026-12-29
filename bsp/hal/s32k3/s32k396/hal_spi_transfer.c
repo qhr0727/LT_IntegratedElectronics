@@ -16,6 +16,23 @@ static bool DriveCs(const hal_spi_t *spi, bool asserted)
     return result == HAL_STATUS_OK;
 }
 
+/* GPIO 片选独立于硬件 PCS。仅在首字节入 FIFO 前等待，ISR 续传不等待。
+ * STM0 每微秒计数一次，多跨一个刻度覆盖起始相位。计数停滞时释放片选并报错。 */
+static bool AssertCs(const hal_spi_t *spi)
+{
+    if (!DriveCs(spi, true)) { return false; }
+    const uint32_t setup = spi->route->csSetupUs;
+    if (setup == 0U) { return true; }
+
+    const uint32_t start = S32_NowUs();
+    for (uint32_t polls = 0U; polls < 128U; ++polls)
+    {
+        if ((S32_NowUs() - start) > setup) { return true; }
+    }
+    (void)DriveCs(spi, false);
+    return false;
+}
+
 static uint32_t Errors(uint32_t sr)
 {
     uint32_t errors = 0U;
@@ -51,12 +68,12 @@ hal_status_t hal_spi_transfer_async(hal_spi_t *spi, const void *tx, void *rx, si
     hal_status_t result = HAL_STATUS_OK;
     if (Spi_Busy(spi)) { result = HAL_STATUS_BUSY; }
     else if ((spi->callback == NULL) || spi->releasing || (spi->status.state == HAL_SPI_STATE_ERROR) ||
-             !S32_SpiClockReady(spi->route))
+             !S32_SpiClockReady(spi->route) || ((spi->route->csSetupUs != 0U) && !S32_TimeReady()))
     {
         result = HAL_STATUS_NOT_READY;
     }
     else if ((Errors(spi->route->base->SR) != 0U) || ((spi->route->base->CR & LPSPI_CR_MEN_MASK) == 0U) ||
-             ((spi->route->base->FSR & LPSPI_FSR_RXCOUNT_MASK) != 0U) || !DriveCs(spi, true))
+             ((spi->route->base->FSR & LPSPI_FSR_RXCOUNT_MASK) != 0U) || !AssertCs(spi))
     {
         spi->status = (hal_spi_status_t){ .state = HAL_SPI_STATE_ERROR,
             .errors = Errors(spi->route->base->SR) | HAL_SPI_ERR_TRANSFER };

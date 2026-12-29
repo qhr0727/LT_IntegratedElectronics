@@ -20,6 +20,7 @@ from emu import call, r8, r32, run_irq, symbols, uc, w8, w16, w32
 
 # Independent addresses from S32K39_LPSPI.h and S32K39_SIUL2.h.
 SPI, SIUL = 0x40358000, 0x40290000
+STM_CR, STM_CNT = 0x40274000, 0x40274004
 CR, SR, IER = SPI + 0x10, SPI + 0x14, SPI + 0x18
 CFGR1, CCR, CCR1 = SPI + 0x24, SPI + 0x40, SPI + 0x44
 FSR, TCR, TDR, RDR = SPI + 0x5C, SPI + 0x60, SPI + 0x64, SPI + 0x74
@@ -60,6 +61,7 @@ class Peripherals:
     def __init__(self):
         self.pending = 0
         self.cs = []
+        self.cs_start = None
         self.tx = deque()
         self.rx = deque()
         self.flags = 0
@@ -84,6 +86,7 @@ class Peripherals:
         elif addr == CS:
             assert size == 1
             self.cs.append(value)
+            self.cs_start = r32(STM_CNT) if not value else None
         elif addr == CR and value & 2:
             self.tx.clear()
             self.rx.clear()
@@ -91,6 +94,10 @@ class Peripherals:
             cpu.mem_write(IER, bytes(0x78 - 0x18))
         elif addr == TDR:
             assert r32(CR) & 1 and r8(CS) == 0 and len(self.tx) < 4
+            if self.cs_start is not None:
+                # The STM model increments once per read. Start sample + two ticks.
+                assert ((r32(STM_CNT) - self.cs_start) & 0xFFFFFFFF) >= 3
+                self.cs_start = None
             self.tx.append(value & 255)
             self.flags |= MBF
 
@@ -255,6 +262,26 @@ check_spi()
 assert call("Spi_GetStats", 0, OUT) == OK
 assert [r32(OUT + i * 4) for i in range(5)] == [5, 2, 2, 1, 639]
 print("PASS: sync/async timeout, partial RX, abort, late IRQ, RX/TX error recovery and stats")
+
+# Reject a disabled timer before driving CS. A stuck counter must never start SCK.
+saved_cr = r32(STM_CR)
+dev.cs.clear()
+w32(STM_CR, 0)
+assert call("Spi_TransferAsync", 0, TX, RX, 12) == NOT_READY
+assert not dev.cs and not dev.tx and r8(CS) == 1
+w32(STM_CR, saved_cr)
+frozen = uc.hook_add(UC_HOOK_MEM_READ, lambda *args: w32(STM_CNT, 17),
+                     begin=STM_CNT, end=STM_CNT + 3)
+assert call("Spi_TransferAsync", 0, TX, RX, 12) == ERROR
+uc.hook_del(frozen)
+assert dev.cs[:2] == [0, 1] and not dev.tx and not r32(IER) and r8(CS) == 1
+w32(STM_CNT, 0xFFFFFFFE)
+exchange(12)
+assert r32(STM_CNT) < 0x100
+assert call("Spi_GetStats", 0, OUT) == OK
+# One frozen-counter error and one completed 12-byte transfer. NOT_READY does not count.
+assert [r32(OUT + i * 4) for i in range(5)] == [6, 3, 2, 1, 651]
+print("PASS: CS setup before first TDR, disabled/frozen STM0, wraparound and recovery")
 
 assert call("Gpio_DeinitHardware", 1) == call("Gpio_DeinitHardware", 0) == OK
 assert call("Spi_DeinitHardware", 0) == OK

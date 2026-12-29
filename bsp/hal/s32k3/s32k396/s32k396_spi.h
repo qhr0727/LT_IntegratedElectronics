@@ -35,6 +35,7 @@ typedef struct
     uint16_t sck, sin, sout;
     uint16_t sinInput, sinSelect, outputAlt;
     uint16_t sckInput, sckSelect;
+    uint8_t csSetupUs;  /* 软件片选至首个时钟的最小建立时间，0 表示不额外等待。 */
 } SpiRoute;
 
 struct hal_spi

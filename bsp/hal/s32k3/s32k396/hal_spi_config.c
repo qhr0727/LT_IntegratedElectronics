@@ -27,7 +27,8 @@ static const SpiRoute s_routes[SPI_BUS_COUNT] = {
         .base = IP_LPSPI_0, .clockHz = S32K396_AIPS_PLAT_HZ, .maxHz = 20000000U,
         .gate = MC_ME_PRTN1_COFB2_STAT_BLOCK86_MASK, .irq = LPSPI0_IRQn, .isr = Spi0Irq,
         .sck = 107U, .sin = 106U, .sout = 108U, .outputAlt = 6U,
-        .sinInput = 230U, .sinSelect = 4U, .sckInput = 229U, .sckSelect = 5U
+        .sinInput = 230U, .sinSelect = 4U, .sckInput = 229U, .sckSelect = 5U,
+        .csSetupUs = 1U  /* Empty 板 LPSPI0 接 LAN8651，片选由 GPIO 驱动。 */
     },
     {
         .base = IP_LPSPI_1, .clockHz = S32K396_AIPS_SLOW_HZ, .maxHz = 10000000U,

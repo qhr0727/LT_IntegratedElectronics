@@ -1,15 +1,49 @@
 #include "sr5e1_uart.h"
 #include "sr5e1_internal.h"
 
-#define UART3_AF 7U
+#define UART_AF 7U
 #define PIN_UNUSED(port_, pin_) (((port_) == UINT16_MAX) && ((pin_) == UINT16_MAX))
 #define DATA_MASK(v_) (1UL << (uint32_t)(v_))
 
-hal_uart_t SR5E1_UART3;
+typedef struct
+{
+    volatile UART_TypeDef *regs;
+    int32_t irq;
+    void (*handler)(void);
+    hal_pin_t tx, rx;
+    uint8_t tx_request, rx_request;
+} UartRoute;
+
+/* SR5E1E3 AF7 路由和 DMAMUX1 请求。物理实例从 1 开始，与 APP 通道无关。 */
+static const UartRoute s_routes[] = {
+    { UART1, UART1_IRQn, VectorD4, {5U, 3U},  {5U, 2U}, 25U, 24U },
+    { UART2, UART2_IRQn, VectorD8, {0U, 7U},  {0U, 6U}, 27U, 26U },
+    { UART3, UART3_IRQn, VectorDC, {4U, 10U}, {4U, 9U}, 29U, 28U }
+};
+#define UART_COUNT (sizeof(s_routes) / sizeof(s_routes[0]))
+static hal_uart_t s_uarts[UART_COUNT];
+
+void VectorD4(void) { SR5E1_UartIrq(&s_uarts[0]); }
+void VectorD8(void) { SR5E1_UartIrq(&s_uarts[1]); }
+void VectorDC(void) { SR5E1_UartIrq(&s_uarts[2]); }
 
 hal_uart_t *SR5E1_UartFind(const hal_uart_t *handle)
 {
-    return (handle == &SR5E1_UART3 && SR5E1_UART3.initialized) ? &SR5E1_UART3 : NULL;
+    for (size_t i = 0U; i < UART_COUNT; ++i)
+    {
+        if (handle == &s_uarts[i] && s_uarts[i].initialized) return &s_uarts[i];
+    }
+    return NULL;
+}
+
+hal_dma_endpoint_t SR5E1_UartEndpoint(const hal_uart_t *uart, hal_uart_direction_t direction)
+{
+    const UartRoute *route = &s_routes[uart->instance - 1U];
+    const bool tx = direction == HAL_UART_TX;
+    return (hal_dma_endpoint_t){
+        .address = (uintptr_t)(tx ? &uart->regs->TDR : &uart->regs->RDR),
+        .request = tx ? route->tx_request : route->rx_request
+    };
 }
 
 bool SR5E1_UartIsBusy(const hal_uart_t *uart)
@@ -19,9 +53,19 @@ bool SR5E1_UartIsBusy(const hal_uart_t *uart)
            (uart->regs->ISR & UART_ISR_BUSY) != 0U;
 }
 
-static bool ValidPin(hal_pin_t pin, uint16_t port, uint16_t number)
+static bool SamePin(hal_pin_t a, hal_pin_t b)
 {
-    return pin.port == port && pin.pin == number;
+    return a.port == b.port && a.pin == b.pin;
+}
+
+bool SR5E1_UartOwnsPin(uint16_t port, uint16_t pin)
+{
+    const hal_pin_t pad = { .port = port, .pin = pin };
+    for (size_t i = 0U; i < UART_COUNT; ++i)
+    {
+        if (SamePin(pad, s_routes[i].tx) || SamePin(pad, s_routes[i].rx)) return true;
+    }
+    return false;
 }
 
 static uint32_t WordLength(const hal_uart_config_t *config)
@@ -36,7 +80,7 @@ static uint32_t WordLength(const hal_uart_config_t *config)
 
 static hal_status_t CheckConfig(uint16_t instance, const hal_uart_config_t *config)
 {
-    if (instance != 3U || config == NULL)
+    if (instance == 0U || instance > UART_COUNT || config == NULL)
         return HAL_STATUS_INVALID_PARAM;
     if (config->baudrate == 0U ||
         (config->data_bits != HAL_UART_DATA_BITS_5 && config->data_bits != HAL_UART_DATA_BITS_6 &&
@@ -57,7 +101,8 @@ static hal_status_t CheckConfig(uint16_t instance, const hal_uart_config_t *conf
         config->flow_control != HAL_UART_FLOW_NONE || config->idle_chars > 1U ||
         WordLength(config) == UINT32_MAX)
         return HAL_STATUS_NOT_SUPPORTED;
-    if (!ValidPin(config->tx_pin, 4U, 10U) || !ValidPin(config->rx_pin, 4U, 9U) ||
+    const UartRoute *route = &s_routes[instance - 1U];
+    if (!SamePin(config->tx_pin, route->tx) || !SamePin(config->rx_pin, route->rx) ||
         !PIN_UNUSED(config->rts_pin.port, config->rts_pin.pin) ||
         !PIN_UNUSED(config->cts_pin.port, config->cts_pin.pin))
         return HAL_STATUS_INVALID_PARAM;
@@ -85,15 +130,11 @@ static hal_status_t PrepareDma(hal_uart_t *uart, hal_uart_direction_t direction,
         return HAL_STATUS_NOT_SUPPORTED;
     result = hal_dma_init((uint16_t)channel, slot);
     if (result != HAL_STATUS_OK) return result;
-    hal_dma_endpoint_t endpoint = {
-        .address = (uintptr_t)(direction == HAL_UART_TX ? &uart->regs->TDR : &uart->regs->RDR),
-        .request = direction == HAL_UART_TX ? 29U : 28U
-    };
     hal_dma_config_t config = {
         .direction = direction == HAL_UART_TX ? HAL_DMA_MEMORY_TO_PERIPHERAL : HAL_DMA_PERIPHERAL_TO_MEMORY,
         .mode = HAL_DMA_MODE_NORMAL,
         .width = uart->config.data_bits == HAL_UART_DATA_BITS_9 ? HAL_DMA_WIDTH_16 : HAL_DMA_WIDTH_8,
-        .peripheral = endpoint,
+        .peripheral = SR5E1_UartEndpoint(uart, direction),
         .irq_priority = uart->config.irq_priority,
         .notify_half = direction == HAL_UART_RX
     };
@@ -139,7 +180,7 @@ hal_status_t SR5E1_UartSetBaud(hal_uart_t *uart, uint32_t baudrate)
 
 hal_status_t hal_uart_get_capabilities(uint16_t instance, hal_uart_capabilities_t *caps)
 {
-    if (instance != 3U || caps == NULL)
+    if (instance == 0U || instance > UART_COUNT || caps == NULL)
         return HAL_STATUS_INVALID_PARAM;
     *caps = (hal_uart_capabilities_t){
         .data_bits_mask = DATA_MASK(HAL_UART_DATA_BITS_7) | DATA_MASK(HAL_UART_DATA_BITS_8) |
@@ -169,49 +210,42 @@ hal_status_t hal_uart_init(uint16_t instance, const hal_uart_config_t *config, h
     if (handle == NULL) return HAL_STATUS_INVALID_PARAM;
     hal_status_t result = CheckConfig(instance, config);
     if (result != HAL_STATUS_OK) return result;
+    const UartRoute *route = &s_routes[instance - 1U];
+    hal_uart_t *uart = &s_uarts[instance - 1U];
+    if (uart->initialized) return HAL_STATUS_BUSY;
     if (!SR5E1_UartReady(instance)) return HAL_STATUS_NOT_READY;
-    if (SR5E1_UART3.initialized) return HAL_STATUS_BUSY;
     uint32_t clock_hz = SR5E1_UartClockHz(instance);
     if (clock_hz == 0U) return HAL_STATUS_NOT_READY;
 
-    uint32_t irq = (uint32_t)UART3_IRQn;
-    if (!SR5E1_EnableIrq((int32_t)irq, VectorDC, config->irq_priority))
+    if (!SR5E1_EnableIrq(route->irq, route->handler, config->irq_priority))
         return HAL_STATUS_BUSY;
 
-    bool pins_ok = SR5E1_ConfigurePin(4U, 10U, UART3_AF, true, false) &&
-                   SR5E1_ConfigurePin(4U, 9U, UART3_AF, false, true);
+    bool pins_ok = SR5E1_ConfigurePin(route->tx.port, route->tx.pin, UART_AF, true, false) &&
+                   SR5E1_ConfigurePin(route->rx.port, route->rx.pin, UART_AF, false, true);
     if (!pins_ok)
     {
-        SR5E1_DisableIrq((int32_t)irq, VectorDC);
+        SR5E1_DisableIrq(route->irq, route->handler);
         return HAL_STATUS_NOT_READY;
     }
 
-    hal_uart_t *uart = &SR5E1_UART3;
+    volatile UART_TypeDef *regs = route->regs;
     *uart = (hal_uart_t){
-        .initialized = true, .instance = instance, .regs = UART3,
+        .initialized = true, .instance = instance, .regs = regs,
         .config = *config, .clock_hz = clock_hz,
         .tx = { .state = HAL_UART_STATE_IDLE }, .rx = { .state = HAL_UART_STATE_IDLE }
     };
-    UART3->CR1 = 0U;
-    UART3->CR2 = StopEncoding(config->stop_bits) |
-                 (config->rx_inverted ? UART_CR2_RXINV : 0U);
-    UART3->CR3 = 0U;
-    UART3->ICR = UART_ICR_PECF | UART_ICR_FECF | UART_ICR_NECF | UART_ICR_ORECF |
-                 UART_ICR_IDLECF | UART_ICR_TCCF;
-    UART3->RTOR = 0U;
-    UART3->CR1 = WordLength(config) |
-                 ((config->parity == HAL_UART_PARITY_NONE) ? 0U : UART_CR1_PCE) |
-                 ((config->parity == HAL_UART_PARITY_ODD) ? UART_CR1_PS : 0U) |
-                 UART_CR1_UE;
+    regs->CR1 = 0U;
+    regs->CR2 = StopEncoding(config->stop_bits) |
+                (config->rx_inverted ? UART_CR2_RXINV : 0U);
+    regs->CR3 = 0U;
+    regs->ICR = UART_ICR_PECF | UART_ICR_FECF | UART_ICR_NECF | UART_ICR_ORECF |
+                UART_ICR_IDLECF | UART_ICR_TCCF;
+    regs->RTOR = 0U;
+    regs->CR1 = WordLength(config) |
+                ((config->parity == HAL_UART_PARITY_NONE) ? 0U : UART_CR1_PCE) |
+                ((config->parity == HAL_UART_PARITY_ODD) ? UART_CR1_PS : 0U);
     result = SR5E1_UartSetBaud(uart, config->baudrate);
-    if (result != HAL_STATUS_OK)
-    {
-        UART3->CR1 = 0U;
-        uart->initialized = false;
-        SR5E1_DisableIrq((int32_t)irq, VectorDC);
-        return result;
-    }
-    if (config->tx_transfer == HAL_UART_TRANSFER_DMA)
+    if (result == HAL_STATUS_OK && config->tx_transfer == HAL_UART_TRANSFER_DMA)
         result = PrepareDma(uart, HAL_UART_TX, config->tx_dma_channel);
     if (result == HAL_STATUS_OK && config->rx_transfer == HAL_UART_TRANSFER_DMA)
         result = PrepareDma(uart, HAL_UART_RX, config->rx_dma_channel);
@@ -219,9 +253,9 @@ hal_status_t hal_uart_init(uint16_t instance, const hal_uart_config_t *config, h
     {
         if (uart->tx_dma != NULL) (void)hal_dma_deinit(uart->tx_dma);
         if (uart->rx_dma != NULL) (void)hal_dma_deinit(uart->rx_dma);
-        UART3->CR1 = 0U;
+        regs->CR1 = 0U;
         uart->initialized = false;
-        SR5E1_DisableIrq((int32_t)irq, VectorDC);
+        SR5E1_DisableIrq(route->irq, route->handler);
         return result;
     }
     *handle = uart;
@@ -244,8 +278,9 @@ hal_status_t hal_uart_deinit(hal_uart_t *handle)
     uart->regs->CR3 = 0U;
     uart->initialized = false;
     uart->callback = NULL;
+    const UartRoute *route = &s_routes[uart->instance - 1U];
+    SR5E1_DisableIrq(route->irq, route->handler);
     SR5E1_Unlock(key);
-    SR5E1_DisableIrq((int32_t)UART3_IRQn, VectorDC);
     return HAL_STATUS_OK;
 }
 

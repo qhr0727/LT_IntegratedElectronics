@@ -67,7 +67,8 @@ function Invoke-SR5E1ModelTest
 }
 
 Invoke-SR5E1ModelTest -Name 'sr5e1_uart_port' -Flags @(
-    '-Itest/sr5e1_uart_port/model', '-Ibsp/hal/sr5e1', '-Ibsp/hal/include'
+    '-Itest/sr5e1_uart_port/model', '-Ibsp/hal/sr5e1', '-Ibsp/hal/include',
+    '-Ibsp/board/include', '-Ibsp/board/zfevb_sr5e1e3'
 ) -Sources @(
     'test/sr5e1_uart_port/test_uart_port.c',
     'bsp/hal/sr5e1/sr5e1_uart_config.c',

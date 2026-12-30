@@ -393,7 +393,12 @@ static void CheckBoard(void)
     assert(board->cs_pin.port == 6U && board->cs_pin.pin == 8U && !board->cs_active_high);
     assert(board->role == BOARD_SPI_ROLE_MASTER && board->mode == BOARD_SPI_MODE_0);
     assert(board->frame.data_bits == 8U && board->frame.bit_order == BOARD_SPI_MSB_FIRST);
-    assert(board->max_hz == 15000000U && board->dummy_data == 0U);
+    assert(board->dummy_data == 0U);
+#if defined(SPI_DRIVER_INTEGRATION)
+    assert(board->max_hz == 15000000U); /* Shared-bus test fixture. */
+#else
+    assert(BOARD_SPI_COUNT == 1U && board->max_hz == 20000000U);
+#endif
     assert(board->tx_dma_channel == BOARD_DMA_NONE && board->rx_dma_channel == BOARD_DMA_NONE);
 }
 
@@ -438,6 +443,8 @@ static void CheckConfig(void)
     uint32_t hz = 0U;
     assert(hal_spi_get_baudrate(spi, &hz) == HAL_STATUS_OK && hz == 9375000U);
     assert(hal_spi_get_config(spi, &cfg) == HAL_STATUS_OK && cfg.max_hz == 15000000U);
+    assert(hal_spi_set_baudrate(spi, 20000000U) == HAL_STATUS_OK);
+    assert(hal_spi_get_baudrate(spi, &hz) == HAL_STATUS_OK && hz == 18750000U);
     assert(hal_spi_set_baudrate(spi, 9375000U) == HAL_STATUS_OK);
     assert(hal_spi_get_baudrate(spi, &hz) == HAL_STATUS_OK && hz == 9375000U);
     assert(hal_spi_set_baudrate(spi, 5000000U) == HAL_STATUS_OK);

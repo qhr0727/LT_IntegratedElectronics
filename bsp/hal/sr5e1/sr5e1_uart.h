@@ -45,10 +45,12 @@ struct hal_uart
     sr5e1_uart_transfer_t rx;
 };
 
-extern hal_uart_t SR5E1_UART3;
+void VectorD4(void);
+void VectorD8(void);
 void VectorDC(void);
 
 hal_uart_t *SR5E1_UartFind(const hal_uart_t *handle);
+hal_dma_endpoint_t SR5E1_UartEndpoint(const hal_uart_t *uart, hal_uart_direction_t direction);
 void SR5E1_UartDmaCallback(hal_dma_t *dma, hal_dma_event_t event,
                            uint32_t errors, void *user_data);
 void SR5E1_UartRaise(hal_uart_t *uart, hal_uart_event_t event,
@@ -57,7 +59,7 @@ uint32_t SR5E1_UartDecodeErrors(uint32_t isr);
 uint32_t SR5E1_UartFlags(volatile UART_TypeDef *regs);
 void SR5E1_UartApplyInterrupts(hal_uart_t *uart);
 void SR5E1_UartLoadTx(hal_uart_t *uart);
-void SR5E1_UartIrq(void);
+void SR5E1_UartIrq(hal_uart_t *uart);
 hal_status_t SR5E1_UartSetBaud(hal_uart_t *uart, uint32_t baudrate);
 bool SR5E1_UartIsBusy(const hal_uart_t *uart);
 

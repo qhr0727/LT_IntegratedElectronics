@@ -18,17 +18,6 @@ static const board_gpio_config_t board_gpio_configs[] =
         .pin = { .port = 8U, .pin = 0U },
         .direction = BOARD_GPIO_INPUT, .pull = BOARD_GPIO_PULL_UP,
         .trigger = BOARD_GPIO_IRQ_FALLING, .irq_priority = 6U
-    },
-    /* 2、3：原有电机保护输入，仅由 motor_exti_init 按需绑定。 */
-    {
-        .pin = { .port = 8U, .pin = 3U },
-        .direction = BOARD_GPIO_INPUT, .pull = BOARD_GPIO_PULL_NONE,
-        .trigger = BOARD_GPIO_IRQ_RISING, .irq_priority = 15U
-    },
-    {
-        .pin = { .port = 8U, .pin = 5U },
-        .direction = BOARD_GPIO_INPUT, .pull = BOARD_GPIO_PULL_NONE,
-        .trigger = BOARD_GPIO_IRQ_RISING, .irq_priority = 15U
     }
 };
 

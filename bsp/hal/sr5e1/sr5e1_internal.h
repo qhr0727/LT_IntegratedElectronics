@@ -37,6 +37,7 @@ uint32_t SR5E1_NowUs(void);
 uint32_t SR5E1_UartClockHz(uint16_t instance);
 uint32_t SR5E1_CanClockHz(uint16_t instance);
 bool SR5E1_UartReady(uint16_t instance);
+bool SR5E1_UartOwnsPin(uint16_t port, uint16_t pin);
 bool SR5E1_DmaReady(uint16_t logical_channel);
 bool SR5E1_CanReady(uint16_t instance);
 /** Fixed bus routes owned by this port, including the GPIO-driven SPI4 CS. */

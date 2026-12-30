@@ -6,8 +6,9 @@
 
 #include "sr5e1_internal.h"
 #include "sr5e1_uart.h"
+#include "board_uart_config.h"
 
-UART_TypeDef test_uart3;
+UART_TypeDef test_uart1, test_uart2, test_uart3;
 struct hal_dma { uint16_t channel; };
 typedef struct
 {
@@ -21,12 +22,26 @@ typedef struct
 
 static struct hal_dma s_dma_handles[16];
 static TestDma s_dma[16];
-static bool s_irq_enabled;
+static void (*s_irq[3])(void);
+static hal_uart_t *s_event_uart;
 static hal_uart_event_t s_events[12];
 static size_t s_counts[12];
 static uint32_t s_flags[12];
 static size_t s_event_count;
 static uint16_t s_read_value;
+
+/* Indexed by physical instance minus one. BRR is rounded for the 40 MHz model. */
+static const struct
+{
+    UART_TypeDef *regs;
+    void (*vector)(void);
+    hal_pin_t tx, rx;
+    uint32_t baud, brr, rx_request, tx_request;
+} s_routes[] = {
+    { UART1, VectorD4, {5U, 3U},  {5U, 2U}, 115200U, 347U,  24U, 25U },
+    { UART2, VectorD8, {0U, 7U},  {0U, 6U}, 9600U,   4167U, 26U, 27U },
+    { UART3, VectorDC, {4U, 10U}, {4U, 9U}, 115200U, 347U,  28U, 29U }
+};
 
 uint32_t SR5E1_Lock(void) { return 0U; }
 void SR5E1_Unlock(uint32_t key) { (void)key; }
@@ -34,17 +49,34 @@ void SR5E1_Barrier(void) { }
 bool SR5E1_ValidPriority(uint8_t priority) { return priority < 16U; }
 bool SR5E1_TimeReady(void) { return true; }
 uint32_t SR5E1_NowUs(void) { static uint32_t now; return ++now; }
-uint32_t SR5E1_UartClockHz(uint16_t instance) { return instance == 3U ? 40000000U : 0U; }
+uint32_t SR5E1_UartClockHz(uint16_t instance) { return instance >= 1U && instance <= 3U ? 40000000U : 0U; }
 uint32_t SR5E1_CanClockHz(uint16_t instance) { (void)instance; return 0U; }
-bool SR5E1_UartReady(uint16_t instance) { return instance == 3U; }
+bool SR5E1_UartReady(uint16_t instance) { return SR5E1_UartClockHz(instance) != 0U; }
 bool SR5E1_DmaReady(uint16_t channel) { return channel < 16U; }
 bool SR5E1_CanReady(uint16_t instance) { (void)instance; return false; }
 bool SR5E1_ConfigurePin(uint16_t port, uint16_t pin, uint8_t af, bool output, bool pull_up)
-{ return port == 4U && ((pin == 10U && output && !pull_up) || (pin == 9U && !output && pull_up)) && af == 7U; }
+{
+    if (af != 7U || output == pull_up) return false;
+    for (size_t i = 0U; i < 3U; ++i)
+    {
+        const hal_pin_t expected = output ? s_routes[i].tx : s_routes[i].rx;
+        if (port == expected.port && pin == expected.pin) return true;
+    }
+    return false;
+}
 bool SR5E1_EnableIrq(int32_t irq, void (*handler)(void), uint8_t priority)
-{ (void)handler; s_irq_enabled = irq == UART3_IRQn && priority == 4U; return s_irq_enabled; }
+{
+    if (irq < UART1_IRQn || irq > UART3_IRQn || priority != 4U || handler == NULL) return false;
+    assert(s_irq[irq - UART1_IRQn] == NULL);
+    s_irq[irq - UART1_IRQn] = handler;
+    return true;
+}
 void SR5E1_DisableIrq(int32_t irq, void (*handler)(void))
-{ (void)handler; if (irq == UART3_IRQn) s_irq_enabled = false; }
+{
+    assert(irq >= UART1_IRQn && irq <= UART3_IRQn);
+    assert(s_irq[irq - UART1_IRQn] == handler);
+    s_irq[irq - UART1_IRQn] = NULL;
+}
 
 hal_status_t hal_dma_get_capabilities(uint16_t channel, hal_dma_capabilities_t *caps)
 {
@@ -142,7 +174,8 @@ static void CompleteDma(uint16_t channel, hal_dma_event_t event)
 
 static void Callback(hal_uart_t *handle, const hal_uart_event_info_t *info, void *context)
 {
-    (void)context;
+    if (context != NULL) assert(context == handle);
+    s_event_uart = handle;
     assert(s_event_count < sizeof(s_events) / sizeof(s_events[0]));
     s_events[s_event_count] = info->event;
     s_counts[s_event_count] = info->count;
@@ -150,7 +183,7 @@ static void Callback(hal_uart_t *handle, const hal_uart_event_info_t *info, void
     if (info->event == HAL_UART_EVENT_IRQ && (info->flags & HAL_UART_FLAG_RX_READY) != 0U)
     {
         assert(hal_uart_read_data(handle, &s_read_value) == HAL_STATUS_OK);
-        test_uart3.ISR &= ~UART_ISR_RXNE_RXFNE;
+        handle->regs->ISR &= ~UART_ISR_RXNE_RXFNE;
     }
 }
 
@@ -176,18 +209,101 @@ static hal_uart_config_t Config(void)
     };
 }
 
+static void TestConcurrentUarts(void)
+{
+    /* UART1/2/3 map to REPORT, JY901S and HOST. SBUS stays unassigned. */
+    static const uint16_t channels[] = { 3U, 0U, 1U };
+    assert(BOARD_UART_COUNT == 4U);
+    assert(board_uart_configs[2].baudrate == 0U);
+    assert(!SR5E1_UartOwnsPin(0U, 5U)); /* CAN1 TX */
+    const uint8_t bytes[] = { 0x01U, 0x02U, 0x03U };
+    hal_uart_t *uart[3] = { NULL };
+    hal_uart_t *duplicate = NULL;
+    hal_uart_config_t config = Config();
+    /* UART3's valid pin pair must not be accepted for UART1. */
+    assert(hal_uart_init(1U, &config, &duplicate) == HAL_STATUS_INVALID_PARAM);
+    assert(s_irq[0] == NULL);
+    s_event_count = 0U;
+    for (uint16_t i = 0U; i < 3U; ++i)
+    {
+        const board_uart_config_t *board = &board_uart_configs[channels[i]];
+        assert(board->instance == i + 1U && board->baudrate == s_routes[i].baud);
+        assert(board->tx_pin.port == s_routes[i].tx.port && board->tx_pin.pin == s_routes[i].tx.pin);
+        assert(board->rx_pin.port == s_routes[i].rx.port && board->rx_pin.pin == s_routes[i].rx.pin);
+        assert(SR5E1_UartOwnsPin(board->tx_pin.port, board->tx_pin.pin));
+        assert(SR5E1_UartOwnsPin(board->rx_pin.port, board->rx_pin.pin));
+        assert(board->rx_dma_channel == 10 + 2 * i && board->tx_dma_channel == 11 + 2 * i);
+        assert(board->data_bits == BOARD_UART_DATA_BITS_8 && board->stop_bits == BOARD_UART_STOP_BITS_1);
+        assert(board->parity == BOARD_UART_PARITY_NONE && !board->rx_inverted);
+        UART_TypeDef *regs = s_routes[i].regs;
+        memset(regs, 0, sizeof(*regs));
+        config.tx_pin = s_routes[i].tx;
+        config.rx_pin = s_routes[i].rx;
+        config.baudrate = s_routes[i].baud;
+        config.tx_transfer = HAL_UART_TRANSFER_DMA;
+        config.tx_dma_channel = board->tx_dma_channel;
+        config.idle_chars = board->idle_chars;
+        config.irq_priority = board->irq_priority;
+        hal_uart_capabilities_t caps;
+        assert(hal_uart_get_capabilities(i + 1U, &caps) == HAL_STATUS_OK);
+        assert(hal_uart_init(i + 1U, &config, &uart[i]) == HAL_STATUS_OK);
+        assert(hal_uart_init(i + 1U, &config, &duplicate) == HAL_STATUS_BUSY);
+        assert(s_irq[i] == s_routes[i].vector && regs->BRR == s_routes[i].brr);
+        assert((regs->CR1 & (UART_CR1_M0 | UART_CR1_M1 | UART_CR1_PCE)) == 0U);
+        assert((regs->CR2 & (UART_CR2_STOP | UART_CR2_RXINV)) == 0U);
+
+        hal_dma_endpoint_t rx;
+        assert(hal_uart_get_dma_endpoint(uart[i], HAL_UART_RX, &rx) == HAL_STATUS_OK);
+        assert(rx.request == s_routes[i].rx_request && rx.address == (uintptr_t)&regs->RDR);
+        const hal_dma_endpoint_t tx = s_dma[board->tx_dma_channel].config.peripheral;
+        assert(tx.request == s_routes[i].tx_request && tx.address == (uintptr_t)&regs->TDR);
+        assert(hal_uart_register_callback(uart[i], Callback, uart[i]) == HAL_STATUS_OK);
+        assert(hal_uart_enable_rx(uart[i]) == HAL_STATUS_OK);
+        assert(hal_uart_enable_interrupt(uart[i], HAL_UART_FLAG_RX_READY) == HAL_STATUS_OK);
+        assert(hal_uart_send_async(uart[i], &bytes[i], 1U) == HAL_STATUS_OK);
+        regs->RDR = 0x40U + i;
+        regs->ISR = UART_ISR_RXNE_RXFNE;
+    }
+
+    /* Release UART2 while UART1 and UART3 still have pending receive interrupts. */
+    const uint16_t order[] = { 1U, 2U, 0U };
+    for (size_t step = 0U; step < 3U; ++step)
+    {
+        const uint16_t i = order[step];
+        const uint16_t dma = (uint16_t)board_uart_configs[channels[i]].tx_dma_channel;
+        const size_t start = s_event_count;
+        assert(s_irq[i] == s_routes[i].vector && s_dma[dma].allocated);
+        s_irq[i]();
+        assert(s_event_count == start + 1U && s_events[start] == HAL_UART_EVENT_IRQ);
+        assert(s_event_uart == uart[i] && s_read_value == 0x40U + i);
+        CompleteDma(dma, HAL_DMA_EVENT_COMPLETE);
+        assert(s_event_count == start + 2U && s_events[start + 1U] == HAL_UART_EVENT_TX_EMPTY);
+        assert(s_event_uart == uart[i] && (s_routes[i].regs->CR1 & UART_CR1_TCIE) != 0U);
+        assert(hal_uart_disable_interrupt(uart[i], HAL_UART_FLAG_RX_READY) == HAL_STATUS_OK);
+        assert((s_routes[i].regs->CR1 & UART_CR1_TCIE) != 0U);
+        s_routes[i].regs->ISR |= UART_ISR_TC;
+        s_irq[i]();
+        assert(s_event_count == start + 3U && s_events[start + 2U] == HAL_UART_EVENT_TX_COMPLETE);
+        assert(s_event_uart == uart[i] && s_counts[start + 2U] == 1U);
+        assert(hal_uart_disable_rx(uart[i]) == HAL_STATUS_OK);
+        assert(hal_uart_deinit(uart[i]) == HAL_STATUS_OK);
+        assert(s_irq[i] == NULL && !s_dma[dma].allocated);
+        assert(hal_uart_get_config(uart[i], &config) == HAL_STATUS_INVALID_PARAM);
+    }
+}
+
 int main(void)
 {
     memset(&test_uart3, 0, sizeof(test_uart3));
     hal_uart_capabilities_t caps;
     assert(hal_uart_get_capabilities(3U, &caps) == HAL_STATUS_OK);
     assert((caps.features & HAL_UART_CAP_FULL_DUPLEX) != 0U);
-    assert(hal_uart_get_capabilities(2U, &caps) == HAL_STATUS_INVALID_PARAM);
+    assert(hal_uart_get_capabilities(UINT16_MAX, &caps) == HAL_STATUS_INVALID_PARAM);
 
     hal_uart_config_t config = Config();
     hal_uart_t *uart = NULL;
     assert(hal_uart_init(3U, &config, &uart) == HAL_STATUS_OK);
-    assert(uart != NULL && s_irq_enabled);
+    assert(uart != NULL && s_irq[2] == VectorDC);
     assert(test_uart3.BRR == 87U);
     uint32_t baud = 0U;
     assert(hal_uart_get_baudrate(uart, &baud) == HAL_STATUS_OK);
@@ -242,7 +358,7 @@ int main(void)
 
     assert(hal_uart_unregister_callback(uart) == HAL_STATUS_OK);
     assert(hal_uart_deinit(uart) == HAL_STATUS_OK);
-    assert(!s_irq_enabled);
+    assert(s_irq[2] == NULL);
 
     memset(&test_uart3, 0, sizeof(test_uart3));
     config = Config();
@@ -288,6 +404,7 @@ int main(void)
     assert(s_events[s_event_count - 1U] == HAL_UART_EVENT_RX_COMPLETE);
     assert(s_counts[s_event_count - 1U] == sizeof(dma_rx));
     assert(hal_uart_deinit(uart) == HAL_STATUS_OK);
+    TestConcurrentUarts();
     puts("SR5E1 UART register-model checks passed");
     return 0;
 }

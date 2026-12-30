@@ -73,11 +73,11 @@ static bool Applications_Init(void)
 
 #if defined(CONFIG_SENSOR_REPORT_ENABLE) && (CONFIG_SENSOR_REPORT_ENABLE == 1)
     s_bootStage = BOOT_SENSOR_UARTS;
-    if (!Uart_InitHardware(APP_UART_JY901S) || !Uart_InitHardware(APP_UART_SBUS) ||
-        !Uart_InitHardware(APP_UART_REPORT))
-    {
-        return false;
-    }
+    if (!Uart_InitHardware(APP_UART_JY901S)) { return false; }
+#if !defined(BOARD_SR5E1E3)
+    if (!Uart_InitHardware(APP_UART_SBUS)) { return false; }
+#endif
+    if (!Uart_InitHardware(APP_UART_REPORT)) { return false; }
 #endif
 
     s_bootStage = BOOT_CAN;
@@ -106,11 +106,13 @@ static bool Applications_Init(void)
 
 #if defined(CONFIG_SENSOR_REPORT_ENABLE) && (CONFIG_SENSOR_REPORT_ENABLE == 1)
     s_bootStage = BOOT_SENSOR_APPS;
-    if ((Jy901s_Init() != pdPASS) || (Sbus_Init() != pdPASS) ||
-        (Button_Init() != pdPASS) || (SensorReport_Init() != pdPASS))
-    {
-        return false;
-    }
+    if (Jy901s_Init() != pdPASS) { return false; }
+#if !defined(BOARD_SR5E1E3)
+    if ((Sbus_Init() != pdPASS) || (Button_Init() != pdPASS)) { return false; }
+#endif
+#if (CONFIG_CYBERGEAR_ENABLE == 1)
+    if (SensorReport_Init() != pdPASS) { return false; }
+#endif
     s_bootStage = BOOT_APPLICATIONS;
 #endif
 

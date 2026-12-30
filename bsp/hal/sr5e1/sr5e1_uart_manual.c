@@ -35,8 +35,11 @@ void SR5E1_UartApplyInterrupts(hal_uart_t *uart)
              UART_CR1_IDLEIE | UART_CR1_PEIE);
     uint32_t cr3 = uart->regs->CR3 & ~UART_CR3_EIE;
     bool rx_errors = false;
-    if (uart->config.tx_transfer == HAL_UART_TRANSFER_INTERRUPT && uart->tx.active)
-        cr1 |= uart->tx.wait_tc ? UART_CR1_TCIE : UART_CR1_TXEIE_TXFNFIE;
+    /* 调整手动 RX 中断时，保留 DMA 已搬完、线路尚未发送完成的 TC 中断。 */
+    if (uart->tx.active && uart->tx.wait_tc)
+        cr1 |= UART_CR1_TCIE;
+    else if (uart->tx.active && uart->config.tx_transfer == HAL_UART_TRANSFER_INTERRUPT)
+        cr1 |= UART_CR1_TXEIE_TXFNFIE;
     if (uart->rx.active && uart->config.rx_transfer == HAL_UART_TRANSFER_INTERRUPT)
     { cr1 |= UART_CR1_RXNEIE_RXFNEIE | UART_CR1_IDLEIE | UART_CR1_PEIE; rx_errors = true; }
     else if (uart->rx.active && uart->config.rx_transfer == HAL_UART_TRANSFER_DMA)
@@ -271,10 +274,7 @@ hal_status_t hal_uart_get_dma_endpoint(const hal_uart_t *handle, hal_uart_direct
     if (uart == NULL) return HAL_STATUS_INVALID_PARAM;
     if ((direction == HAL_UART_TX && !TxManual(uart)) || (direction == HAL_UART_RX && !RxManual(uart)))
         return HAL_STATUS_NOT_SUPPORTED;
-    *endpoint = (hal_dma_endpoint_t){
-        .address = (uintptr_t)((direction == HAL_UART_TX) ? &uart->regs->TDR : &uart->regs->RDR),
-        .request = (direction == HAL_UART_TX) ? 29U : 28U
-    };
+    *endpoint = SR5E1_UartEndpoint(uart, direction);
     return HAL_STATUS_OK;
 }
 

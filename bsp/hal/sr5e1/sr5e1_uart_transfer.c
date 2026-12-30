@@ -591,9 +591,8 @@ static void ManualIrq(hal_uart_t *uart, uint32_t flags, uint32_t errors)
     if (enabled != 0U) SR5E1_UartRaise(uart, HAL_UART_EVENT_IRQ, 0U, errors, enabled);
 }
 
-void SR5E1_UartIrq(void)
+void SR5E1_UartIrq(hal_uart_t *uart)
 {
-    hal_uart_t *uart = &SR5E1_UART3;
     if (!uart->initialized) return;
     uint32_t key = SR5E1_Lock();
     uint32_t isr = uart->regs->ISR;
@@ -700,6 +699,3 @@ void SR5E1_UartIrq(void)
     }
     SR5E1_Unlock(key);
 }
-
-void VectorDC(void)
-{ SR5E1_UartIrq(); }

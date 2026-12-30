@@ -4,6 +4,8 @@
 #include <stdint.h>
 
 #define __NVIC_PRIO_BITS 4U
+#define UART1_IRQn 37
+#define UART2_IRQn 38
 #define UART3_IRQn 39
 
 typedef struct
@@ -12,7 +14,9 @@ typedef struct
     volatile uint32_t ISR, ICR, RDR, TDR, PRESC;
 } UART_TypeDef;
 
-extern UART_TypeDef test_uart3;
+extern UART_TypeDef test_uart1, test_uart2, test_uart3;
+#define UART1 (&test_uart1)
+#define UART2 (&test_uart2)
 #define UART3 (&test_uart3)
 
 #define UART_CR1_UE                 (1UL << 0U)

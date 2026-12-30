@@ -164,7 +164,8 @@ uint32_t SR5E1_NowUs(void)
 
 uint32_t SR5E1_UartClockHz(uint16_t instance)
 {
-    return (instance == 3U) ? s_uart_clock_hz : 0U;
+    /* UART1/2/3 share CLOCK_UARTCLK even though their APB gates differ. */
+    return (instance >= 1U && instance <= 3U) ? s_uart_clock_hz : 0U;
 }
 
 uint32_t SR5E1_CanClockHz(uint16_t instance)
@@ -257,13 +258,16 @@ bool SR5E1_SpiConfigurePins(uint16_t instance)
 
 bool SR5E1_UartReady(uint16_t instance)
 {
-    if ((instance != 3U) || (s_uart_clock_hz == 0U))
-    {
-        return false;
-    }
-    RCC->APB1LENR |= RCC_APB1LENR_UART3;
+    if (SR5E1_UartClockHz(instance) == 0U) { return false; }
+    volatile uint32_t *enable = (instance == 1U) ? &RCC->APB2LENR : &RCC->APB1LENR;
+    const uint32_t gate = (instance == 1U) ? RCC_APB2LENR_UART1 :
+                          (instance == 2U) ? RCC_APB1LENR_UART2 : RCC_APB1LENR_UART3;
+    const uint32_t key = SR5E1_Lock();
+    *enable |= gate;
     SR5E1_Barrier();
-    return (RCC->APB1LENR & RCC_APB1LENR_UART3) != 0U;
+    const bool ready = (*enable & gate) != 0U;
+    SR5E1_Unlock(key);
+    return ready;
 }
 
 bool SR5E1_DmaReady(uint16_t logical_channel)
@@ -312,11 +316,6 @@ bool SR5E1_CanReady(uint16_t instance)
     return ready;
 }
 
-static bool UartPin(uint16_t port, uint16_t pin)
-{
-    return (port == 4U) && ((pin == 9U) || (pin == 10U));
-}
-
 static bool CanPin(uint16_t port, uint16_t pin)
 {
     return (port == 0U) && ((pin == 4U) || (pin == 5U));
@@ -325,7 +324,7 @@ static bool CanPin(uint16_t port, uint16_t pin)
 bool SR5E1_IsBusPin(uint16_t port, uint16_t pin)
 {
     /* PG8 is a software CS, so a MODER check alone cannot protect it. */
-    return UartPin(port, pin) || CanPin(port, pin) ||
+    return SR5E1_UartOwnsPin(port, pin) || CanPin(port, pin) ||
            ((port == 6U) && (pin >= 5U) && (pin <= 8U));
 }
 
@@ -340,7 +339,7 @@ bool SR5E1_ConfigurePin(uint16_t port,
         return false;
     }
     /* Only board routes validated for this PORT are exposed to HAL modules. */
-    const bool uart_pin = UartPin(port, pin) && (af == 7U);
+    const bool uart_pin = (af == 7U) && SR5E1_UartOwnsPin(port, pin);
     const bool can_pin = CanPin(port, pin) && (af == 6U);
     if (!uart_pin && !can_pin)
     {
@@ -362,7 +361,11 @@ bool SR5E1_ConfigurePin(uint16_t port,
     const uint32_t afr_shift = (uint32_t)(pin % 8U) * 4U;
     gpio[port]->AFR[afr_index] = (gpio[port]->AFR[afr_index] & ~(15UL << afr_shift)) |
                                  ((uint32_t)af << afr_shift);
-    (void)output;
+    if (uart_pin)
+    {
+        const uint32_t bit = 1UL << pin;
+        gpio[port]->TRIGENR = (gpio[port]->TRIGENR & ~bit) | (output ? 0U : bit);
+    }
     SR5E1_Barrier();
     SR5E1_Unlock(key);
     return true;

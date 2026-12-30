@@ -18,6 +18,7 @@
 /* 兼容 32 位无符号幅值的全部十进制位、负号、小数点和结尾。 */
 enum { DECIMAL_BYTES = sizeof("-42949672.95") };
 
+#if defined(CPU_S32K396)
 /** @brief 一次读取同一帧的通道和状态，超时后仅报告状态。 */
 static int FormatSbus(char *text, size_t size)
 {
@@ -43,6 +44,7 @@ static int FormatSbus(char *text, size_t size)
                     ch[8], ch[9], ch[10], ch[11], ch[12], ch[13], ch[14], ch[15],
                     frame.ch17, frame.ch18);
 }
+#endif
 
 /** @brief newlib-nano 用整数输出两位小数，保留 -0.xx 的负号。 */
 static void FormatHundredths(char *text, size_t size, float value)
@@ -124,11 +126,15 @@ size_t SensorReport_Format(char *text, size_t size)
     {
         return 0U;
     }
+#if defined(CPU_S32K396)
     const int used = FormatSbus(text, size);
     if ((used <= 0) || ((size_t)used >= size))
     {
         return 0U;
     }
+#else
+    const int used = 0;
+#endif
     const size_t remaining = size - (size_t)used;
     Jy901sSnapshot snapshot;
     Jy901s_GetSnapshot(&snapshot);
@@ -168,12 +174,14 @@ static int FormatGyro(char *text, size_t size, const Jy901sSnapshot *snapshot)
 /* SBUS 全通道单独占一块。提交时驱动已复制内容，可以立即复用栈缓冲。 */
 static void SendReport(char *text, size_t size)
 {
+#if defined(CPU_S32K396)
     const int sbus = FormatSbus(text, size);
     if ((sbus <= 0) || ((size_t)sbus >= size) ||
         !UartTx_Submit(APP_UART_REPORT, (const uint8_t *)text, (size_t)sbus, 0U))
     {
         return;
     }
+#endif
 
     Jy901sSnapshot snapshot;
     Jy901s_GetSnapshot(&snapshot);
@@ -183,14 +191,17 @@ static void SendReport(char *text, size_t size)
     const int gyro = FormatGyro(text + used, size - used, &snapshot);
     if ((gyro <= 0) || ((size_t)gyro >= size - used)) { return; }
     used += (size_t)gyro;
+#if defined(CPU_S32K396)
     const int button = snprintf(text + used, size - used, "BUTTON SW1 count=%lu\r\n",
                                 (unsigned long)Button_GetPressCount());
     if ((button <= 0) || ((size_t)button >= size - used)) { return; }
-    (void)UartTx_Submit(APP_UART_REPORT, (const uint8_t *)text, used + (size_t)button, 0U);
+    used += (size_t)button;
+#endif
+    (void)UartTx_Submit(APP_UART_REPORT, (const uint8_t *)text, used, 0U);
 }
 #endif
 
-/** @brief 仅在逻辑 UART3 周期上报，物理 UART1 保留给主机控制。 */
+/** @brief 逻辑 UART3 周期上报，HOST 保留给主机控制。 */
 static void ReportTask(void *argument)
 {
     char text[UART_TX_BLOCK_CAPACITY];

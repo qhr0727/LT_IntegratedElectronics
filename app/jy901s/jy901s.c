@@ -9,7 +9,7 @@
 #define JY901S_UART_CHANNEL APP_UART_JY901S
 #define JY901S_STACK_WORDS   (512U)
 #define JY901S_TX_BLOCKS     (4U)
-#define JY901S_ANGLE_AGE_MS  (300U)
+#define JY901S_SAMPLE_AGE_MS  (300U)
 #define JY901S_REPLY_MS      (200U)
 
 /** @brief 一次只允许一笔读请求，记录发起时的应答计数以排除上次结果。 */
@@ -94,15 +94,14 @@ static bool SubmitRead(uint8_t firstReg, TickType_t timeout, bool automatic)
     return accepted;
 }
 
-/** @brief 在调用方临界区内按解包时刻判断姿态时效。 */
-static bool AngleValid(TickType_t now)
+/* 各帧独立计时。超时状态锁存至下一帧，避免 tick 回绕后旧数据重新生效。 */
+static bool Fresh(Jy901sType type, TickType_t at, bool expired, TickType_t now)
 {
-    return !s_jy901sRx.angleExpired &&
-           ((s_jy901sRx.latest.validMask & JY901S_MASK(JY901S_TYPE_ANGLE)) != 0U) &&
-           (now - s_jy901sRx.angleAt <= pdMS_TO_TICKS(JY901S_ANGLE_AGE_MS));
+    return !expired && ((s_jy901sRx.latest.validMask & JY901S_MASK(type)) != 0U) &&
+           ((now - at) <= pdMS_TO_TICKS(JY901S_SAMPLE_AGE_MS));
 }
 
-/** @brief 姿态与寄存器应答分别计时，任务等待较早到期的一项。 */
+/** @brief 在角度、角速度或寄存器应答最早到期时唤醒。 */
 static TickType_t UpdateStatus(bool *startRead)
 {
     const TickType_t replyLimit = pdMS_TO_TICKS(JY901S_REPLY_MS);
@@ -111,11 +110,17 @@ static TickType_t UpdateStatus(bool *startRead)
 
     taskENTER_CRITICAL();
     now = xTaskGetTickCount();
-    s_jy901sRx.angleExpired = !AngleValid(now);
+    s_jy901sRx.angleExpired = !Fresh(JY901S_TYPE_ANGLE, s_jy901sRx.angleAt, s_jy901sRx.angleExpired, now);
+    s_jy901sRx.gyroExpired = !Fresh(JY901S_TYPE_GYRO, s_jy901sRx.gyroAt, s_jy901sRx.gyroExpired, now);
     *startRead = (s_request.state == JY901S_READ_IDLE) && !s_jy901sRx.angleExpired;
     if (!s_jy901sRx.angleExpired)
     {
-        wait = pdMS_TO_TICKS(JY901S_ANGLE_AGE_MS) - (now - s_jy901sRx.angleAt) + 1U;
+        wait = pdMS_TO_TICKS(JY901S_SAMPLE_AGE_MS) - (now - s_jy901sRx.angleAt) + 1U;
+    }
+    if (!s_jy901sRx.gyroExpired)
+    {
+        const TickType_t left = pdMS_TO_TICKS(JY901S_SAMPLE_AGE_MS) - (now - s_jy901sRx.gyroAt) + 1U;
+        if (left < wait) { wait = left; }
     }
     if (s_request.state == JY901S_READ_WAITING)
     {
@@ -186,7 +191,9 @@ void Jy901s_GetSnapshot(Jy901sSnapshot *out)
         taskENTER_CRITICAL();
         out->data = s_jy901sRx.latest;
         out->readState = s_request.state;
-        out->angleValid = AngleValid(xTaskGetTickCount());
+        const TickType_t now = xTaskGetTickCount();
+        out->angleValid = Fresh(JY901S_TYPE_ANGLE, s_jy901sRx.angleAt, s_jy901sRx.angleExpired, now);
+        out->gyroValid = Fresh(JY901S_TYPE_GYRO, s_jy901sRx.gyroAt, s_jy901sRx.gyroExpired, now);
         taskEXIT_CRITICAL();
     }
 }

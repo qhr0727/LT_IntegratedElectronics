@@ -18,6 +18,8 @@ typedef struct
     TaskHandle_t control;
     TickType_t angleAt;
     bool angleExpired; /**< 超时后保持失效，直到新的角度帧到达。 */
+    TickType_t gyroAt;
+    bool gyroExpired;
     TickType_t replyAt;
 } Jy901sRxContext;
 

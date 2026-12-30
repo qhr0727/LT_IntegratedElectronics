@@ -23,6 +23,9 @@ add_executable(s32k396_lan8651
     ${board}/generate/src/Clock_Ip_Cfg.c ${board}/generate/src/OsIf_Cfg.c
     ${hal}/hal_platform.c ${root}/src/main.c
     ${root}/app/protocol/board_can.c
+    ${root}/app/button/button.c ${root}/app/labs/sensor_report.c
+    ${root}/app/jy901s/jy901s.c ${root}/app/jy901s/jy901s_parse.c ${root}/app/jy901s/jy901s_protocol.c
+    ${root}/app/sbus/sbus.c ${root}/app/sbus/sbus_parse.c ${root}/app/sbus/sbus_protocol.c
     ${root}/app/cybergear/cybergear.c ${root}/app/cybergear/cybergear_app.c
     ${root}/app/cybergear/cybergear_cli.c
     ${lan}/lan8651_app.c ${lan}/lan8651_cli.c ${lan}/lan8651_protocol.c
@@ -31,12 +34,13 @@ add_executable(s32k396_lan8651
 set_target_properties(s32k396_lan8651 PROPERTIES SUFFIX ".elf" LINK_DEPENDS "${ld}")
 option(S32K396_LAN_DCACHE "为 S32K396 LAN8651 固件开启 M7 数据缓存" ON)
 target_compile_definitions(s32k396_lan8651 PRIVATE
-    GCC CPU_CORTEX_M7 ENABLE_FPU MPU_ENABLE I_CACHE_ENABLE
+    GCC CPU_CORTEX_M7 ENABLE_FPU MPU_ENABLE I_CACHE_ENABLE CONFIG_SENSOR_REPORT_ENABLE=1
     $<$<BOOL:${S32K396_LAN_DCACHE}>:D_CACHE_ENABLE>)
 target_compile_options(s32k396_lan8651 PRIVATE
     "$<$<COMPILE_LANGUAGE:ASM>:-x;assembler-with-cpp>"
     "$<$<COMPILE_LANGUAGE:C>:-Wall;-Wextra;-Werror=implicit-function-declaration>")
 target_include_directories(s32k396_lan8651 PRIVATE
+    ${root}/app/jy901s ${root}/app/sbus
     ${root}/app ${root}/common ${tc6} ${tc6}/libtc6 ${lwip}/port ${lwip}/src/include
     ${board}/board ${board}/generate/include ${rtd}/include ${rtd}/BaseNXP/header
     ${rtd}/BaseNXP/include ${rtd}/Platform/include ${rtd}/Platform/startup/include)

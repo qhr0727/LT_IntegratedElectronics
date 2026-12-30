@@ -25,6 +25,7 @@ typedef struct
     Jy901sData data;
     Jy901sReadState readState;
     bool angleValid; /**< 角度帧通过校验且帧龄未超过 300 ms。 */
+    bool gyroValid;  /**< 角速度帧独立计时，可在没有角度帧时使用。 */
 } Jy901sSnapshot;
 
 /** @brief 调度器启动前注册 UART0 收发并创建控制任务，每次上电调用一次。 */

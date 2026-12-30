@@ -1,4 +1,4 @@
-/** @file board_gpio_config.h  S32K396 176LQFP，LAN8651 独立控制引脚。 */
+/** @file board_gpio_config.h  S32K396 176LQFP，LAN8651 控制引脚与板载按键。 */
 #ifndef BOARD_S32K396_EMPTY_GPIO_CONFIG_H
 #define BOARD_S32K396_EMPTY_GPIO_CONFIG_H
 
@@ -18,6 +18,12 @@ static const board_gpio_config_t board_gpio_configs[] =
         .pin = { .port = 1U, .pin = 15U },
         .direction = BOARD_GPIO_INPUT, .pull = BOARD_GPIO_PULL_UP,
         .trigger = BOARD_GPIO_IRQ_FALLING, .irq_priority = 6U
+    },
+    /* 2：PTB16 User_SW1，按下为高，软件定时采样，无需占用 EIRQ30。 */
+    [2] = {
+        .pin = { .port = 1U, .pin = 16U },
+        .direction = BOARD_GPIO_INPUT, .pull = BOARD_GPIO_PULL_DOWN,
+        .trigger = BOARD_GPIO_IRQ_NONE
     }
 };
 

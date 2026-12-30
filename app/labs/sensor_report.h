@@ -20,8 +20,8 @@ size_t SensorReport_Format(char *text, size_t size);
 
 #if (CONFIG_CYBERGEAR_ENABLE == 1)
 /**
- * @brief 注册 UART2 发送资源和周期上报任务。
- * @pre 调度器尚未启动，UART2 硬件及 JY901S、SBUS 应用均已初始化。
+ * @brief 注册逻辑 UART3（396 的 LPUART2）发送资源，周期上报传感器和 SW1 计数。
+ * @pre 调度器尚未启动，上报串口、JY901S、SBUS 和启用的按键应用已初始化。
  * @return 成功返回 pdPASS，注册任一任务失败返回 pdFAIL。
  */
 BaseType_t SensorReport_Init(void);

@@ -7,7 +7,8 @@
 enum
 {
     APP_GPIO_LAN8651_RST = 0U,
-    APP_GPIO_LAN8651_IRQ = 1U
+    APP_GPIO_LAN8651_IRQ = 1U,
+    APP_GPIO_USER_SW1    = 2U
 };
 
 #endif /* APP_GPIO_CHANNELS_H */

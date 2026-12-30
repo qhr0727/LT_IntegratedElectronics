@@ -33,6 +33,13 @@
 
 #include "lan8651/lan8651_app.h"
 
+#if defined(CONFIG_SENSOR_REPORT_ENABLE) && (CONFIG_SENSOR_REPORT_ENABLE == 1)
+#include "button/button.h"
+#include "jy901s/jy901s.h"
+#include "labs/sensor_report.h"
+#include "sbus/sbus.h"
+#endif
+
 #if (CONFIG_CYBERGEAR_ENABLE == 1)
 #include "cybergear/cybergear_app.h"
 #include "protocol/board_can.h"
@@ -49,7 +56,9 @@ typedef enum
     BOOT_CAN,
     BOOT_APPLICATIONS,
     BOOT_SCHEDULER,
-    BOOT_SCHEDULER_RETURNED
+    BOOT_SCHEDULER_RETURNED,
+    BOOT_SENSOR_UARTS,
+    BOOT_SENSOR_APPS
 } BootStage;
 
 static volatile BootStage s_bootStage;
@@ -61,6 +70,15 @@ static bool Applications_Init(void)
     {
         return false;
     }
+
+#if defined(CONFIG_SENSOR_REPORT_ENABLE) && (CONFIG_SENSOR_REPORT_ENABLE == 1)
+    s_bootStage = BOOT_SENSOR_UARTS;
+    if (!Uart_InitHardware(APP_UART_JY901S) || !Uart_InitHardware(APP_UART_SBUS) ||
+        !Uart_InitHardware(APP_UART_REPORT))
+    {
+        return false;
+    }
+#endif
 
     s_bootStage = BOOT_CAN;
 #if (CONFIG_CYBERGEAR_ENABLE == 1)
@@ -84,6 +102,16 @@ static bool Applications_Init(void)
     {
         return false;
     }
+#endif
+
+#if defined(CONFIG_SENSOR_REPORT_ENABLE) && (CONFIG_SENSOR_REPORT_ENABLE == 1)
+    s_bootStage = BOOT_SENSOR_APPS;
+    if ((Jy901s_Init() != pdPASS) || (Sbus_Init() != pdPASS) ||
+        (Button_Init() != pdPASS) || (SensorReport_Init() != pdPASS))
+    {
+        return false;
+    }
+    s_bootStage = BOOT_APPLICATIONS;
 #endif
 
     if (Lan8651App_Init() != pdPASS)

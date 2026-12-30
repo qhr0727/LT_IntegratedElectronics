@@ -126,5 +126,7 @@ if(S32K396_LAN_FIRMWARE)
     if(S32K396_LAN_TESTS)
         add_test(NAME s32k396_lan8651_firmware COMMAND ${HOST_PYTHON} -B
             ${root}/test/s32k396_lan8651/network.py ${CMAKE_NM} $<TARGET_FILE:s32k396_lan8651>)
+        add_test(NAME s32k396_combined_apps COMMAND ${HOST_PYTHON} -B
+            ${root}/test/s32k396_lan8651/combined_apps.py ${CMAKE_NM} $<TARGET_FILE:s32k396_lan8651>)
     endif()
 endif()

@@ -33,6 +33,12 @@ void Jy901s_Parse(void *context, const uint8_t *data, size_t size)
                 rx->angleExpired = false;
                 updated = true;
             }
+            else if (latest.lastType == JY901S_TYPE_GYRO)
+            {
+                rx->gyroAt = now;
+                rx->gyroExpired = false;
+                updated = true;
+            }
             else if (latest.lastType == JY901S_TYPE_REGISTERS)
             {
                 rx->replyAt = now;

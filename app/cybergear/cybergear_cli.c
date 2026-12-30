@@ -174,6 +174,16 @@ static bool Parse(char **v, size_t n, CyberGear_Command *cmd)
             }
         }
     }
+    if ((n == 2U) && Equal(verb, "scope"))
+    {
+        if (Equal(v[1], "off"))
+        {
+            cmd->op = CG_CMD_STOP;
+            return true;
+        }
+        cmd->op = CG_CMD_SCOPE;
+        return Equal(v[1], "on");
+    }
     if (Equal(verb, "enable") && (n <= 2U))
     {
         cmd->op = CG_CMD_ENABLE;

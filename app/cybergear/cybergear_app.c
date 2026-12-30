@@ -1,6 +1,6 @@
 /**
  * @file cybergear_app.c
- * @brief UART1 调试台。RX 只解析入队，控制任务独占电机和事务，TX 由 UART Drivers 发送。
+ * @brief 主机串口调试台。RX 只解析入队，控制任务独占电机和事务，TX 由 UART Drivers 发送。
  * @details 所有事务均为非阻塞状态转移。类型 2 不含请求序号，故每次仅保留一个请求。
  */
 #include "cybergear_app.h"
@@ -12,11 +12,14 @@
 #include <string.h>
 
 #include "cybergear_cli.h"
+#include "cybergear_scope.h"
 #include "task.h"
 #include "uart_channels.h"
 
 #define PORT_ID          APP_UART_HOST
 #define REPLY_TICKS      pdMS_TO_TICKS(100U)
+#define SCOPE_GAP_TICKS  pdMS_TO_TICKS(100U)   /* 实测约 10 ms 一对采样。 */
+#define SCOPE_ARM_TICKS  pdMS_TO_TICKS(30000U) /* 模式和零目标校验仅限本次使用。 */
 #define START_POSITION_TOL_RAD (0.001F)  /* 待机时 loc_ref 会随机械角微动，台架曾测得约 0.00025 rad。 */
 #define COMMAND_DEPTH    8U
 #define FRAME_DEPTH      16U
@@ -35,8 +38,31 @@ static QueueHandle_t s_commands;
 static StaticTask_t s_task;
 static StackType_t s_stack[1280U];
 
-/** @brief 只有收到复位状态、模式读回一致、使能反馈为运行后才依次开放后续命令。 */
-typedef enum { UNKNOWN, STOPPED, PREPARED, RUNNING } MotorState;
+/* STOP 独立于普通命令队列。清除积压命令不能同时丢掉一个新到的停机请求。 */
+static bool s_stopRequested;
+
+/** @brief 本地控制状态。只有本机收到有效类型 2 才进入 STOPPED 或 RUNNING。 */
+typedef enum
+{
+    UNKNOWN, STOP_UNSENT, STOP_UNCONFIRMED, STOPPED, PREPARED, ENABLE_REQUESTED, RUNNING
+} MotorState;
+
+typedef enum { SCOPE_OFF, SCOPE_CHECKING, SCOPE_READY, SCOPE_LIVE } ScopePhase;
+typedef struct
+{
+    ScopePhase phase;
+    TickType_t armedAt;
+    TickType_t firstAt;
+    TickType_t pairAt;
+    bool first;
+    bool havePair;
+    uint32_t busOffCount;
+    uint32_t txFailed;
+    uint32_t rxDrops;
+    uint32_t overflows;
+    uint32_t subDrops;
+} ScopeSession;
+
 typedef enum
 {
     IDLE, WAIT_STOP, WAIT_ID, WAIT_NEW_ID, WAIT_BAUD, WAIT_READ, WAIT_MODE,
@@ -48,6 +74,8 @@ typedef struct
 {
     CyberGear_Device device;
     MotorState state;
+    bool requireStop;             /**< 使能入队后锁定当前地址，直到收到本机停机确认。 */
+    ScopeSession scope;
     Pending pending;
     TickType_t sentAt;
     uint16_t index;                /**< 类型 17 必须匹配的参数。 */
@@ -141,7 +169,10 @@ static void QueueCommand(const CyberGear_Command *cmd)
 {
     if (cmd->op == CG_CMD_STOP)
     {
-        (void)xQueueReset(s_commands);
+        taskENTER_CRITICAL();
+        s_stopRequested = true;
+        taskEXIT_CRITICAL();
+        return;
     }
     if (xQueueSend(s_commands, cmd, 0U) != pdPASS)
     {
@@ -186,38 +217,58 @@ static void ReceiveTask(void *argument)
     }
 }
 
-/** @brief 收回本地控制权限并取消周期查询，等待真实停机回包。已交给 BSP 的帧无法撤回。 */
-static void Stop(bool clear)
+static bool Active(void)
 {
-    s.state = UNKNOWN;
-    s.watch = 0U;
-    s.pending = IDLE;
-    const Can_Status result = CyberGear_Stop(&s.device, clear);
-    if (result == CAN_OK)
-    {
-        s.pending = WAIT_STOP;
-        s.sentAt = xTaskGetTickCount();
-    }
-    else
-    {
-        Print("ERR STOP unsent CAN=%u, check power!\r\n", (unsigned)result);
-    }
+    return (s.state == RUNNING) || (s.state == ENABLE_REQUESTED);
 }
 
-/** @brief 控制失败后清掉未执行的命令。运行或已提交使能时尽力发送一次停机。 */
-static void AbortCommand(const char *reason)
+static void Revoke(void)
 {
-    const bool active = (s.state == RUNNING) || (s.pending == WAIT_ENABLE);
-    const bool stopping = (s.pending == WAIT_STOP);
     (void)xQueueReset(s_commands);
     s.state = UNKNOWN;
     s.watch = 0U;
     s.pending = IDLE;
-    if (active)
+    s.scope = (ScopeSession){0};
+}
+
+/** @brief 立即收回本地权限。已提交的 STOP 不重发，驱动受理与电机复位分开报告。 */
+static void Stop(bool clear)
+{
+    Revoke();
+    const Can_Status result = CyberGear_Stop(&s.device, clear);
+    if (result == CAN_OK)
+    {
+        s.state = STOP_UNCONFIRMED;
+        s.pending = WAIT_STOP;
+        s.sentAt = xTaskGetTickCount();
+        Print("TX STOP queued%s, awaiting state=0\r\n", clear ? " (clear)" : "");
+    }
+    else
+    {
+        s.state = STOP_UNSENT;
+        Print("ERR STOP unsent CAN=%u, check power!\r\n", (unsigned)result);
+    }
+}
+
+/** @brief 任何已提交使能的会话发生异常，都要尝试一次停机，包括尚无状态回包的会话。 */
+static void AbortCommand(const char *reason)
+{
+    if (Active())
     {
         Stop(false);
     }
-    Print("ERR %s%s\r\n", reason, stopping ? ", STOP unconfirmed!" : "");
+    else if ((s.state == STOP_UNCONFIRMED) || (s.state == STOP_UNSENT))
+    {
+        /* 查询超时等后续错误也不能抹掉未确认的停机状态。 */
+        s.pending = IDLE;
+        s.watch = 0U;
+        (void)xQueueReset(s_commands);
+    }
+    else
+    {
+        Revoke();
+    }
+    Print("ERR %s\r\n", reason);
 }
 
 /** @brief 受理只代表驱动入队成功，尚需等待相应的协议反馈。 */
@@ -249,11 +300,71 @@ static void Prime(uint16_t index, float value)
     Expect(CyberGear_Write(&s.device, index, value), PRIME_TARGET);
 }
 
-/** @brief 限时从提交使能时开始，查询和运控指令不延长运行时间。 */
+/** @brief 公共统计不包括本订阅的队满计数，仅取计数快照，不操作驱动队列。 */
+static uint32_t SubscriptionDrops(void)
+{
+    taskENTER_CRITICAL();
+    const uint32_t drops = s_canRx.object->dropCount;
+    taskEXIT_CRITICAL();
+    return drops;
+}
+
+/** @brief 共存期间无法依赖每条命令的回包，额外检查总线异常、接收丢帧与发送积压。 */
+static bool ScopeBusOK(bool sending)
+{
+    Can_Stats stats;
+    if ((Can_GetStats(s.device.bus, &stats) != CAN_OK) || stats.busOff ||
+        (stats.busOffCount != s.scope.busOffCount) || (stats.txFailed != s.scope.txFailed) ||
+        (stats.rxDropCount != s.scope.rxDrops) || (stats.rxOverflows != s.scope.overflows) ||
+        (SubscriptionDrops() != s.scope.subDrops))
+    {
+        AbortCommand("scope CAN error");
+        return false;
+    }
+    if ((stats.txUsed != 0U) && ((TickType_t)(xTaskGetTickCount() - s.sentAt) >= REPLY_TICKS))
+    {
+        AbortCommand("scope TX stalled");
+        return false;
+    }
+    if (sending && (stats.txUsed != 0U))
+    {
+        Print("ERR CAN busy, command rejected\r\n");
+        return false;
+    }
+    return true;
+}
+
+/** @brief 仅在普通应答仍可用时准备。进入共存不改变原运行期限，也不会自动使能。 */
+static void ArmScope(void)
+{
+    Can_Stats stats;
+    if ((Can_GetStats(s.device.bus, &stats) != CAN_OK) || stats.busOff)
+    {
+        AbortCommand("scope CAN unavailable");
+        return;
+    }
+    s.pending = IDLE;
+    s.scope = (ScopeSession){
+        .phase = SCOPE_READY, .armedAt = xTaskGetTickCount(),
+        .busOffCount = stats.busOffCount, .txFailed = stats.txFailed, .rxDrops = stats.rxDropCount,
+        .overflows = stats.rxOverflows, .subDrops = SubscriptionDrops()
+    };
+    Print("SCOPE ready, start PC plot only, wait for SCOPE live\r\n");
+}
+
+/** @brief 限时从提交使能时开始。绘图只允许发出请求，收到运行态之前一直标为未确认。 */
 static void Enable(void)
 {
     s.enableAt = xTaskGetTickCount();
-    Expect(CyberGear_Enable(&s.device), WAIT_ENABLE);
+    const Can_Status result = CyberGear_Enable(&s.device);
+    const bool scoped = s.scope.phase == SCOPE_LIVE;
+    Expect(result, scoped ? IDLE : WAIT_ENABLE);
+    if (result == CAN_OK)
+    {
+        s.requireStop = true;
+        s.state = ENABLE_REQUESTED;
+        Print("TX ENABLE queued, %s\r\n", scoped ? "unconfirmed (scope)" : "awaiting state=2");
+    }
 }
 
 /** @brief 通过模式复核后才允许设置初始目标，各模式只使用自身的目标量。 */
@@ -269,6 +380,26 @@ static void BeginEnable(void)
     }
 }
 
+/** @brief 仅匹配当前模式的运动目标可以不等待状态帧，调参和限值不能走这条路径。 */
+static bool CanSetTarget(void)
+{
+    if (s.scope.phase == SCOPE_OFF)
+    {
+        return s.state == RUNNING;
+    }
+    return (s.scope.phase == SCOPE_LIVE) && Active();
+}
+
+static void TargetSent(Can_Status result)
+{
+    const bool scoped = s.scope.phase == SCOPE_LIVE;
+    Expect(result, scoped ? IDLE : WAIT_FEEDBACK);
+    if (scoped && (result == CAN_OK))
+    {
+        Print("TX target queued, unconfirmed (scope)\r\n");
+    }
+}
+
 /** @brief 通用 write 与快捷指令共用一道检查，禁止绕过模式、使能或停机条件。 */
 static void WriteParameter(uint16_t index, float value)
 {
@@ -276,6 +407,25 @@ static void WriteParameter(uint16_t index, float value)
     if ((p == NULL) || !p->writable)
     {
         Print("ERR read-only or unknown\r\n");
+        return;
+    }
+    if ((index == CG_IQ_REF) || (index == CG_SPD_REF) || (index == CG_LOC_REF))
+    {
+        const uint16_t permitted[] = {0U, CG_LOC_REF, CG_SPD_REF, CG_IQ_REF};
+        if ((permitted[s.mode] != index) || !CanSetTarget())
+        {
+            Print("ERR target rejected, check status\r\n");
+            return;
+        }
+        if ((s.scope.phase == SCOPE_OFF) || ScopeBusOK(true))
+        {
+            TargetSent(CyberGear_Write(&s.device, index, value));
+        }
+        return;
+    }
+    if (s.scope.phase != SCOPE_OFF)
+    {
+        Print("ERR scope accepts motion targets only\r\n");
         return;
     }
     if (index == CG_RUN_MODE)
@@ -290,17 +440,9 @@ static void WriteParameter(uint16_t index, float value)
         Expect(CyberGear_Write(&s.device, index, value), WAIT_MODE);
         return;
     }
-    if ((index == CG_IQ_REF) || (index == CG_SPD_REF) || (index == CG_LOC_REF))
-    {
-        const uint16_t permitted[] = {0U, CG_LOC_REF, CG_SPD_REF, CG_IQ_REF};
-        if ((s.state != RUNNING) || (permitted[s.mode] != index))
-        {
-            Print("ERR enable matching mode first\r\n");
-            return;
-        }
-    }
-    else if ((s.state == UNKNOWN) || ((s.state == RUNNING) &&
-             (index != CG_LIMIT_CUR) && (index != CG_LIMIT_SPD) && (index != CG_LIMIT_TORQUE)))
+    if (((s.state != STOPPED) && (s.state != PREPARED)) &&
+        ((s.state != RUNNING) || ((index != CG_LIMIT_CUR) && (index != CG_LIMIT_SPD) &&
+                                  (index != CG_LIMIT_TORQUE))))
     {
         Print("ERR stop before tuning\r\n");
         return;
@@ -308,33 +450,82 @@ static void WriteParameter(uint16_t index, float value)
     Expect(CyberGear_Write(&s.device, index, value), WAIT_FEEDBACK);
 }
 
+/** @brief 运行中可交接所有模式。未使能时只允许预先校验可安全归零的目标。 */
+static void StartScope(void)
+{
+    if (s.scope.phase != SCOPE_OFF)
+    {
+        Print("ERR scope already selected, check status\r\n");
+    }
+    else if (s.state == RUNNING)
+    {
+        s.watch = 0U;
+        ArmScope();
+    }
+    else if ((s.state == PREPARED) && ((s.mode == CG_SPEED) || (s.mode == CG_CURRENT)))
+    {
+        s.watch = 0U;
+        s.scope.phase = SCOPE_CHECKING;
+        Request(CG_RUN_MODE, CHECK_BEFORE_ENABLE);
+    }
+    else
+    {
+        Print("ERR verify speed/current mode or enable normally before scope on\r\n");
+    }
+}
+
+static void Status(void)
+{
+    static const char *const states[] = {
+        "unknown", "stop-unsent", "stop-unconfirmed", "stopped", "prepared",
+        "enable-unconfirmed", "running"
+    };
+    static const char *const phases[] = {"off", "checking", "ready", "live"};
+    static const char *const pending[] = {
+        "idle", "stop", "id", "setid", "baud", "read", "mode", "verify-mode",
+        "check-mode", "position", "prime", "verify-target", "enable", "feedback"
+    };
+    Print("LOCAL host=0x%02X motor=%u %s mode=%d scope=%s pending=%s "
+          "lastFault21=0x%08lX lastWarn21=0x%08lX lostText=%lu\r\n",
+          (unsigned)s.device.hostId, (unsigned)s.device.motorId, states[s.state],
+          ((s.state == PREPARED) || Active()) ? (int)s.mode : -1, phases[s.scope.phase],
+          pending[s.pending], (unsigned long)s.fault, (unsigned long)s.warning,
+          (unsigned long)s.lostText);
+}
+
 /** @brief 本地命令只改变台架状态。setid 与 target 分别修改电机和选择本机访问的地址。 */
 static void Execute(const CyberGear_Command *cmd)
 {
     const uint32_t arg = cmd->argument;
+    if ((s.scope.phase != SCOPE_OFF) && (cmd->op != CG_CMD_HELP) &&
+        (cmd->op != CG_CMD_PARAMS) && (cmd->op != CG_CMD_STATUS) &&
+        (cmd->op != CG_CMD_SCOPE) && (cmd->op != CG_CMD_STOP) &&
+        (cmd->op != CG_CMD_ENABLE) && (cmd->op != CG_CMD_WRITE) && (cmd->op != CG_CMD_MIT))
+    {
+        Print("ERR scope active, stop before configuration or polling\r\n");
+        return;
+    }
     switch (cmd->op)
     {
         case CG_CMD_HELP:
             Print("id | status | params | read NAME | write NAME VALUE | watch NAME MS | watch off\r\n"
                   "stop | mode mit/position/speed/current | enable [100..60000 ms] | speed V | current A | position P\r\n");
+            Print("scope on (before plot) | scope off (stop) | disable (stop)\r\n");
             Print("mit P V KP KD Nm | target ID | zero confirm | clear confirm | setid ID confirm | baud KBPS confirm\r\n");
             break;
         case CG_CMD_PARAMS:
             PrintParameters();
             break;
         case CG_CMD_STATUS:
-        {
-            static const char *const names[] = {"unknown", "stopped", "prepared", "running"};
-            Print("LOCAL host=0x%02X motor=%u %s mode=%d lastFault21=0x%08lX lastWarn21=0x%08lX lostText=%lu\r\n",
-                  (unsigned)s.device.hostId, (unsigned)s.device.motorId, names[s.state],
-                  ((s.state == PREPARED) || (s.state == RUNNING)) ? (int)s.mode : -1,
-                  (unsigned long)s.fault, (unsigned long)s.warning, (unsigned long)s.lostText);
+            Status();
             break;
-        }
+        case CG_CMD_SCOPE:
+            StartScope();
+            break;
         case CG_CMD_TARGET:
-            if ((s.state == RUNNING) || (arg == s.device.hostId))
+            if (s.requireStop || (arg == s.device.hostId))
             {
-                Print("ERR active or reserved address\r\n");
+                Print("ERR need confirmed stop or address reserved\r\n");
                 break;
             }
             s.device.motorId = (uint8_t)arg;
@@ -383,6 +574,19 @@ static void Execute(const CyberGear_Command *cmd)
             WriteParameter(cmd->index, cmd->value);
             break;
         case CG_CMD_ENABLE:
+            if (s.scope.phase != SCOPE_OFF)
+            {
+                if ((s.scope.phase != SCOPE_LIVE) || (s.state != PREPARED))
+                {
+                    Print("ERR need SCOPE live and unused preparation\r\n");
+                }
+                else if (ScopeBusOK(true))
+                {
+                    s.duration = pdMS_TO_TICKS(arg);
+                    Enable();
+                }
+                break;
+            }
             if (s.state == PREPARED)
             {
                 /* 在 mode 和 enable 之间电机可能复位，不能只信任上一次的运行模式。 */
@@ -395,13 +599,13 @@ static void Execute(const CyberGear_Command *cmd)
             }
             break;
         case CG_CMD_MIT:
-            if ((s.state == RUNNING) && (s.mode == CG_MOTION))
-            {
-                Expect(CyberGear_Control(&s.device, &cmd->motion), WAIT_FEEDBACK);
-            }
-            else
+            if ((s.mode != CG_MOTION) || !CanSetTarget())
             {
                 Print("ERR enable mit first\r\n");
+            }
+            else if ((s.scope.phase == SCOPE_OFF) || ScopeBusOK(true))
+            {
+                TargetSent(CyberGear_Control(&s.device, &cmd->motion));
             }
             break;
         case CG_CMD_WATCH:
@@ -467,13 +671,17 @@ static void OnParameter(uint16_t index, float value)
             Prime(CG_LOC_REF, value);
             break;
         case VERIFY_TARGET:
-            if (InitialTargetMatches(index, value))
+            if (!InitialTargetMatches(index, value))
             {
-                Enable();
+                AbortCommand("initial reference readback");
+            }
+            else if (s.scope.phase == SCOPE_CHECKING)
+            {
+                ArmScope();
             }
             else
             {
-                AbortCommand("initial reference readback");
+                Enable();
             }
             break;
         default:
@@ -485,23 +693,34 @@ static void OnParameter(uint16_t index, float value)
 static void OnFeedback(const CyberGear_Feedback *f)
 {
     const Pending previous = s.pending;
-    /* stop 抢占上一事务后，旧的运行状态可能才到达，仍需等到复位或停机超时。 */
-    if ((previous == WAIT_STOP) && (f->state != 0U))
+    /* 停机可抢占未完成的运动。旧运行回包、故障和标定状态均不得解除停机锁。 */
+    if (previous == WAIT_STOP)
     {
-        return;
+        if ((f->state != 0U) || (f->faults != 0U))
+        {
+            PrintFeedback(f);
+            return;
+        }
     }
-    if ((f->faults != 0U) || (f->state == 1U) || (f->state == 3U) ||
-        (((s.state == RUNNING) || (previous == WAIT_ENABLE)) && (f->state != 2U)) ||
-        ((s.state != RUNNING) && (previous != WAIT_ENABLE) && (f->state != 0U)))
+    else if ((f->faults != 0U) || (f->state != (Active() ? 2U : 0U)))
     {
         PrintFeedback(f);
         AbortCommand("motor fault or unexpected state");
+        return;
+    }
+    else if (s.state == ENABLE_REQUESTED)
+    {
+        s.state = RUNNING;
+        s.pending = IDLE;
+        Print("OK enabled, timed stop active\r\n");
+        PrintFeedback(f);
         return;
     }
 
     switch (previous)
     {
         case WAIT_STOP:
+            s.requireStop = false;
             s.state = STOPPED;
             s.pending = IDLE;
             Print("OK stopped\r\n");
@@ -512,11 +731,6 @@ static void OnFeedback(const CyberGear_Feedback *f)
         case PRIME_TARGET:
             Request(s.index, VERIFY_TARGET);
             return;
-        case WAIT_ENABLE:
-            s.state = RUNNING;
-            s.pending = IDLE;
-            Print("OK enabled, timed stop active\r\n");
-            break;
         case WAIT_FEEDBACK:
             s.pending = IDLE;
             break;
@@ -526,9 +740,73 @@ static void OnFeedback(const CyberGear_Feedback *f)
     PrintFeedback(f);
 }
 
-/** @brief 分地址、类型处理回复。只有目标新地址的 UID 回包才能切换本地寻址。 */
-static void HandleFrame(const Can_Frame *frame)
+/** @brief 只接受本次准备之后、同一电机按顺序发送的两对分片。
+ * @note 驱动无 RX 时间戳。同一轮积压的多对样本不能独自开启共存，载荷不参与状态判断。
+ */
+static void ObserveScope(uint32_t id, TickType_t now)
 {
+    const uint32_t motor = (uint32_t)s.device.motorId << 8U;
+    if ((s.scope.phase != SCOPE_READY) && (s.scope.phase != SCOPE_LIVE))
+    {
+        return;
+    }
+    if (id == (CG_SCOPE_FIRST | motor))
+    {
+        s.scope.first = true;
+        s.scope.firstAt = now;
+    }
+    else if ((id == (CG_SCOPE_SECOND | motor)) && s.scope.first)
+    {
+        s.scope.first = false;
+        if ((TickType_t)(now - s.scope.firstAt) >= SCOPE_GAP_TICKS)
+        {
+            return;
+        }
+        const TickType_t gap = now - s.scope.pairAt;
+        if ((s.scope.phase == SCOPE_READY) && s.scope.havePair && (gap != 0U) &&
+            (gap < SCOPE_GAP_TICKS))
+        {
+            s.scope.phase = SCOPE_LIVE;
+            Print("SCOPE live, %s\r\n", Active() ? "targets allowed" : "send enable [ms]");
+        }
+        s.scope.havePair = true;
+        s.scope.pairAt = now;
+    }
+}
+
+/** @brief PC 配置示波器不会抢占控制，PC 改动目标、模式等会使 MCU 原校验失效。 */
+static bool PeerControl(uint32_t id)
+{
+    const uint32_t type = (id & CAN_EFF_MASK) >> 24U;
+    if (type == 1U)
+    {
+        return (uint8_t)id == s.device.motorId;
+    }
+    return ((id & 0xFFFFU) == (CG_PC_SOURCE | s.device.motorId)) &&
+           ((type == 3U) || (type == 4U) || (type == 6U) || (type == 7U) ||
+            (type == 18U) || (type == 22U));
+}
+
+/** @brief 分地址、类型处理回复。只有目标新地址的 UID 回包才能切换本地寻址。 */
+static void HandleFrame(const Can_Frame *frame, TickType_t receivedAt, bool acceptReply)
+{
+    if ((frame->len != 8U) || ((frame->can_id & ~CAN_EFF_MASK) != CAN_EFF_FLAG))
+    {
+        return;
+    }
+    if ((frame->can_id & 0x1F000000U) == 0x0A000000U)
+    {
+        ObserveScope(frame->can_id, receivedAt);
+        return;
+    }
+    if (PeerControl(frame->can_id))
+    {
+        if ((s.state == PREPARED) || (s.state == STOPPED) || Active())
+        {
+            AbortCommand("external control detected, use one controller");
+        }
+        return;
+    }
     CyberGear_Device source = s.device;
     CyberGear_Reply reply;
     if ((s.pending == WAIT_NEW_ID) && ((frame->can_id & 0x1F000000U) == 0U))
@@ -536,6 +814,12 @@ static void HandleFrame(const Can_Frame *frame)
         source.motorId = s.nextId;
     }
     if (!CyberGear_Decode(&source, frame, &reply))
+    {
+        return;
+    }
+    /* 本轮刚发出的请求不能由同一批积压帧确认，故障信息仍需立即处理。 */
+    if (!acceptReply && (reply.type != CG_FAULT) &&
+        ((reply.type != CG_FEEDBACK) || (reply.data.feedback.faults == 0U)))
     {
         return;
     }
@@ -582,53 +866,114 @@ static void HandleFrame(const Can_Frame *frame)
     }
 }
 
-/** @brief 每轮先处理停机和期限，再分批消费接收队列，防止连续反馈阻塞串口命令。 */
+/** @brief 先检查不可续期的运行期限和采样连续性，再处理本轮回包。 */
+static bool CheckLimits(TickType_t now)
+{
+    taskENTER_CRITICAL();
+    const bool stop = s_stopRequested;
+    s_stopRequested = false;
+    taskEXIT_CRITICAL();
+    if (stop)
+    {
+        Stop(false);
+        return false;
+    }
+    if (Active() && ((TickType_t)(now - s.enableAt) >= s.duration))
+    {
+        Stop(false);
+        Print("TIME limit, stop requested\r\n");
+        return false;
+    }
+    if ((s.scope.phase == SCOPE_READY) || (s.scope.phase == SCOPE_LIVE))
+    {
+        if ((s.scope.phase == SCOPE_LIVE) &&
+            ((TickType_t)(now - s.scope.pairAt) >= SCOPE_GAP_TICKS))
+        {
+            AbortCommand("scope stream lost");
+            return false;
+        }
+        if ((!Active() || (s.scope.phase == SCOPE_READY)) &&
+            ((TickType_t)(now - s.scope.armedAt) >= SCOPE_ARM_TICKS))
+        {
+            AbortCommand("scope preparation expired");
+            return false;
+        }
+        return ScopeBusOK(false);
+    }
+    return true;
+}
+
+/** @brief 先抢占停机，再处理已收到的应答，最后处理普通超时和串口命令。 */
 static void Service(void)
 {
     CyberGear_Command cmd;
-    Can_Frame frame;
-    TickType_t now = xTaskGetTickCount();
-    if ((xQueuePeek(s_commands, &cmd, 0U) == pdPASS) && (cmd.op == CG_CMD_STOP))
+    /* 先固定本轮已经到达的帧。处理时发起的新事务，其快速回复留给下一轮。 */
+    Can_Frame batch[FRAME_DEPTH];
+    size_t count = 0U;
+    Can_Status result = CAN_TIMEOUT;
+    while (count < FRAME_DEPTH)
     {
-        (void)xQueueReceive(s_commands, &cmd, 0U);
-        Stop(false);
-    }
-    else if (((s.state == RUNNING) || (s.pending == WAIT_ENABLE)) &&
-             ((TickType_t)(now - s.enableAt) >= s.duration))
-    {
-        (void)xQueueReset(s_commands);
-        Stop(false);
-        Print("TIME limit, stop requested\r\n");
-    }
-    else if ((s.pending != IDLE) && ((TickType_t)(now - s.sentAt) >= REPLY_TICKS))
-    {
-        AbortCommand("response timeout");
-    }
-
-    for (size_t i = 0U; i < FRAME_DEPTH; ++i)
-    {
-        if (Can_Read(&s_canRx, &frame, 0U) != CAN_OK)
+        result = Can_Read(&s_canRx, &batch[count], 0U);
+        if (result != CAN_OK)
         {
             break;
         }
-        HandleFrame(&frame);
+        ++count;
+    }
+    const TickType_t receivedAt = xTaskGetTickCount();
+    bool acceptReply = CheckLimits(receivedAt);
+    if ((result != CAN_OK) && (result != CAN_TIMEOUT) && (s.pending != WAIT_STOP) &&
+        (Active() || (s.state == PREPARED) || (s.pending != IDLE)))
+    {
+        AbortCommand("CAN receive error");
+        acceptReply = false;
+    }
+    /* 没有硬件时间戳，过期的读回不能触发使能。恰在截止 tick 收到则先处理。 */
+    if ((s.pending != IDLE) && ((TickType_t)(receivedAt - s.sentAt) > REPLY_TICKS))
+    {
+        acceptReply = false;
+    }
+    for (size_t i = 0U; i < count; ++i)
+    {
+        const Pending before = s.pending;
+        HandleFrame(&batch[i], receivedAt, acceptReply);
+        if (s.pending != before)
+        {
+            acceptReply = false;
+        }
+    }
+
+    const TickType_t now = xTaskGetTickCount();
+    if ((s.pending != IDLE) && ((TickType_t)(now - s.sentAt) >= REPLY_TICKS))
+    {
+        if (s.pending == WAIT_STOP)
+        {
+            s.pending = IDLE;
+            Print("WARN STOP unconfirmed, check motor and retry stop with plot off\r\n");
+        }
+        else
+        {
+            AbortCommand("response timeout");
+        }
+        return;
     }
     if (s.pending != IDLE)
     {
+        if ((xQueuePeek(s_commands, &cmd, 0U) == pdPASS) && (cmd.op == CG_CMD_STATUS) &&
+            (xQueueReceive(s_commands, &cmd, 0U) == pdPASS))
+        {
+            Status();
+        }
         return;
     }
     if (xQueueReceive(s_commands, &cmd, 0U) == pdPASS)
     {
         Execute(&cmd);
     }
-    else if (s.watch != 0U)
+    else if ((s.watch != 0U) && ((TickType_t)(now - s.sampledAt) >= s.interval))
     {
-        now = xTaskGetTickCount();
-        if ((TickType_t)(now - s.sampledAt) >= s.interval)
-        {
-            s.sampledAt = now;
-            Request(s.watch, WAIT_READ);
-        }
+        s.sampledAt = now;
+        Request(s.watch, WAIT_READ);
     }
 }
 
@@ -646,12 +991,15 @@ static void ControlTask(void *argument)
 
 BaseType_t CyberGearApp_Init(void)
 {
-    /* 硬件已按地址和故障类型筛选。此处进一步排除其它协议，库内再核对源和目标。 */
+    /* 订阅电机协议与 PC 观察帧，控制任务再按当前电机地址核对。 */
     static const Can_Filter filters[] = {
         {CAN_EFF_FLAG | 0x000000FEU, FRAME_TYPE_MASK | 0xFFU},
         {CAN_EFF_FLAG | 0x02000000U | CYBERGEAR_HOST_ID, FRAME_TYPE_MASK | 0xFFU},
         {CAN_EFF_FLAG | 0x11000000U | CYBERGEAR_HOST_ID, FRAME_TYPE_MASK | 0xFFU},
-        {CAN_EFF_FLAG | 0x15000000U, FRAME_TYPE_MASK}
+        {CAN_EFF_FLAG | 0x15000000U, FRAME_TYPE_MASK},
+        CG_SCOPE_FILTER,
+        CG_PC_FILTER,
+        CG_MOTION_FILTER
     };
     const Can_SubscribeConfig sub = {CAN_INSTANCE_0, filters, ARRAY_SIZE(filters)};
     const UartRx_Config rx = {

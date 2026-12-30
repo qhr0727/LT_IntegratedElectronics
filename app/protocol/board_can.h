@@ -16,7 +16,7 @@
 #define BOARD_FRAME_MASK      (CAN_EFF_FLAG | CAN_RTR_FLAG)
 
 /**
- * @brief 调度前按电机台架或板间实验选择两条扩展数据帧过滤规则。
+ * @brief 调度前按电机台架或板间实验选择扩展数据帧过滤规则。
  * @pre Hardware_Init 已完成，应用尚未注册。
  * @return 转发 Can_Init 的状态。CAN_OK 表示可以开始注册 APP。
  */

@@ -21,7 +21,10 @@ static size_t used;
 static Can_Frame sent, incoming;
 static bool ready;
 static int transmissions;
-static Can_Filter hardware[2];
+int critical;
+static Can_Stats stats;
+static Can_Filter hardware[5];
+static Can_SubObject *subscriber;
 static Can_SubscribeConfig subscription;
 static Can_Status transmitStatus;
 static const CyberGear_Device device = {CAN_INSTANCE_0, 0x7EU, 1U};
@@ -88,7 +91,7 @@ BaseType_t xQueueReceive(QueueHandle_t q, void *item, TickType_t ticks)
 
 bool UartRx_Init(const UartRx_Resources *r, const UartRx_Config *cfg)
 {
-    assert(r && cfg->uartInstance == 1U);
+    assert(r && cfg->channel == 1U);
     rxTask.entry = cfg->taskEntry;
     rxTask.arg = cfg->taskArgument;
     rxTask.fiber = CreateFiber(0, Start, &rxTask);
@@ -96,17 +99,17 @@ bool UartRx_Init(const UartRx_Resources *r, const UartRx_Config *cfg)
 }
 bool UartTx_Init(const UartTx_Resources *r, const UartTx_Config *cfg)
 {
-    return r && cfg->uartInstance == 1U;
+    return r && cfg->channel == 1U;
 }
-bool UartRx_Start(uint8_t instance) { return instance == 1U; }
-UartRx_State UartRx_GetState(uint8_t instance) { assert(instance == 1U); return UART_RX_RUNNING; }
-void UartRx_Process(uint8_t instance, UartRx_ParseFn fn, void *context)
+bool UartRx_Start(uint16_t instance) { return instance == 1U; }
+UartRx_State UartRx_GetState(uint16_t instance) { assert(instance == 1U); return UART_RX_RUNNING; }
+void UartRx_Process(uint16_t instance, UartRx_ParseFn fn, void *context)
 {
     assert(instance == 1U && input);
-    fn(context, (const uint8_t *)input, (uint32_t)strlen(input));
+    fn(context, (const uint8_t *)input, strlen(input));
     SwitchToFiber(mainFiber);
 }
-bool UartTx_Submit(uint8_t instance, const uint8_t *data, uint32_t len, TickType_t ticks)
+bool UartTx_Submit(uint16_t instance, const uint8_t *data, size_t len, TickType_t ticks)
 {
     assert(instance == 1U && !ticks && len <= UART_TX_BLOCK_CAPACITY && used + len < sizeof(output));
     memcpy(output + used, data, len);
@@ -117,7 +120,7 @@ bool UartTx_Submit(uint8_t instance, const uint8_t *data, uint32_t len, TickType
 
 Can_Status Can_Init(Can_Instance bus, const Can_Config *cfg)
 {
-    assert(bus == CAN_INSTANCE_0 && cfg->hwFilterCount == 2U);
+    assert(bus == CAN_INSTANCE_0 && cfg->hwFilterCount == ARRAY_SIZE(hardware));
     memcpy(hardware, cfg->hwFilters, sizeof(hardware));
     return CAN_OK;
 }
@@ -126,6 +129,7 @@ Can_Status Can_Subscribe(const Can_SubResources *r, const Can_SubscribeConfig *c
 {
     assert(r && !subscription.filters && cfg->canInstance == CAN_INSTANCE_0);
     subscription = *cfg;
+    subscriber = r->object;
     return CAN_OK;
 }
 
@@ -135,6 +139,13 @@ Can_Status Can_Read(const Can_SubResources *r, Can_Frame *frame, TickType_t wait
     if (!ready) { return CAN_TIMEOUT; }
     ready = false;
     *frame = incoming;
+    return CAN_OK;
+}
+
+Can_Status Can_GetStats(Can_Instance bus, Can_Stats *result)
+{
+    assert(bus == CAN_INSTANCE_0);
+    *result = stats;
     return CAN_OK;
 }
 
@@ -177,7 +188,7 @@ static void Reply(uint32_t id, uint32_t lo, uint32_t hi)
     incoming.len = 8U;
     memcpy(incoming.data, &lo, 4U);
     memcpy(incoming.data + 4, &hi, 4U);
-    ready = Match(incoming.can_id, hardware, 2U) &&
+    ready = Match(incoming.can_id, hardware, ARRAY_SIZE(hardware)) &&
             Match(incoming.can_id, subscription.filters, subscription.filterCount);
     Tick();
 }
@@ -410,13 +421,17 @@ static void CheckConsole(void)
 {
     transmissions = 0;
     assert(BoardCan_Init() == CAN_OK && CyberGearApp_Init() == pdPASS);
-    /* 穷举低八位，确认两条硬件规则只接纳主机、UID 广播及任意地址的类型 21。 */
+    /* 穷举低八位，检查主机、UID 广播和类型 21，并限制绘图订阅范围。 */
     for (uint32_t dst = 0U; dst < 256U; ++dst)
     {
-        assert(Match(CAN_EFF_FLAG | 0x11000100U | dst, hardware, 2U) ==
+        assert(Match(CAN_EFF_FLAG | 0x11000100U | dst, hardware, ARRAY_SIZE(hardware)) ==
                ((dst == 0x7EU) || (dst == 0xFEU)));
-        assert(Match(CAN_EFF_FLAG | 0x15007E00U | dst, hardware, 2U));
-        assert(!Match(CAN_EFF_FLAG | CAN_RTR_FLAG | 0x15007E00U | dst, hardware, 2U));
+        assert(Match(CAN_EFF_FLAG | 0x0A020100U | dst, hardware, ARRAY_SIZE(hardware)) ==
+               ((dst == 0x7EU) || (dst == 0xFEU) || (dst == 0xFDU)));
+        assert(Match(CAN_EFF_FLAG | 0x0A120100U | dst, subscription.filters,
+                     subscription.filterCount) == (dst == 0xFDU));
+        assert(Match(CAN_EFF_FLAG | 0x15007E00U | dst, hardware, ARRAY_SIZE(hardware)));
+        assert(!Match(CAN_EFF_FLAG | CAN_RTR_FLAG | 0x15007E00U | dst, hardware, ARRAY_SIZE(hardware)));
     }
     Tick();
     Line("help\nparams\nstatus\n");
@@ -557,6 +572,252 @@ static void CheckConsole(void)
     assert(strstr(output, "STOP unsent"));
 }
 
+/* 按台架 ASC 的 0A0201FD/0A1201FD 顺序和 5 ms 分片间隔模拟 PC 绘图。 */
+static void PlotPair(void)
+{
+    now += 5U;
+    Reply(0x0A0201FDU, 0x9522D098U, 0x7E0D4385U);
+    now += 5U;
+    Reply(0x0A1201FDU, 0x95223D42U, 0x7E0D4385U);
+}
+
+static void StatusContains(const char *expected)
+{
+    const size_t start = used;
+    Line("status\n");
+    assert(strstr(output + start, expected));
+}
+
+static void ArmZero(bool speed)
+{
+    const uint16_t index = speed ? CG_SPD_REF : CG_IQ_REF;
+    const uint8_t mode = speed ? CG_SPEED : CG_CURRENT;
+    Prepare(speed ? "mode speed\n" : "mode current\n", mode);
+    CheckModeBeforeEnable("scope on\n", mode);
+    ExpectId(0x12007E01U);
+    ExpectIndex(index);
+    assert(!memcmp(sent.data + 4, "\0\0\0\0", 4U));
+    Reply(0x0200017EU, 0U, 0U);
+    ExpectId(0x11007E01U);
+    ExpectIndex(index);
+    const int before = transmissions;
+    Reply(0x1100017EU, index, 0U);
+    StatusContains("scope=ready");
+    assert(transmissions == before);
+}
+
+static void StartScope(void)
+{
+    ArmZero(true);
+    PlotPair();
+    PlotPair();
+    Line("enable 1000\n");
+    ExpectId(0x03007E01U);
+}
+
+/** @brief 无类型 2 时零目标预检与使能分开。采样本身不得确认使能、停机或续期。 */
+static void CheckScope(void)
+{
+    transmitStatus = CAN_OK;
+    now = UINT32_MAX - 35U;
+    ArmZero(true);
+    int before = transmissions;
+    Line("scope invalid\n");
+    Line("enable 500\n");
+    Reply(0x0A0202FDU, 0U, 0U);
+    Reply(0x0A1202FDU, 0U, 0U);
+    Reply(0x0A02FD01U, 0U, 0U);
+    Reply(0x0A1201FDU, 0U, 0U);
+    PlotPair();
+    Reply(0x0A0201FDU, 0U, 0U);
+    Reply(0x0A1201FDU, 0U, 0U); /* 同 tick 重复不能建立绘图会话。 */
+    StatusContains("scope=ready");
+    Line("enable 500\n");
+    assert(transmissions == before);
+    PlotPair();
+    StatusContains("scope=live");
+    Line("speed 1\n");
+    assert(transmissions == before);
+    Line("enable 500\n");
+    ++before;
+    assert(transmissions == before);
+    ExpectId(0x03007E01U);
+    for (unsigned i = 0U; i < 12U; ++i) { PlotPair(); }
+    StatusContains("enable-unconfirmed");
+    Line("enable 60000\n");
+    Line("read VBUS\n");
+    Line("target 3\n");
+    Line("mode current\n");
+    Line("write limit_cur 1\n");
+    Line("watch mechVel 20\n");
+    Line("clear confirm\n");
+    Line("current 0.1\n");
+    Line("write 0x7016 1\n");
+    assert(transmissions == before);
+    Line("speed 0.2\n");
+    ExpectId(0x12007E01U);
+    ExpectIndex(CG_SPD_REF);
+    ++before;
+    assert(transmissions == before);
+    for (unsigned i = 0U; i < 12U; ++i) { PlotPair(); }
+    Line("write spd_ref 0\n");
+    ++before;
+    assert(transmissions == before);
+    ExpectIndex(CG_SPD_REF);
+    StatusContains("enable-unconfirmed");
+    Reply(0x028001FDU, 0U, 0U);
+    StatusContains("enable-unconfirmed");
+    Reply(0x0280017EU, 0U, 0U);
+    StatusContains("running");
+    for (unsigned i = 0U; i < 26U; ++i) { PlotPair(); }
+    ++before;
+    assert(transmissions == before);
+    ExpectId(0x04007E01U);
+    Reply(0x020001FDU, 0U, 0U);
+    Reply(0x0280017EU, 0U, 0U);
+    for (unsigned i = 0U; i < 11U; ++i) { PlotPair(); }
+    StatusContains("stop-unconfirmed");
+    Line("target 2\n");
+    StatusContains("motor=1 stop-unconfirmed");
+    Reply(0x0200017EU, 0U, 0U); /* 超时后的复位帧不能重新开放控制。 */
+    Line("enable\n");
+    Line("mode speed\n");
+    Line("speed 0.1\n");
+    assert(transmissions == before);
+    assert(strstr(output, "WARN STOP unconfirmed"));
+    Stopped();
+    StatusContains("stopped");
+    puts("Scope: guarded enable, target writes, status, timed stop and late feedback passed");
+}
+
+static void CheckScopeGuards(void)
+{
+    Prepare("mode current\n", CG_CURRENT);
+    CheckModeBeforeEnable("scope on\n", CG_CURRENT);
+    CheckTarget(CG_IQ_REF, 0U, Bits(0.01F), false);
+    ArmZero(false);
+    now += 30000U;
+    Tick();
+    int before = transmissions;
+    PlotPair();
+    PlotPair();
+    Line("enable\n");
+    assert(transmissions == before);
+    ArmZero(false);
+    PlotPair();
+    PlotPair();
+    Line("enable\n");
+    ExpectId(0x03007E01U);
+    Line("current 0.1\n");
+    ExpectIndex(CG_IQ_REF);
+    now += 99U;
+    Reply(0x0A0201FDU, 0U, 0U);
+    ++now;
+    Reply(0x0A1201FDU, 0U, 0U);
+    ExpectId(0x04007E01U);
+    before = transmissions;
+    PlotPair();
+    PlotPair();
+    Line("current 0.1\n");
+    assert(transmissions == before);
+    Reply(0x0200017EU, 0U, 0U);
+    StatusContains("scope=off");
+
+    StartScope();
+    Reply(0x15007E01U, 1U, 0U);
+    ExpectId(0x04007E01U);
+    StartScope();
+    Reply(0x1200FD02U, CG_SPD_REF, 0U);
+    ExpectId(0x03007E01U);
+    Reply(0x1200FD01U, CG_SPD_REF, 0U);
+    ExpectId(0x04007E01U);
+    StartScope();
+    Reply(0x017FFF01U, 0U, 0U);
+    ExpectId(0x04007E01U);
+    StartScope();
+    ++subscriber->dropCount;
+    Tick();
+    ExpectId(0x04007E01U);
+    StartScope();
+    ++stats.rxOverflows;
+    Tick();
+    ExpectId(0x04007E01U);
+    StartScope();
+    ++stats.txFailed;
+    Tick();
+    ExpectId(0x04007E01U);
+    StartScope();
+    ++stats.busOffCount;
+    Tick();
+    ExpectId(0x04007E01U);
+    StartScope();
+    stats.txUsed = 1U;
+    Line("speed 0.2\n");
+    ExpectId(0x03007E01U);
+    for (unsigned i = 0U; i < 10U; ++i) { PlotPair(); }
+    stats.txUsed = 0U;
+    ExpectId(0x04007E01U);
+    StartScope();
+    transmitStatus = CAN_BUS_OFF;
+    Line("disable\n");
+    StatusContains("stop-unsent");
+    Line("target 2\n");
+    StatusContains("motor=1 stop-unsent");
+    transmitStatus = CAN_OK;
+    Stopped();
+    puts("Scope: preflight, expiry, loss, fault, second controller and bus errors passed");
+}
+
+static void CheckHandover(void)
+{
+    Prepare("mode position\n", CG_POSITION);
+    int before = transmissions;
+    Line("scope on\n");
+    assert(transmissions == before);
+    CheckPositionStart(Bits(2.0F), Bits(2.0F), true);
+    Line("scope on\n");
+    PlotPair();
+    PlotPair();
+    Line("position 2.1\n");
+    ExpectIndex(CG_LOC_REF);
+    const int submitted = transmissions;
+    Line("position 2.2\nposition 2.3\nscope off\n");
+    assert(transmissions == submitted + 1);
+    ExpectId(0x04007E01U);
+
+    Prepare("mode mit\n", CG_MOTION);
+    CheckModeBeforeEnable("enable 200\n", CG_MOTION);
+    Reply(0x0280017EU, 0U, 0U);
+    Line("scope on\n");
+    PlotPair();
+    PlotPair();
+    Line("mit 0 0 0 0.1 0\n");
+    ExpectId(0x017FFF01U);
+    for (unsigned i = 0U; i < 17U; ++i) { PlotPair(); }
+    ExpectId(0x017FFF01U);
+    PlotPair();
+    ExpectId(0x04007E01U);
+
+    /* 未显式选共存时，即使有真实采样也不能放行无应答控制。 */
+    Prepare("mode mit\n", CG_MOTION);
+    CheckModeBeforeEnable("enable 500\n", CG_MOTION);
+    for (unsigned i = 0U; i < 10U; ++i) { PlotPair(); }
+    ExpectId(0x04007E01U);
+    Stopped();
+    Line("read VBUS\n");
+    now += 100U;
+    const size_t start = used;
+    Reply(0x1100017EU, CG_VBUS, Bits(24.0F));
+    assert(strstr(output + start, "VBUS=24.000000"));
+    Prepare("mode mit\n", CG_MOTION);
+    Line("enable\n");
+    now += 101U;
+    before = transmissions;
+    Reply(0x1100017EU, CG_RUN_MODE, CG_MOTION);
+    assert(transmissions == before);
+    puts("Scope: position/MIT handover, strict timeout and buffered response passed");
+}
+
 int main(void)
 {
     mainFiber = ConvertThreadToFiber(NULL);
@@ -564,6 +825,11 @@ int main(void)
     CheckCodec();
     CheckMitAngles();
     CheckConsole();
+    used = 0U;
+    CheckScope();
+    CheckScopeGuards();
+    CheckHandover();
+    assert(critical == 0);
     DeleteFiber(control->fiber);
     DeleteFiber(rxTask.fiber);
     assert(ConvertFiberToThread());
